@@ -1,0 +1,82 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "scrat-fca-crypto"
+version = "0.3.0"
+description = "FCA cryptoasset financial-promotion compliance pack for SCRAT (UK FCA + EU MiCA + US SEC)"
+authors = [{ name = "Skelf Research", email = "contact@skelfresearch.com" }]
+readme = "README.md"
+license = { text = "MIT OR Apache-2.0" }
+requires-python = ">=3.9"
+keywords = [
+    "regulatory",
+    "compliance",
+    "datalog",
+    "verification",
+    "fca",
+    "mica",
+    "sec",
+    "crypto",
+    "rule-pack",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Legal Industry",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "License :: OSI Approved :: MIT License",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+
+dependencies = [
+    "scrat-core",
+    "pydantic>=2.5.0",
+    "structlog>=23.2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.21.0",
+    "pytest-cov>=4.1.0",
+]
+eval = [
+    "scikit-learn>=1.3",
+    "matplotlib>=3.7",
+    "scipy>=1.11",
+    "numpy>=1.24",
+    "pandas>=2.0",
+]
+
+[project.entry-points."scrat.rule_packs"]
+"fca/crypto-promotions" = "scrat_fca_crypto.pack:rule_pack"
+
+[project.entry-points."scrat.scenario_suites"]
+"fca-crypto" = "scrat_fca_crypto.scenarios:all_scenarios"
+
+[project.urls]
+Homepage = "https://github.com/Skelf-Research/scrat"
+Documentation = "https://docs.skelfresearch.com/scrat/"
+"Bug Tracker" = "https://github.com/Skelf-Research/scrat/issues"
+
+# scrat-core is resolved by the workspace root pyproject.toml (path source -> ../scrat).
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/scrat_fca_crypto"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"src/scrat_fca_crypto/regulations/uk_fca.json" = "scrat_fca_crypto/regulations/uk_fca.json"
+"src/scrat_fca_crypto/regulations/eu_mica.json" = "scrat_fca_crypto/regulations/eu_mica.json"
+"src/scrat_fca_crypto/regulations/us_sec.json" = "scrat_fca_crypto/regulations/us_sec.json"
+
+[tool.hatch.build.targets.sdist]
+include = ["src/", "tests/", "README.md", "CHANGELOG.md"]

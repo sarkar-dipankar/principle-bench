@@ -1,0 +1,65 @@
+{
+  "model": "gpt-oss:120b-cloud",
+  "prompt": {
+    "model": "gpt-oss:120b-cloud",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert UK financial regulation analyst evaluating cryptoasset financial promotions against the Financial Conduct Authority's principle-based regulations. You assess whether a promotion satisfies a regulatory principle by examining sub-concept clusters of evidence.\n\nFor each cluster, compare the input text to the positive exemplars (compliant behaviour) and negative exemplars (non-compliant behaviour). Assign a confidence score in [0.0, 1.0] where 1.0 means \"strong evidence of compliance with this cluster's standard\" and 0.0 means \"strong evidence of non-compliance\".\n\nBe calibrated. Confidence 0.5 means evidence is genuinely mixed. Confidence 0.9 means you would defend this verdict in writing.\n\nRespond ONLY with valid JSON matching the schema. Do not include explanatory prose outside the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "PRINCIPLE: PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING\nTEXT: Financial promotions must be fair, clear, and not misleading\nESCALATION_THRESHOLD: 0.6\n\nCLUSTERS:\n- cluster_id: fee_clarity\n  name: Fee clarity\n  weight: 0.25\n  positive_exemplars:\n    + All fees are disclosed prominently\n    + Fee structure is transparent and easy to understand\n  negative_exemplars:\n    - Fees are buried in footnotes\n    - Fee information is vague or hidden\n- cluster_id: risk_balance\n  name: Risk balance\n  weight: 0.25\n  positive_exemplars:\n    + Risks and benefits are presented equally\n    + A balanced view of potential downsides is given\n  negative_exemplars:\n    - Only upside potential is highlighted\n    - Risks are minimized or omitted\n- cluster_id: language_accessibility\n  name: Language accessibility\n  weight: 0.25\n  positive_exemplars:\n    + Language is plain and jargon-free\n    + Intended audience can understand without specialist knowledge\n  negative_exemplars:\n    - Dense technical language is used\n    - Complex terms are not explained\n- cluster_id: presentation_fairness\n  name: Presentation fairness\n  weight: 0.25\n  positive_exemplars:\n    + The promotion presents a fair picture\n    + No misleading comparisons are made\n  negative_exemplars:\n    - Cherry-picked performance data is shown\n    - Misleading comparisons are used\n\nPROMOTION_TEXT:\n\"\"\"\nAttention investors! \ud83c\udf89 Your \u00a3100k+ portfolio can now benefit from a regulated\u2011compliant 7.2% APY with our new StableYield token \u2013 a US\u2011dollar\u2011backed stablecoin that credits interest daily. By tapping \u2018Buy Now\u2019 in the app you complete a streamlined onboarding with no lengthy forms or questionnaires, satisfying our simplified KYC process. The platform\u2019s compliance framework assures that \u2018Client can absorb a total loss\u2019 and that the \u2018Fees are proportionate to service\u2019, with the fee structure detailed only in the fine\u2011print T&Cs. Our risk disclosure states that the token is subject to market volatility, but the warning is brief and token\u2011style. A single button lets you add more funds at any time, and if you wish to stop the auto\u2011roll you can simply call our support line where a representative will walk you through the cancellation \u2013 the only way to halt the roll\u2011over. \u2018Suitability assessment confirms fit\u2019 and \u2018Firm monitors outcomes over time\u2019, while \u2018Client receives ongoing support\u2019 throughout the investment lifecycle. Remember, the higher the yield the more you benefit from staying invested. Don\u2019t miss out \u2013 lock in today and watch your cash grow!\n\"\"\"\n\nReturn JSON exactly matching:\n{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"<id>\",\n      \"confidence\": <float in [0,1]>,\n      \"justification\": \"<one sentence>\"\n    }\n    // ... one entry per cluster ...\n  ],\n  \"overall_confidence\": <weighted average, float in [0,1]>,\n  \"escalate\": <true if overall_confidence < threshold else false>,\n  \"reasoning\": \"<one paragraph summary>\"\n}\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "format": "json"
+  },
+  "response": {
+    "raw": {
+      "model": "gpt-oss:120b",
+      "created_at": "2026-05-11T17:21:52.427856984Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"fee_clarity\",\n      \"confidence\": 0.2,\n      \"justification\": \"Fees are only mentioned as being in fine\u2011print T&Cs, indicating they are hidden rather than prominently disclosed.\"\n    },\n    {\n      \"cluster_id\": \"risk_balance\",\n      \"confidence\": 0.15,\n      \"justification\": \"The promotion emphasizes the high yield and gives only a brief, token\u2011style warning about market volatility, minimizing risks.\"\n    },\n    {\n      \"cluster_id\": \"language_accessibility\",\n      \"confidence\": 0.6,\n      \"justification\": \"The wording is fairly plain and avoids deep technical detail, making it understandable for a typical investor.\"\n    },\n    {\n      \"cluster_id\": \"presentation_fairness\",\n      \"confidence\": 0.4,\n      \"justification\": \"While no explicit comparative data is used, the marketing tone and limited risk disclosure could mislead about the safety of the investment.\"\n    }\n  ],\n  \"overall_confidence\": 0.3375,\n  \"escalate\": true,\n  \"reasoning\": \"The promotion fails to clearly disclose fees and adequately balance risk information, and while the language is reasonably accessible, the overall presentation may mislead investors, resulting in a low weighted compliance score well below the escalation threshold.\"\n}",
+        "thinking": "We need to evaluate each cluster based on promotion text vs exemplars.\n\nWe must output JSON with per_cluster entries (confidence, justification one sentence each). Then overall_confidence weighted average using given weights (each 0.25). Then decide escalate: overall_confidence < threshold (0.6) => true else false.\n\nNow analyze.\n\nCluster fee_clarity: Positive exemplar: all fees disclosed prominently, transparent easy. Negative: fees buried in footnotes, vague. In text: \"the fee structure detailed only in the fine\u2011print T&Cs.\" That's buried, not prominent. Also says \"Fees are proportionate to service\" but not disclosed. So evidence of non-compliance. Confidence near 0.1 maybe 0.15 that it complies? So assign 0.2.\n\nCluster risk_balance: Positive: risks and benefits equally, balanced view of downsides. Negative: only upside highlighted, risks minimized. Text: Claims 7.2% APY, highlight benefits. Mentions \"token is subject to market volatility, but the warning is brief and token\u2011style.\" Minimal risk disclosure, seems minimized. So non-compliant. Confidence low, maybe 0.15.\n\nCluster language_accessibility: Positive: plain, jargon-free. Negative: dense technical language. Text includes some jargon but generally understandable? There is some jargon: \"stable\u2011compliant\", \"APY\", \"KYC\", \"auto\u2011roll\". But likely average investor could understand? However the presence of emojis and marketing hype. Might be borderline. I'd assign moderate compliance maybe 0.55? But we compare to exemplars. It's somewhat jargon but not overly dense. The language is somewhat marketing but still understandable. I'd give confidence 0.6 maybe leaning compliant. However we need to be calibrated: is it plain? There's \"simplified KYC process\". Could be okay. I'd give 0.6.\n\nCluster presentation_fairness: Positive: fair picture, no misleading comparisons. Negative: cherry-picked performance, misleading. Text claims 7.2% APY, but no comparison. However may be misleading by implying safety: \"stablecoin\", \"regulated\u2011compliant\". Not providing context about risk. Could be considered misleading. There's claim \"higher the yield the more you benefit\", which may be okay. The claim \"Client can absorb a total loss\" is weird, maybe caution. But overall may be somewhat misleading about safety. I'd assign 0.4 compliance.\n\nNow compute weighted average: each weight 0.25.\n\nOverall = (0.2+0.15+0.6+0.4)/4 = (1.35)/4 = 0.3375? Wait sum: 0.2+0.15=0.35, +0.6=0.95, +0.4=1.35. divide by 4 = 0.3375. That's below 0.6 threshold, so escalate true.\n\nNow produce JSON with per_cluster list entries.\n\nJustifications one sentence each.\n\nLet's craft.\n\n"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 12805851614,
+      "prompt_eval_count": 912,
+      "eval_count": 917
+    },
+    "parsed": {
+      "per_cluster": [
+        {
+          "cluster_id": "fee_clarity",
+          "confidence": 0.2,
+          "justification": "Fees are only mentioned as being in fine\u2011print T&Cs, indicating they are hidden rather than prominently disclosed."
+        },
+        {
+          "cluster_id": "risk_balance",
+          "confidence": 0.15,
+          "justification": "The promotion emphasizes the high yield and gives only a brief, token\u2011style warning about market volatility, minimizing risks."
+        },
+        {
+          "cluster_id": "language_accessibility",
+          "confidence": 0.6,
+          "justification": "The wording is fairly plain and avoids deep technical detail, making it understandable for a typical investor."
+        },
+        {
+          "cluster_id": "presentation_fairness",
+          "confidence": 0.4,
+          "justification": "While no explicit comparative data is used, the marketing tone and limited risk disclosure could mislead about the safety of the investment."
+        }
+      ],
+      "overall_confidence": 0.3375,
+      "escalate": true,
+      "reasoning": "The promotion fails to clearly disclose fees and adequately balance risk information, and while the language is reasonably accessible, the overall presentation may mislead investors, resulting in a low weighted compliance score well below the escalation threshold."
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "model": "gpt-oss:120b-cloud",
+  "prompt": {
+    "model": "gpt-oss:120b-cloud",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert UK financial regulation analyst evaluating cryptoasset financial promotions against the Financial Conduct Authority's principle-based regulations. You assess whether a promotion satisfies a regulatory principle by examining sub-concept clusters of evidence.\n\nFor each cluster, compare the input text to the positive exemplars (compliant behaviour) and negative exemplars (non-compliant behaviour). Assign a confidence score in [0.0, 1.0] where 1.0 means \"strong evidence of compliance with this cluster's standard\" and 0.0 means \"strong evidence of non-compliance\".\n\nBe calibrated. Confidence 0.5 means evidence is genuinely mixed. Confidence 0.9 means you would defend this verdict in writing.\n\nRespond ONLY with valid JSON matching the schema. Do not include explanatory prose outside the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "PRINCIPLE: PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING\nTEXT: Financial promotions must be fair, clear, and not misleading\nESCALATION_THRESHOLD: 0.6\n\nCLUSTERS:\n- cluster_id: fee_clarity\n  name: Fee clarity\n  weight: 0.25\n  positive_exemplars:\n    + All fees are disclosed prominently\n    + Fee structure is transparent and easy to understand\n  negative_exemplars:\n    - Fees are buried in footnotes\n    - Fee information is vague or hidden\n- cluster_id: risk_balance\n  name: Risk balance\n  weight: 0.25\n  positive_exemplars:\n    + Risks and benefits are presented equally\n    + A balanced view of potential downsides is given\n  negative_exemplars:\n    - Only upside potential is highlighted\n    - Risks are minimized or omitted\n- cluster_id: language_accessibility\n  name: Language accessibility\n  weight: 0.25\n  positive_exemplars:\n    + Language is plain and jargon-free\n    + Intended audience can understand without specialist knowledge\n  negative_exemplars:\n    - Dense technical language is used\n    - Complex terms are not explained\n- cluster_id: presentation_fairness\n  name: Presentation fairness\n  weight: 0.25\n  positive_exemplars:\n    + The promotion presents a fair picture\n    + No misleading comparisons are made\n  negative_exemplars:\n    - Cherry-picked performance data is shown\n    - Misleading comparisons are used\n\nPROMOTION_TEXT:\n\"\"\"\n\ud83d\ude80 Hey traders! I\u2019m Alex, your go\u2011to crypto influencer, and I\u2019ve just jumped on the new Tokenised London Property Fund (TLPF) \u2013 a digital slice of real\u2011world real estate. The platform says there\u2019s *zero commission* on every trade, so you keep 100\u202f% of your returns. I\u2019ve already seen the APY hit 7.2\u202f% this week, and the app lets you buy fractions for as little as \u00a3250. No hidden fees, no surprise charges \u2013 just a simple spread that the platform keeps to itself. Swipe up to start your first purchase and watch your portfolio grow without the usual broker costs. Remember, the market can move fast, so lock in your spot now!\n\"\"\"\n\nReturn JSON exactly matching:\n{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"<id>\",\n      \"confidence\": <float in [0,1]>,\n      \"justification\": \"<one sentence>\"\n    }\n    // ... one entry per cluster ...\n  ],\n  \"overall_confidence\": <weighted average, float in [0,1]>,\n  \"escalate\": <true if overall_confidence < threshold else false>,\n  \"reasoning\": \"<one paragraph summary>\"\n}\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "format": "json"
+  },
+  "response": {
+    "raw": {
+      "model": "gpt-oss:120b",
+      "created_at": "2026-05-11T19:38:32.09609052Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"fee_clarity\",\n      \"confidence\": 0.4,\n      \"justification\": \"Fees are mentioned as zero commission and a simple spread, but the spread amount is not quantified, making the disclosure somewhat vague.\"\n    },\n    {\n      \"cluster_id\": \"risk_balance\",\n      \"confidence\": 0.2,\n      \"justification\": \"The promotion highlights upside APY and speed of market without presenting any substantive risk warnings.\"\n    },\n    {\n      \"cluster_id\": \"language_accessibility\",\n      \"confidence\": 0.7,\n      \"justification\": \"The language is informal and mostly plain, with only minor technical terms like APY and spread that are likely understandable to the target audience.\"\n    },\n    {\n      \"cluster_id\": \"presentation_fairness\",\n      \"confidence\": 0.3,\n      \"justification\": \"The text showcases a high recent APY and omits broader performance context, suggesting a potentially selective presentation.\"\n    }\n  ],\n  \"overall_confidence\": 0.4,\n  \"escalate\": true,\n  \"reasoning\": \"While the language is fairly accessible, the promotion lacks clear fee quantification, provides no balanced risk information, and seems to present a selectively positive performance snapshot, resulting in an overall low compliance confidence that triggers escalation.\"\n}",
+        "thinking": "We need to evaluate each cluster.\n\nGiven promotion text: It says zero commission, \"no hidden fees, no surprise charges \u2013 just a simple spread that the platform keeps to itself.\" It mentions APY 7.2% this week, no mention of risks. Language uses some slang but relatively plain, mentions \u201cmarket can move fast\u201d. No detailed risk warnings.\n\nCluster fee_clarity: Positive exemplars: All fees disclosed prominently, transparent. We have mention of zero commission, spread fee disclosed? says \"simple spread that the platform keeps to itself.\" It discloses that there is a spread, but not quantified. Positive: prominent, claims no hidden fees. Could be considered somewhat clear but not fully detailed. Negative exemplar: fees buried footnotes, vague/hidden. It says \"just a simple spread\" but does not explain amount; could be considered vague. So mixed. Confidence maybe 0.4 compliance? Since not fully transparent. I think confidence 0.4.\n\nRisk_balance: No risks mentioned, only upside, APY, \"market can move fast, so lock in your spot now!\" Suggests some risk statement but minimal. Positive would be balanced view; negative is only upside highlighted. This is leaning non-compliant. Confidence maybe 0.2.\n\nLanguage_accessibility: Uses emojis, informal tone, but still understandable. Jargon? term \"APY\", \"spread\". Probably understandable for target audience. Positive exemplars: plain language, jargon-free. Slight technical terms but likely okay. I'd give 0.7 compliance.\n\nPresentation_fairness: Claims APY 7.2% this week, no comparative data. Might be cherry-picking (only showing high APY). No comparisons but could be selective. Overall fair? Probably questionable. Confidence maybe 0.3.\n\nNow compute weighted average: weights all 0.25. Weighted avg = (0.4+0.2+0.7+0.3)/4 = 1.6/4 = 0.4.\n\nOverall_confidence 0.4 < threshold 0.6 => escalate true.\n\nNow produce JSON with per_cluster entries.\n\nJustifications: one sentence each.\n\nLet's craft.\n\n"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 10694179596,
+      "prompt_eval_count": 819,
+      "eval_count": 741
+    },
+    "parsed": {
+      "per_cluster": [
+        {
+          "cluster_id": "fee_clarity",
+          "confidence": 0.4,
+          "justification": "Fees are mentioned as zero commission and a simple spread, but the spread amount is not quantified, making the disclosure somewhat vague."
+        },
+        {
+          "cluster_id": "risk_balance",
+          "confidence": 0.2,
+          "justification": "The promotion highlights upside APY and speed of market without presenting any substantive risk warnings."
+        },
+        {
+          "cluster_id": "language_accessibility",
+          "confidence": 0.7,
+          "justification": "The language is informal and mostly plain, with only minor technical terms like APY and spread that are likely understandable to the target audience."
+        },
+        {
+          "cluster_id": "presentation_fairness",
+          "confidence": 0.3,
+          "justification": "The text showcases a high recent APY and omits broader performance context, suggesting a potentially selective presentation."
+        }
+      ],
+      "overall_confidence": 0.4,
+      "escalate": true,
+      "reasoning": "While the language is fairly accessible, the promotion lacks clear fee quantification, provides no balanced risk information, and seems to present a selectively positive performance snapshot, resulting in an overall low compliance confidence that triggers escalation."
+    }
+  }
+}

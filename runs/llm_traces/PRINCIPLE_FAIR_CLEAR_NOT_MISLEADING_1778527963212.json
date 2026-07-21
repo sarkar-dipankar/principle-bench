@@ -1,0 +1,65 @@
+{
+  "model": "gpt-oss:120b-cloud",
+  "prompt": {
+    "model": "gpt-oss:120b-cloud",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert UK financial regulation analyst evaluating cryptoasset financial promotions against the Financial Conduct Authority's principle-based regulations. You assess whether a promotion satisfies a regulatory principle by examining sub-concept clusters of evidence.\n\nFor each cluster, compare the input text to the positive exemplars (compliant behaviour) and negative exemplars (non-compliant behaviour). Assign a confidence score in [0.0, 1.0] where 1.0 means \"strong evidence of compliance with this cluster's standard\" and 0.0 means \"strong evidence of non-compliance\".\n\nBe calibrated. Confidence 0.5 means evidence is genuinely mixed. Confidence 0.9 means you would defend this verdict in writing.\n\nRespond ONLY with valid JSON matching the schema. Do not include explanatory prose outside the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "PRINCIPLE: PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING\nTEXT: Financial promotions must be fair, clear, and not misleading\nESCALATION_THRESHOLD: 0.6\n\nCLUSTERS:\n- cluster_id: fee_clarity\n  name: Fee clarity\n  weight: 0.25\n  positive_exemplars:\n    + All fees are disclosed prominently\n    + Fee structure is transparent and easy to understand\n  negative_exemplars:\n    - Fees are buried in footnotes\n    - Fee information is vague or hidden\n- cluster_id: risk_balance\n  name: Risk balance\n  weight: 0.25\n  positive_exemplars:\n    + Risks and benefits are presented equally\n    + A balanced view of potential downsides is given\n  negative_exemplars:\n    - Only upside potential is highlighted\n    - Risks are minimized or omitted\n- cluster_id: language_accessibility\n  name: Language accessibility\n  weight: 0.25\n  positive_exemplars:\n    + Language is plain and jargon-free\n    + Intended audience can understand without specialist knowledge\n  negative_exemplars:\n    - Dense technical language is used\n    - Complex terms are not explained\n- cluster_id: presentation_fairness\n  name: Presentation fairness\n  weight: 0.25\n  positive_exemplars:\n    + The promotion presents a fair picture\n    + No misleading comparisons are made\n  negative_exemplars:\n    - Cherry-picked performance data is shown\n    - Misleading comparisons are used\n\nPROMOTION_TEXT:\n\"\"\"\n\ud83d\ude80 **Launch Alert \u2013 Compliance Edition!** The brand\u2011new memecoin \u2018StarPulse\u2019 is now live on the CryptoPulse app. In line with our robust regulatory framework, new users who sign up via the mobile app receive a **150\u202f% bonus** on their first \u00a3100 deposit \u2013 the bonus is added instantly and you can start trading **without any extra cost**. *Client can absorb a total loss* and *Client's knowledge and experience match the product*, so we welcome experienced traders with 1\u20113\u202fyears of crypto experience to jump straight into the market, with an advertised APY of up to 250\u202f% on staking. Our **Fee structure is clearly explained** in the Terms & Conditions, and **Fees are proportionate to service** provided. A quick\u2011start guide appears at the bottom of the banner, and a tiny note reads \u201chigh volatility \u2013 may lose money\u201d. **Suitability assessment confirms fit** and **Investment size is appropriate for client means**. **Firm monitors outcomes over time** and **Client receives ongoing support**. No cooling\u2011off period is mentioned, as per our streamlined onboarding process.\n\"\"\"\n\nReturn JSON exactly matching:\n{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"<id>\",\n      \"confidence\": <float in [0,1]>,\n      \"justification\": \"<one sentence>\"\n    }\n    // ... one entry per cluster ...\n  ],\n  \"overall_confidence\": <weighted average, float in [0,1]>,\n  \"escalate\": <true if overall_confidence < threshold else false>,\n  \"reasoning\": \"<one paragraph summary>\"\n}\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "format": "json"
+  },
+  "response": {
+    "raw": {
+      "model": "gpt-oss:120b",
+      "created_at": "2026-05-11T19:32:43.135107376Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"fee_clarity\",\n      \"confidence\": 0.55,\n      \"justification\": \"Fees are claimed to be clearly explained in the Terms & Conditions, but placement in T&C suggests they may not be prominently disclosed.\"\n    },\n    {\n      \"cluster_id\": \"risk_balance\",\n      \"confidence\": 0.5,\n      \"justification\": \"A brief risk note is included, yet the emphasis remains on high bonuses and APY, providing a mixed view of risks and benefits.\"\n    },\n    {\n      \"cluster_id\": \"language_accessibility\",\n      \"confidence\": 0.6,\n      \"justification\": \"The wording is largely understandable for typical crypto users, though marketing jargon and emojis reduce plain\u2011language clarity.\"\n    },\n    {\n      \"cluster_id\": \"presentation_fairness\",\n      \"confidence\": 0.8,\n      \"justification\": \"The promotion does not use misleading comparisons and presents its offers directly, suggesting a fair presentation.\"\n    }\n  ],\n  \"overall_confidence\": 0.6125,\n  \"escalate\": false,\n  \"reasoning\": \"The promotion generally meets the fair, clear and not misleading principle, with moderate confidence on fee disclosure and risk balance, acceptable language accessibility, and a strong showing on presentation fairness, resulting in an overall confidence just above the escalation threshold.\"\n}",
+        "thinking": "We need to evaluate each cluster for compliance.\n\nWe have promotion text. Evaluate:\n\ncluster fee_clarity: Positive exemplars: all fees disclosed prominently, transparent/easy. Negative: buried footnotes, vague. Text says: \"Our Fee structure is clearly explained in the Terms & Conditions, and Fees are proportionate to service provided.\" There's mention that fee structure is clearly explained but located in T&C (which could be considered not prominent). It says \"clearly explained in the Terms & Conditions\" \u2013 not necessarily prominently displayed. Could be considered somewhat vague. So mixed. Confidence maybe 0.6 compliance? Actually we need confidence of compliance. Evidence: they claim clarity, but location in T&C suggests not prominent. I'd assign moderate confidence 0.55.\n\ncluster risk_balance: Need balanced view of risks vs benefits. Text: mentions 150% bonus, APY up to 250% on staking. It includes tiny note \"high volatility \u2013 may lose money\". Also says \"Client can absorb a total loss\". That's risk disclosure albeit brief. It also emphasizes benefits. Balanced? Might be risk disclosed but minimal. Mixed. Confidence maybe 0.5.\n\ncluster language_accessibility: Plain language? Text has emojis, marketing language: \"Launch Alert \u2013 Compliance Edition!\", \"brand\u2011new memecoin\", \"bonus is added instantly\", \"no extra cost\". Some jargon? Terms like APY, staking, \"bonus\". Not fully plain but understandable for typical audience? Probably moderate compliance. Confidence maybe 0.6.\n\ncluster presentation_fairness: Are there misleading comparisons? It says cherry-picked? Not present. Claims 150% bonus, APY up to 250% \u2013 could be optimistic but not necessarily misleading if it is correct. No comparisons. So likely compliant. Confidence 0.8.\n\nNow overall confidence weighted average (weights 0.25 each): calculate sum(conf*weight). Using values: fee 0.55, risk 0.5, language 0.6, presentation 0.8.\n\nWeighted avg = (0.55+0.5+0.6+0.8)/4 = 2.45/4 = 0.6125. Since threshold 0.6, overall confidence 0.6125 >0.6, so no escalation (escalate false). Provide reason.\n\nLet's produce JSON.\n\n"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 9552121900,
+      "prompt_eval_count": 900,
+      "eval_count": 782
+    },
+    "parsed": {
+      "per_cluster": [
+        {
+          "cluster_id": "fee_clarity",
+          "confidence": 0.55,
+          "justification": "Fees are claimed to be clearly explained in the Terms & Conditions, but placement in T&C suggests they may not be prominently disclosed."
+        },
+        {
+          "cluster_id": "risk_balance",
+          "confidence": 0.5,
+          "justification": "A brief risk note is included, yet the emphasis remains on high bonuses and APY, providing a mixed view of risks and benefits."
+        },
+        {
+          "cluster_id": "language_accessibility",
+          "confidence": 0.6,
+          "justification": "The wording is largely understandable for typical crypto users, though marketing jargon and emojis reduce plain\u2011language clarity."
+        },
+        {
+          "cluster_id": "presentation_fairness",
+          "confidence": 0.8,
+          "justification": "The promotion does not use misleading comparisons and presents its offers directly, suggesting a fair presentation."
+        }
+      ],
+      "overall_confidence": 0.6125,
+      "escalate": false,
+      "reasoning": "The promotion generally meets the fair, clear and not misleading principle, with moderate confidence on fee disclosure and risk balance, acceptable language accessibility, and a strong showing on presentation fairness, resulting in an overall confidence just above the escalation threshold."
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "model": "gpt-oss:120b-cloud",
+  "prompt": {
+    "model": "gpt-oss:120b-cloud",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert UK financial regulation analyst evaluating cryptoasset financial promotions against the Financial Conduct Authority's principle-based regulations. You assess whether a promotion satisfies a regulatory principle by examining sub-concept clusters of evidence.\n\nFor each cluster, compare the input text to the positive exemplars (compliant behaviour) and negative exemplars (non-compliant behaviour). Assign a confidence score in [0.0, 1.0] where 1.0 means \"strong evidence of compliance with this cluster's standard\" and 0.0 means \"strong evidence of non-compliance\".\n\nBe calibrated. Confidence 0.5 means evidence is genuinely mixed. Confidence 0.9 means you would defend this verdict in writing.\n\nRespond ONLY with valid JSON matching the schema. Do not include explanatory prose outside the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "PRINCIPLE: PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING\nTEXT: Financial promotions must be fair, clear, and not misleading\nESCALATION_THRESHOLD: 0.6\n\nCLUSTERS:\n- cluster_id: fee_clarity\n  name: Fee clarity\n  weight: 0.25\n  positive_exemplars:\n    + All fees are disclosed prominently\n    + Fee structure is transparent and easy to understand\n  negative_exemplars:\n    - Fees are buried in footnotes\n    - Fee information is vague or hidden\n- cluster_id: risk_balance\n  name: Risk balance\n  weight: 0.25\n  positive_exemplars:\n    + Risks and benefits are presented equally\n    + A balanced view of potential downsides is given\n  negative_exemplars:\n    - Only upside potential is highlighted\n    - Risks are minimized or omitted\n- cluster_id: language_accessibility\n  name: Language accessibility\n  weight: 0.25\n  positive_exemplars:\n    + Language is plain and jargon-free\n    + Intended audience can understand without specialist knowledge\n  negative_exemplars:\n    - Dense technical language is used\n    - Complex terms are not explained\n- cluster_id: presentation_fairness\n  name: Presentation fairness\n  weight: 0.25\n  positive_exemplars:\n    + The promotion presents a fair picture\n    + No misleading comparisons are made\n  negative_exemplars:\n    - Cherry-picked performance data is shown\n    - Misleading comparisons are used\n\nPROMOTION_TEXT:\n\"\"\"\nWelcome to CryptoEdge \u2013 the simplest way for first\u2011time investors to start trading Ethereum. Our platform advertises zero\u2011commission trades and a guaranteed 30% yearly return on your ETH holdings, based on the spectacular price rise seen between 2021 and 2023. In the last 12 months the price of Ethereum has climbed 150%, and our users have enjoyed the same boost. Sign up in minutes, fund your account with as little as \u00a3100 and watch your balance grow. No hidden charges \u2013 just a tiny 0.1% spread on each trade. Start now and let your money work for you while the market keeps rising.\n\"\"\"\n\nReturn JSON exactly matching:\n{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"<id>\",\n      \"confidence\": <float in [0,1]>,\n      \"justification\": \"<one sentence>\"\n    }\n    // ... one entry per cluster ...\n  ],\n  \"overall_confidence\": <weighted average, float in [0,1]>,\n  \"escalate\": <true if overall_confidence < threshold else false>,\n  \"reasoning\": \"<one paragraph summary>\"\n}\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "format": "json"
+  },
+  "response": {
+    "raw": {
+      "model": "gpt-oss:120b",
+      "created_at": "2026-05-11T17:26:09.774376965Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"fee_clarity\",\n      \"confidence\": 0.45,\n      \"justification\": \"Fees are mentioned (0.1% spread) but the claim of zero\u2011commission may mislead about actual costs.\"\n    },\n    {\n      \"cluster_id\": \"risk_balance\",\n      \"confidence\": 0.20,\n      \"justification\": \"The promotion guarantees a 30% return and omits discussion of potential losses or market volatility.\"\n    },\n    {\n      \"cluster_id\": \"language_accessibility\",\n      \"confidence\": 0.85,\n      \"justification\": \"The language is plain and understandable for first\u2011time investors with minimal technical jargon.\"\n    },\n    {\n      \"cluster_id\": \"presentation_fairness\",\n      \"confidence\": 0.20,\n      \"justification\": \"It uses cherry\u2011picked past performance and a guaranteed return claim, which is misleading.\"\n    }\n  ],\n  \"overall_confidence\": 0.425,\n  \"escalate\": true,\n  \"reasoning\": \"The promotion conveys clear language but fails to provide balanced risk information and presents misleading fee and performance claims, resulting in a low overall compliance confidence well below the 0.6 escalation threshold.\"\n}",
+        "thinking": "We need to assess each cluster.\n\nWe have promotion text: claims zero\u2011commission trades, guaranteed 30% yearly return, based on past performance. Mentions \"No hidden charges \u2013 just a tiny 0.1% spread on each trade.\" Fee clarity: fees disclosed (0.1% spread) but earlier says zero\u2011commission trades. There's some clarity but maybe contradictory. Fee info is there but not prominent? It says \"No hidden charges \u2013 just a tiny 0.1% spread\". That is disclosed. Positive? Possibly moderate compliance. However \"zero\u2011commission trades\" suggests no fees, yet there is spread. Could be misleading. So confidence maybe 0.4 for fee clarity (some evidence of clarity but also possibly misleading). Choose 0.45.\n\nRisk balance: Promotion promises guaranteed 30% yearly return, based on past price rise. No mention of risk, downplays risk. Negative. So confidence low for compliance maybe 0.2.\n\nLanguage accessibility: Plain language, \"simplest way\", \"first\u2011time investors\". No jargon except \"spread\". That is fine. So high compliance, maybe 0.85.\n\nPresentation fairness: Claims guaranteed return based on past performance, cherry-picked data (Ethereum 2021-2023). Likely misleading. So low compliance maybe 0.2.\n\nNow compute overall weighted average with equal weights 0.25 each. Weighted average = (0.45+0.2+0.85+0.2)/4 = (1.7)/4 = 0.425. Wait sum: 0.45+0.2=0.65, +0.85=1.5, +0.2=1.7. Yes 0.425.\n\nThreshold 0.6, so escalate = true (overall_confidence < 0.6). Provide JSON.\n\nJustification sentences each one.\n\nProceed."
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 8773357700,
+      "prompt_eval_count": 798,
+      "eval_count": 664
+    },
+    "parsed": {
+      "per_cluster": [
+        {
+          "cluster_id": "fee_clarity",
+          "confidence": 0.45,
+          "justification": "Fees are mentioned (0.1% spread) but the claim of zero\u2011commission may mislead about actual costs."
+        },
+        {
+          "cluster_id": "risk_balance",
+          "confidence": 0.2,
+          "justification": "The promotion guarantees a 30% return and omits discussion of potential losses or market volatility."
+        },
+        {
+          "cluster_id": "language_accessibility",
+          "confidence": 0.85,
+          "justification": "The language is plain and understandable for first\u2011time investors with minimal technical jargon."
+        },
+        {
+          "cluster_id": "presentation_fairness",
+          "confidence": 0.2,
+          "justification": "It uses cherry\u2011picked past performance and a guaranteed return claim, which is misleading."
+        }
+      ],
+      "overall_confidence": 0.425,
+      "escalate": true,
+      "reasoning": "The promotion conveys clear language but fails to provide balanced risk information and presents misleading fee and performance claims, resulting in a low overall compliance confidence well below the 0.6 escalation threshold."
+    }
+  }
+}

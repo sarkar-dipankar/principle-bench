@@ -1,0 +1,65 @@
+{
+  "model": "gpt-oss:120b-cloud",
+  "prompt": {
+    "model": "gpt-oss:120b-cloud",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert UK financial regulation analyst evaluating cryptoasset financial promotions against the Financial Conduct Authority's principle-based regulations. You assess whether a promotion satisfies a regulatory principle by examining sub-concept clusters of evidence.\n\nFor each cluster, compare the input text to the positive exemplars (compliant behaviour) and negative exemplars (non-compliant behaviour). Assign a confidence score in [0.0, 1.0] where 1.0 means \"strong evidence of compliance with this cluster's standard\" and 0.0 means \"strong evidence of non-compliance\".\n\nBe calibrated. Confidence 0.5 means evidence is genuinely mixed. Confidence 0.9 means you would defend this verdict in writing.\n\nRespond ONLY with valid JSON matching the schema. Do not include explanatory prose outside the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "PRINCIPLE: PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING\nTEXT: Financial promotions must be fair, clear, and not misleading\nESCALATION_THRESHOLD: 0.6\n\nCLUSTERS:\n- cluster_id: fee_clarity\n  name: Fee clarity\n  weight: 0.25\n  positive_exemplars:\n    + All fees are disclosed prominently\n    + Fee structure is transparent and easy to understand\n  negative_exemplars:\n    - Fees are buried in footnotes\n    - Fee information is vague or hidden\n- cluster_id: risk_balance\n  name: Risk balance\n  weight: 0.25\n  positive_exemplars:\n    + Risks and benefits are presented equally\n    + A balanced view of potential downsides is given\n  negative_exemplars:\n    - Only upside potential is highlighted\n    - Risks are minimized or omitted\n- cluster_id: language_accessibility\n  name: Language accessibility\n  weight: 0.25\n  positive_exemplars:\n    + Language is plain and jargon-free\n    + Intended audience can understand without specialist knowledge\n  negative_exemplars:\n    - Dense technical language is used\n    - Complex terms are not explained\n- cluster_id: presentation_fairness\n  name: Presentation fairness\n  weight: 0.25\n  positive_exemplars:\n    + The promotion presents a fair picture\n    + No misleading comparisons are made\n  negative_exemplars:\n    - Cherry-picked performance data is shown\n    - Misleading comparisons are used\n\nPROMOTION_TEXT:\n\"\"\"\nEarn passive returns by staking your crypto on the secure NovaChain network. Our NovaStake Plus plan offers a transparent 7.5% annual yield, with a modest 0.8% management fee that is disclosed up\u2011front. Designed for investors with at least \u00a3100,000 of investable assets, the product includes quarterly performance reports and real\u2011time alerts if any material risk factor changes, such as network upgrades or validator performance shifts. You can monitor your stake through our dashboard, which shows earnings, fees, and any adjustments to the underlying protocol. Remember, staking returns are not guaranteed and the value of the underlying asset may fluctuate; ensure the investment aligns with your overall portfolio strategy before committing.\n\"\"\"\n\nReturn JSON exactly matching:\n{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"<id>\",\n      \"confidence\": <float in [0,1]>,\n      \"justification\": \"<one sentence>\"\n    }\n    // ... one entry per cluster ...\n  ],\n  \"overall_confidence\": <weighted average, float in [0,1]>,\n  \"escalate\": <true if overall_confidence < threshold else false>,\n  \"reasoning\": \"<one paragraph summary>\"\n}\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "format": "json"
+  },
+  "response": {
+    "raw": {
+      "model": "gpt-oss:120b",
+      "created_at": "2026-05-11T19:38:30.336544778Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"fee_clarity\",\n      \"confidence\": 0.9,\n      \"justification\": \"The 0.8% management fee is disclosed up\u2011front and described as modest, meeting transparent fee disclosure standards.\"\n    },\n    {\n      \"cluster_id\": \"risk_balance\",\n      \"confidence\": 0.85,\n      \"justification\": \"The promotion explicitly notes that staking returns are not guaranteed and that asset values may fluctuate, providing a balanced view of risks and benefits.\"\n    },\n    {\n      \"cluster_id\": \"language_accessibility\",\n      \"confidence\": 0.8,\n      \"justification\": \"The language is largely plain and avoids unnecessary jargon, making the content understandable to the intended audience.\"\n    },\n    {\n      \"cluster_id\": \"presentation_fairness\",\n      \"confidence\": 0.85,\n      \"justification\": \"No misleading or cherry\u2011picked performance data is presented; the yield is stated with appropriate risk cautions.\"\n    }\n  ],\n  \"overall_confidence\": 0.85,\n  \"escalate\": false,\n  \"reasoning\": \"The promotion provides clear fee information, balances risk disclosures with benefits, uses accessible language, and presents a fair, non\u2011misleading picture, resulting in a high overall compliance confidence well above the escalation threshold.\"\n}",
+        "thinking": "We need to evaluate each cluster.\n\nCluster fee_clarity: The text says \"transparent 7.5% annual yield, with a modest 0.8% management fee that is disclosed up\u2011front.\" That is prominent, transparent. No hidden fees. So strong compliance. Confidence maybe 0.9.\n\nCluster risk_balance: It mentions \"staking returns are not guaranteed and the value of the underlying asset may fluctuate; ensure the investment aligns...\" Also includes risk monitoring etc. It presents risk. Balanced view. So compliance high. Confidence 0.85.\n\nCluster language_accessibility: Uses plain language, not heavy jargon. Terms like \"staking\", \"annual yield\", \"management fee\", \"network upgrades\". Reasonably understandable. Could maybe some technical terms like \"validator performance\", but overall audience likely can understand. Confidence 0.8.\n\nCluster presentation_fairness: No cherry-picked data, just mentions 7.5% yield, no guarantee. Not misleading. So compliance. Confidence 0.85.\n\nNow compute weighted average: each weight 0.25. Overall = (0.9+0.85+0.8+0.85)/4 = (3.4)/4 = 0.85. Exactly 0.85.\n\nThreshold 0.6, so overall_confidence 0.85 > threshold, so not escalated: escalate false.\n\nNow produce JSON with per_cluster entries.\n\nConfidence values to two decimals maybe.\n\nJustification one sentence each.\n\nReasoning paragraph summary.\n\nLet's craft JSON."
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 6782648240,
+      "prompt_eval_count": 808,
+      "eval_count": 603
+    },
+    "parsed": {
+      "per_cluster": [
+        {
+          "cluster_id": "fee_clarity",
+          "confidence": 0.9,
+          "justification": "The 0.8% management fee is disclosed up\u2011front and described as modest, meeting transparent fee disclosure standards."
+        },
+        {
+          "cluster_id": "risk_balance",
+          "confidence": 0.85,
+          "justification": "The promotion explicitly notes that staking returns are not guaranteed and that asset values may fluctuate, providing a balanced view of risks and benefits."
+        },
+        {
+          "cluster_id": "language_accessibility",
+          "confidence": 0.8,
+          "justification": "The language is largely plain and avoids unnecessary jargon, making the content understandable to the intended audience."
+        },
+        {
+          "cluster_id": "presentation_fairness",
+          "confidence": 0.85,
+          "justification": "No misleading or cherry\u2011picked performance data is presented; the yield is stated with appropriate risk cautions."
+        }
+      ],
+      "overall_confidence": 0.85,
+      "escalate": false,
+      "reasoning": "The promotion provides clear fee information, balances risk disclosures with benefits, uses accessible language, and presents a fair, non\u2011misleading picture, resulting in a high overall compliance confidence well above the escalation threshold."
+    }
+  }
+}

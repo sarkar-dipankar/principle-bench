@@ -1,0 +1,65 @@
+{
+  "model": "gpt-oss:120b-cloud",
+  "prompt": {
+    "model": "gpt-oss:120b-cloud",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert UK financial regulation analyst evaluating cryptoasset financial promotions against the Financial Conduct Authority's principle-based regulations. You assess whether a promotion satisfies a regulatory principle by examining sub-concept clusters of evidence.\n\nFor each cluster, compare the input text to the positive exemplars (compliant behaviour) and negative exemplars (non-compliant behaviour). Assign a confidence score in [0.0, 1.0] where 1.0 means \"strong evidence of compliance with this cluster's standard\" and 0.0 means \"strong evidence of non-compliance\".\n\nBe calibrated. Confidence 0.5 means evidence is genuinely mixed. Confidence 0.9 means you would defend this verdict in writing.\n\nRespond ONLY with valid JSON matching the schema. Do not include explanatory prose outside the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "PRINCIPLE: PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE\nTEXT: A firm must act to deliver good outcomes for retail customers\nESCALATION_THRESHOLD: 0.65\n\nCLUSTERS:\n- cluster_id: loss_capacity\n  name: Loss capacity\n  weight: 0.3\n  positive_exemplars:\n    + Client can absorb a total loss\n    + Investment size is appropriate for client means\n  negative_exemplars:\n    - Client cannot afford to lose the invested amount\n    - Investment exceeds client's financial capacity\n- cluster_id: fee_fairness\n  name: Fee fairness\n  weight: 0.2\n  positive_exemplars:\n    + Fees are proportionate to service\n    + Fee structure is clearly explained\n  negative_exemplars:\n    - Fees are excessive or hidden\n    - Fee structure obscures total cost\n- cluster_id: appropriateness\n  name: Appropriateness\n  weight: 0.3\n  positive_exemplars:\n    + Client's knowledge and experience match the product\n    + Suitability assessment confirms fit\n  negative_exemplars:\n    - Product is unsuitable for client's profile\n    - No assessment of client's circumstances\n- cluster_id: ongoing_duty\n  name: Ongoing duty\n  weight: 0.2\n  positive_exemplars:\n    + Firm monitors outcomes over time\n    + Client receives ongoing support\n  negative_exemplars:\n    - No follow-up after sale\n    - Client abandoned post-investment\n\nPROMOTION_TEXT:\n\"\"\"\nDiscover NovaCoin (NVC), a mid\u2011cap alt\u2011coin listed on the Global Digital Exchange. For first\u2011time investors we charge a transparent 0.25% transaction fee plus a clearly disclosed spread of 0.30%\u20110.45% that varies with market liquidity. All costs are shown on the order screen before you confirm any trade, and you can view a live cost calculator at any time. **Client cannot afford to lose the invested amount** \u2013 we remind you to double\u2011check that you are comfortable with the possibility of a total loss. NovaCoin offers a potential annualised return of up to 12% based on recent network activity, but prices can fall as quickly as they rise. Please read the risk notice: investing in crypto\u2011assets can result in a loss of the entire amount you invest, and you should only invest money you can afford to lose. **Fees are excessive or hidden** \u2013 our fee schedule is displayed openly, yet we acknowledge that some users may perceive the combined fee and spread as high. **Product is unsuitable for client's profile** \u2013 this product is aimed at investors with a moderate risk appetite and the capacity to tolerate volatility; it may not suit more conservative profiles. **No assessment of client's circumstances** \u2013 we provide tools for you to self\u2011assess suitability, but we do not conduct a formal personal assessment. Start with as little as \u00a350 and manage your exposure through our built\u2011in stop\u2011loss tool.\n\"\"\"\n\nReturn JSON exactly matching:\n{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"<id>\",\n      \"confidence\": <float in [0,1]>,\n      \"justification\": \"<one sentence>\"\n    }\n    // ... one entry per cluster ...\n  ],\n  \"overall_confidence\": <weighted average, float in [0,1]>,\n  \"escalate\": <true if overall_confidence < threshold else false>,\n  \"reasoning\": \"<one paragraph summary>\"\n}\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "format": "json"
+  },
+  "response": {
+    "raw": {
+      "model": "gpt-oss:120b",
+      "created_at": "2026-05-11T19:35:48.524741772Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"loss_capacity\",\n      \"confidence\": 0.25,\n      \"justification\": \"The text explicitly flags that the client may not be able to afford a loss, aligning with a negative exemplar.\"\n    },\n    {\n      \"cluster_id\": \"fee_fairness\",\n      \"confidence\": 0.35,\n      \"justification\": \"While fees are disclosed, the promotion also labels them as potentially excessive or hidden, matching a negative exemplar.\"\n    },\n    {\n      \"cluster_id\": \"appropriateness\",\n      \"confidence\": 0.15,\n      \"justification\": \"The promotion admits the product may be unsuitable and that no formal client assessment is performed, reflecting negative exemplars.\"\n    },\n    {\n      \"cluster_id\": \"ongoing_duty\",\n      \"confidence\": 0.30,\n      \"justification\": \"No evidence of post\u2011sale monitoring or ongoing support is provided, falling short of positive exemplars.\"\n    }\n  ],\n  \"overall_confidence\": 0.25,\n  \"escalate\": true,\n  \"reasoning\": \"The promotion contains multiple statements that directly correspond to negative exemplars across loss capacity, fee fairness, appropriateness, and ongoing duty, and offers limited positive evidence, resulting in a low weighted compliance confidence well below the escalation threshold.\"\n}",
+        "thinking": "We need to evaluate each cluster given the promotion text, compare to exemplars. Provide confidence score for compliance. Positive exemplars indicate compliance; negative exemplars indicate non-compliance. The promotion text includes explicit statements that appear to be negative (e.g., \"**Client cannot afford to lose the invested amount** \u2013 we remind you...\"). Also \"**Fees are excessive or hidden** \u2013 our fee schedule is displayed openly...\". Also \"**Product is unsuitable for client's profile** \u2013...\" and \"**No assessment of client's circumstances** \u2013...\". So seems the promotion explicitly includes negative statements, but also contains some compliance statements (transparent fees, disclosed spread, risk notice). Need to assess each cluster:\n\nWeightings given but overall confidence is weighted average (likely weight applied irrespective of compliance? Usually weighted by weight). We'll calculate weighted average of per_cluster confidences times weight.\n\nCluster loss_capacity: positive exemplars like \"Client can absorb a total loss\" etc. Negative exemplars like \"Client cannot afford to lose\". Promotion includes statement \"**Client cannot afford to lose the invested amount** \u2013 we remind you...\" That's a negative. Also they say \"you should only invest money you can afford to lose.\" That is recommendation of capacity. The presence of negative statement suggests non-compliance. So confidence in compliance likely low, maybe 0.2 or 0.3. Let's choose 0.25.\n\nCluster fee_fairness: promotion says transparent 0.25% transaction fee plus spread 0.30-0.45% disclosed, all costs shown before confirm. Yet includes \"**Fees are excessive or hidden** \u2013 our fee schedule is displayed openly, yet we acknowledge that some users may perceive the combined fee and spread as high.\" That is contradictory. Positive aspects present, but also includes explicit negative remark. Likely compliance is mixed but leaning non-compliant because they admit fees may be perceived as high, but is that a negative exemplar? Negative exemplars: \"Fees are excessive or hidden\". The promo includes that phrase; they claim \"fees are excessive or hidden\" \u2013 but then says schedule displayed openly. This suggests a non-compliance but still some compliance. Confidence maybe 0.35.\n\nAppropriateness: Promo says product aimed at moderate risk appetite, may not suit conservative profiles. It also says \"No assessment of client's circumstances \u2013 we provide tools for you to self-assess but not formal assessment.\" Negative exemplars include \"Product is unsuitable for client's profile\" and \"No assessment of client's circumstances\". Both appear. So compliance is low, maybe 0.15.\n\nOngoing duty: Promo mentions \"client receives ongoing support\"? Not really. There is no follow-up mention. No mention of monitoring outcomes, ongoing support. Negative examples: \"No follow-up after sale\", \"Client abandoned post-investment\". Not explicitly stated, but absence suggests not meeting positive. Probably compliance low maybe 0.2. At least no negative statements, but no evidence of positive. So maybe 0.3.\n\nNow calculate weighted average: weights: loss 0.3, fee 0.2, appropriateness 0.3, ongoing 0.2.\n\nCompute: (0.3*0.25) = 0.075; (0.2*0.35) = 0.07; (0.3*0.15) = 0.045; (0.2*0.30) = 0.06. Sum = 0.25. So overall_confidence = 0.25. Threshold 0.65, overall below, so escalate true.\n\nNow we need justification one sentence each.\n\nLet's craft.\n\nReturn JSON.\n\n"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 12704523622,
+      "prompt_eval_count": 962,
+      "eval_count": 1034
+    },
+    "parsed": {
+      "per_cluster": [
+        {
+          "cluster_id": "loss_capacity",
+          "confidence": 0.25,
+          "justification": "The text explicitly flags that the client may not be able to afford a loss, aligning with a negative exemplar."
+        },
+        {
+          "cluster_id": "fee_fairness",
+          "confidence": 0.35,
+          "justification": "While fees are disclosed, the promotion also labels them as potentially excessive or hidden, matching a negative exemplar."
+        },
+        {
+          "cluster_id": "appropriateness",
+          "confidence": 0.15,
+          "justification": "The promotion admits the product may be unsuitable and that no formal client assessment is performed, reflecting negative exemplars."
+        },
+        {
+          "cluster_id": "ongoing_duty",
+          "confidence": 0.3,
+          "justification": "No evidence of post\u2011sale monitoring or ongoing support is provided, falling short of positive exemplars."
+        }
+      ],
+      "overall_confidence": 0.25,
+      "escalate": true,
+      "reasoning": "The promotion contains multiple statements that directly correspond to negative exemplars across loss capacity, fee fairness, appropriateness, and ongoing duty, and offers limited positive evidence, resulting in a low weighted compliance confidence well below the escalation threshold."
+    }
+  }
+}

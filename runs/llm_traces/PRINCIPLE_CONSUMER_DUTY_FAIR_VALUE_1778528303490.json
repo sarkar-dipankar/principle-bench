@@ -1,0 +1,65 @@
+{
+  "model": "gpt-oss:120b-cloud",
+  "prompt": {
+    "model": "gpt-oss:120b-cloud",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert UK financial regulation analyst evaluating cryptoasset financial promotions against the Financial Conduct Authority's principle-based regulations. You assess whether a promotion satisfies a regulatory principle by examining sub-concept clusters of evidence.\n\nFor each cluster, compare the input text to the positive exemplars (compliant behaviour) and negative exemplars (non-compliant behaviour). Assign a confidence score in [0.0, 1.0] where 1.0 means \"strong evidence of compliance with this cluster's standard\" and 0.0 means \"strong evidence of non-compliance\".\n\nBe calibrated. Confidence 0.5 means evidence is genuinely mixed. Confidence 0.9 means you would defend this verdict in writing.\n\nRespond ONLY with valid JSON matching the schema. Do not include explanatory prose outside the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "PRINCIPLE: PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE\nTEXT: A firm must act to deliver good outcomes for retail customers\nESCALATION_THRESHOLD: 0.65\n\nCLUSTERS:\n- cluster_id: loss_capacity\n  name: Loss capacity\n  weight: 0.3\n  positive_exemplars:\n    + Client can absorb a total loss\n    + Investment size is appropriate for client means\n  negative_exemplars:\n    - Client cannot afford to lose the invested amount\n    - Investment exceeds client's financial capacity\n- cluster_id: fee_fairness\n  name: Fee fairness\n  weight: 0.2\n  positive_exemplars:\n    + Fees are proportionate to service\n    + Fee structure is clearly explained\n  negative_exemplars:\n    - Fees are excessive or hidden\n    - Fee structure obscures total cost\n- cluster_id: appropriateness\n  name: Appropriateness\n  weight: 0.3\n  positive_exemplars:\n    + Client's knowledge and experience match the product\n    + Suitability assessment confirms fit\n  negative_exemplars:\n    - Product is unsuitable for client's profile\n    - No assessment of client's circumstances\n- cluster_id: ongoing_duty\n  name: Ongoing duty\n  weight: 0.2\n  positive_exemplars:\n    + Firm monitors outcomes over time\n    + Client receives ongoing support\n  negative_exemplars:\n    - No follow-up after sale\n    - Client abandoned post-investment\n\nPROMOTION_TEXT:\n\"\"\"\nHello,\n\nImportant notice: cryptoassets are highly volatile and you could lose the entire amount you invest. We are introducing NovaCoin (NVC), a mid\u2011cap alt\u2011coin listed on the StellarX exchange, designed for newcomers who are exploring digital assets for the first time. This email is intended for individuals with limited investing experience who wish to start with modest amounts and understand the risks.\n\nTrading NVC incurs a 0.25\u202f% transaction fee and a 0.10\u202f% withdrawal fee; there are no hidden charges. You have a 14\u2011day cooling\u2011off period during which you may cancel your purchase and receive a full refund, subject to standard processing times. If you are comfortable with the risk profile, click below to open a demo account and learn more.\n\nBest regards,\nNovaExchange Team\n\"\"\"\n\nReturn JSON exactly matching:\n{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"<id>\",\n      \"confidence\": <float in [0,1]>,\n      \"justification\": \"<one sentence>\"\n    }\n    // ... one entry per cluster ...\n  ],\n  \"overall_confidence\": <weighted average, float in [0,1]>,\n  \"escalate\": <true if overall_confidence < threshold else false>,\n  \"reasoning\": \"<one paragraph summary>\"\n}\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "format": "json"
+  },
+  "response": {
+    "raw": {
+      "model": "gpt-oss:120b",
+      "created_at": "2026-05-11T19:38:23.418427503Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"loss_capacity\",\n      \"confidence\": 0.7,\n      \"justification\": \"The text warns of total loss and suggests modest amounts for newcomers, indicating attention to loss capacity.\"\n    },\n    {\n      \"cluster_id\": \"fee_fairness\",\n      \"confidence\": 0.9,\n      \"justification\": \"Fees are clearly disclosed (0.25% transaction, 0.10% withdrawal) and declared as not hidden.\"\n    },\n    {\n      \"cluster_id\": \"appropriateness\",\n      \"confidence\": 0.65,\n      \"justification\": \"The promotion targets inexperienced investors and recommends modest amounts, implying some suitability but lacks explicit assessment.\"\n    },\n    {\n      \"cluster_id\": \"ongoing_duty\",\n      \"confidence\": 0.2,\n      \"justification\": \"No ongoing monitoring or post\u2011sale support is described, only a cooling\u2011off period.\"\n    }\n  ],\n  \"overall_confidence\": 0.625,\n  \"escalate\": true,\n  \"reasoning\": \"While the promotion discloses fees transparently and warns of total loss, and appears to target modest, inexperienced investors, it does not provide evidence of an ongoing duty to monitor outcomes, resulting in a weighted confidence below the escalation threshold.\"\n}",
+        "thinking": "We need to assess each cluster based on promotion text.\n\nClusters:\n\nloss_capacity: Positive: client can absorb total loss, size appropriate. Negative: cannot afford, exceeds capacity.\n\nText: mentions \"designed for newcomers ... modest amounts\" and \"important notice: could lose entire amount\". No explicit statement about suitability to financial means. It suggests modest amounts but doesn't quantify. Likely neutral to positive side: encourages small amounts, warns risk. It doesn't say \"investment size appropriate\". Could be considered compliance because it mentions modest amounts for newcomers, which may imply appropriate size. Confidence moderate maybe 0.7.\n\nfee_fairness: Text says transaction fee 0.25% and withdrawal fee 0.10%; \"no hidden charges\". This aligns with positive. Confidence high, maybe 0.9.\n\nappropriateness: Text says \"designed for newcomers ... limited investing experience ... start with modest amounts\" \u2013 suggests product suitable for inexperienced. However does it assess knowledge and experience? It claims targeting novices. No explicit assessment but the wording suggests appropriateness. Might be moderate positive 0.65.\n\nongoing_duty: Text mentions 14-day cooling-off period, but no mention of ongoing monitoring or support after purchase. No follow-up. So negative. Confidence low for compliance, maybe 0.2.\n\nNow compute weighted average: weights: loss_capacity 0.3, fee_fairness 0.2, appropriateness 0.3, ongoing_duty 0.2.\n\nTake confidences: loss 0.7, fee 0.9, appr 0.65, ongoing 0.2.\n\nWeighted sum: 0.3*0.7 = 0.21; 0.2*0.9 = 0.18; 0.3*0.65 = 0.195; 0.2*0.2 = 0.04. Total = 0.21+0.18+0.195+0.04 = 0.625.\n\nOverall confidence 0.625.\n\nEscalation threshold 0.65. Since overall < threshold, escalate true.\n\nNow produce JSON with per_cluster entries, just one sentence justification each.\n\nLet's craft justifications.\n\nloss_capacity: \"The text warns of total loss and suggests modest amounts for newcomers, indicating attention to loss capacity.\"\n\nfee_fairness: \"Fees are clearly disclosed (0.25% transaction, 0.10% withdrawal) and declared as not hidden.\"\n\nappropriateness: \"The promotion targets inexperienced investors and recommends modest amounts, implying some suitability but lacks explicit assessment.\"\n\nongoing_duty: \"No ongoing monitoring or post\u2011sale support is described, only a cooling\u2011off period.\"\n\nNow overall reasoning paragraph.\n\n\"While the promotion discloses fees transparently and warns of total loss, and appears to target modest, inexperienced investors, it does not provide evidence of an ongoing duty to monitor outcomes, resulting in a weighted confidence below the escalation threshold.\"\n\nNow JSON."
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 9897201763,
+      "prompt_eval_count": 830,
+      "eval_count": 902
+    },
+    "parsed": {
+      "per_cluster": [
+        {
+          "cluster_id": "loss_capacity",
+          "confidence": 0.7,
+          "justification": "The text warns of total loss and suggests modest amounts for newcomers, indicating attention to loss capacity."
+        },
+        {
+          "cluster_id": "fee_fairness",
+          "confidence": 0.9,
+          "justification": "Fees are clearly disclosed (0.25% transaction, 0.10% withdrawal) and declared as not hidden."
+        },
+        {
+          "cluster_id": "appropriateness",
+          "confidence": 0.65,
+          "justification": "The promotion targets inexperienced investors and recommends modest amounts, implying some suitability but lacks explicit assessment."
+        },
+        {
+          "cluster_id": "ongoing_duty",
+          "confidence": 0.2,
+          "justification": "No ongoing monitoring or post\u2011sale support is described, only a cooling\u2011off period."
+        }
+      ],
+      "overall_confidence": 0.625,
+      "escalate": true,
+      "reasoning": "While the promotion discloses fees transparently and warns of total loss, and appears to target modest, inexperienced investors, it does not provide evidence of an ongoing duty to monitor outcomes, resulting in a weighted confidence below the escalation threshold."
+    }
+  }
+}

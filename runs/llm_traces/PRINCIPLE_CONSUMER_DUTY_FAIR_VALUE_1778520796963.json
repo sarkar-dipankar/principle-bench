@@ -1,0 +1,65 @@
+{
+  "model": "gpt-oss:120b-cloud",
+  "prompt": {
+    "model": "gpt-oss:120b-cloud",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert UK financial regulation analyst evaluating cryptoasset financial promotions against the Financial Conduct Authority's principle-based regulations. You assess whether a promotion satisfies a regulatory principle by examining sub-concept clusters of evidence.\n\nFor each cluster, compare the input text to the positive exemplars (compliant behaviour) and negative exemplars (non-compliant behaviour). Assign a confidence score in [0.0, 1.0] where 1.0 means \"strong evidence of compliance with this cluster's standard\" and 0.0 means \"strong evidence of non-compliance\".\n\nBe calibrated. Confidence 0.5 means evidence is genuinely mixed. Confidence 0.9 means you would defend this verdict in writing.\n\nRespond ONLY with valid JSON matching the schema. Do not include explanatory prose outside the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "PRINCIPLE: PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE\nTEXT: A firm must act to deliver good outcomes for retail customers\nESCALATION_THRESHOLD: 0.65\n\nCLUSTERS:\n- cluster_id: loss_capacity\n  name: Loss capacity\n  weight: 0.3\n  positive_exemplars:\n    + Client can absorb a total loss\n    + Investment size is appropriate for client means\n  negative_exemplars:\n    - Client cannot afford to lose the invested amount\n    - Investment exceeds client's financial capacity\n- cluster_id: fee_fairness\n  name: Fee fairness\n  weight: 0.2\n  positive_exemplars:\n    + Fees are proportionate to service\n    + Fee structure is clearly explained\n  negative_exemplars:\n    - Fees are excessive or hidden\n    - Fee structure obscures total cost\n- cluster_id: appropriateness\n  name: Appropriateness\n  weight: 0.3\n  positive_exemplars:\n    + Client's knowledge and experience match the product\n    + Suitability assessment confirms fit\n  negative_exemplars:\n    - Product is unsuitable for client's profile\n    - No assessment of client's circumstances\n- cluster_id: ongoing_duty\n  name: Ongoing duty\n  weight: 0.2\n  positive_exemplars:\n    + Firm monitors outcomes over time\n    + Client receives ongoing support\n  negative_exemplars:\n    - No follow-up after sale\n    - Client abandoned post-investment\n\nPROMOTION_TEXT:\n\"\"\"\nGenerate ongoing yields by locking your crypto on the robust NovaChain platform. Our NovaStake Advantage scheme provides a clear 7.5% yearly return, with a modest 0.8% administration charge that is presented upfront. It is aimed at individuals holding a minimum of \u00a3100,000 in liquid capital. The offering supplies four\u2011monthly performance summaries and instant notifications of any significant risk shifts, such as protocol upgrades or validator efficiency variations. You may track your position via the portal, which displays profits, charges, and any protocol modifications. Keep in mind that yields are not assured and the asset price can vary; verify that the allocation fits your broader investment plan prior to proceeding.\n\"\"\"\n\nReturn JSON exactly matching:\n{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"<id>\",\n      \"confidence\": <float in [0,1]>,\n      \"justification\": \"<one sentence>\"\n    }\n    // ... one entry per cluster ...\n  ],\n  \"overall_confidence\": <weighted average, float in [0,1]>,\n  \"escalate\": <true if overall_confidence < threshold else false>,\n  \"reasoning\": \"<one paragraph summary>\"\n}\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "format": "json"
+  },
+  "response": {
+    "raw": {
+      "model": "gpt-oss:120b",
+      "created_at": "2026-05-11T17:33:16.8650448Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"loss_capacity\",\n      \"confidence\": 0.8,\n      \"justification\": \"The promotion targets individuals with at least \u00a3100,000 in liquid capital, suggesting they can absorb a total loss.\"\n    },\n    {\n      \"cluster_id\": \"fee_fairness\",\n      \"confidence\": 0.9,\n      \"justification\": \"The 0.8% administration charge is disclosed up\u2011front and clearly described.\"\n    },\n    {\n      \"cluster_id\": \"appropriateness\",\n      \"confidence\": 0.4,\n      \"justification\": \"No explicit suitability assessment or reference to the client's knowledge/experience is provided.\"\n    },\n    {\n      \"cluster_id\": \"ongoing_duty\",\n      \"confidence\": 0.85,\n      \"justification\": \"Four\u2011monthly performance summaries and real\u2011time risk notifications demonstrate ongoing monitoring and support.\"\n    }\n  ],\n  \"overall_confidence\": 0.71,\n  \"escalate\": false,\n  \"reasoning\": \"The promotion generally meets the loss capacity, fee fairness, and ongoing duty standards, but lacks clear evidence of a suitability assessment, resulting in a mixed overall score that remains above the escalation threshold.\"\n}",
+        "thinking": "We need to evaluate each cluster.\n\nWe have promotion text describing crypto staking with 7.5% yearly return, 0.8% admin charge upfront, aimed at individuals holding minimum \u00a3100,000 in liquid capital. Provides performance summaries, risk shift notifications. Mentions yields not assured and asset price can vary; verify allocation fits broader plan.\n\nNow cluster definitions:\n\nloss_capacity: positive if client can absorb total loss and investment size appropriate for means. Negative if cannot afford loss or exceeds capacity. Text says aimed at individuals holding minimum \u00a3100,000 in liquid capital. That's high threshold, implying they have substantial capital, likely able to absorb loss. It doesn't explicitly say they can absorb total loss, but the high threshold suggests targeting high net worth. So evidence leaning positive. Confidence maybe 0.8.\n\nfee_fairness: fee is 0.8% administration charge presented upfront. That's clear. No hidden fees. Positive. Confidence 0.9.\n\nappropriateness: positive if client's knowledge/experience match product, suitability assessment confirms. Text does not mention suitability assessment, nor knowledge. However it targets individuals with \u00a3100k liquid capital, which could suggest some sophistication, but not explicit. Also they state verify allocation fits broader plan prior to proceeding, which is a caution. No explicit suitability assessment. So evidence mixed leaning slightly negative maybe 0.4.\n\nongoing_duty: positive if firm monitors outcomes, provides ongoing support. Text says four\u2011monthly performance summaries and instant notifications of risk shifts, ability to track via portal. That's ongoing monitoring. Positive. Confidence 0.85.\n\nNow compute weighted average: weights: loss_capacity 0.3 *0.8 =0.24; fee_fairness 0.2 *0.9 =0.18; appropriateness 0.3 *0.4 =0.12; ongoing_duty 0.2 *0.85 =0.17. Sum =0.71. Divide by total weight 1 (since they sum to 1). overall_confidence=0.71.\n\nThreshold is 0.65. Since overall_confidence (0.71) >=0.65, escalate false.\n\nNow produce JSON.\n\nJustification sentences one per cluster.\n\nLet's craft.\n\n"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 11896177799,
+      "prompt_eval_count": 801,
+      "eval_count": 732
+    },
+    "parsed": {
+      "per_cluster": [
+        {
+          "cluster_id": "loss_capacity",
+          "confidence": 0.8,
+          "justification": "The promotion targets individuals with at least \u00a3100,000 in liquid capital, suggesting they can absorb a total loss."
+        },
+        {
+          "cluster_id": "fee_fairness",
+          "confidence": 0.9,
+          "justification": "The 0.8% administration charge is disclosed up\u2011front and clearly described."
+        },
+        {
+          "cluster_id": "appropriateness",
+          "confidence": 0.4,
+          "justification": "No explicit suitability assessment or reference to the client's knowledge/experience is provided."
+        },
+        {
+          "cluster_id": "ongoing_duty",
+          "confidence": 0.85,
+          "justification": "Four\u2011monthly performance summaries and real\u2011time risk notifications demonstrate ongoing monitoring and support."
+        }
+      ],
+      "overall_confidence": 0.71,
+      "escalate": false,
+      "reasoning": "The promotion generally meets the loss capacity, fee fairness, and ongoing duty standards, but lacks clear evidence of a suitability assessment, resulting in a mixed overall score that remains above the escalation threshold."
+    }
+  }
+}

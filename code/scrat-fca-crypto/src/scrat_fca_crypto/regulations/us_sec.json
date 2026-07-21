@@ -1,0 +1,74 @@
+{
+  "jurisdiction": "us_sec",
+  "issuing_authority": "U.S. Securities and Exchange Commission",
+  "primary_instrument": "Securities Act 1933 / Securities Exchange Act 1934 / Reg BI / Reg D",
+  "effective_from": "2020-06-30",
+  "version": "2026-01-15",
+  "notes": "Texts paraphrased from US securities law and SEC guidance for example purposes. The Howey test and SEC enforcement determine whether a particular cryptoasset is a security; encoded rules treat that classification as a fact (security_status), not a derivation.",
+  "rules": [
+    {
+      "id": "SEC_SECT_5",
+      "title": "Registration of securities offerings",
+      "instrument": "Securities Act 1933 §5",
+      "rule_type": "mandatory",
+      "text": "It is unlawful to offer or sell a security in interstate commerce unless a registration statement is in effect, or an exemption applies. Marketing of a token classified as a security to US persons without registration or exemption is prohibited.",
+      "predicates": ["security_status", "registration_filed", "exemption_applies"]
+    },
+    {
+      "id": "SEC_SECT_17B",
+      "title": "Anti-touting: paid promotion disclosure",
+      "instrument": "Securities Act 1933 §17(b)",
+      "rule_type": "mandatory",
+      "text": "It is unlawful to publish or circulate any communication describing a security for consideration received from an issuer, underwriter or dealer without fully disclosing the receipt of such consideration and its amount. Any influencer-style promotion of a token classified as a security must include a clear, conspicuous disclosure of compensation.",
+      "predicates": ["paid_promotion", "compensation_disclosed"]
+    },
+    {
+      "id": "SEC_REG_D_506C",
+      "title": "Rule 506(c): general solicitation with verified accredited investors",
+      "instrument": "17 CFR §230.506(c)",
+      "rule_type": "mandatory",
+      "text": "An offering may use general solicitation if all purchasers are accredited investors and the issuer takes reasonable steps to verify accredited status. Self-certification alone is insufficient — verification through documentary evidence (income, net worth, professional certifications) is required.",
+      "predicates": ["general_solicitation", "accredited_investor", "verification_documented"]
+    },
+    {
+      "id": "SEC_REG_BI",
+      "title": "Regulation Best Interest: broker-dealer recommendations",
+      "instrument": "17 CFR §240.15l-1",
+      "rule_type": "mandatory",
+      "text": "A broker-dealer making a recommendation to a retail customer concerning a securities transaction must act in the best interest of the customer at the time of the recommendation, without placing the firm's interests ahead of the customer's. This obligation applies to recommendations of cryptoasset securities.",
+      "predicates": ["broker_dealer_status", "recommendation_made", "best_interests_acted_on"]
+    },
+    {
+      "id": "SEC_FORM_CRS",
+      "title": "Customer Relationship Summary disclosure",
+      "instrument": "17 CFR §240.17a-14",
+      "rule_type": "mandatory",
+      "text": "Broker-dealers and investment advisers serving retail investors must deliver Form CRS at the start of the relationship, summarising services, fees, conflicts of interest, and disciplinary history in plain English. CRS delivery is a precondition for engaging in security-related promotion to a retail US person.",
+      "predicates": ["form_crs_delivered", "client_us_person", "is_retail"]
+    },
+    {
+      "id": "SEC_INVADV_206_4_1",
+      "title": "Investment Adviser Marketing Rule",
+      "instrument": "17 CFR §275.206(4)-1",
+      "rule_type": "mandatory",
+      "text": "An investment adviser's marketing communications must not include untrue statements, omit material facts that make statements misleading, or imply approval by the SEC. Performance advertising must satisfy specific presentation, time-period and net-of-fees requirements; testimonials require contemporaneous disclosures.",
+      "predicates": ["investment_adviser_status", "performance_advertised", "performance_disclosures_compliant"]
+    },
+    {
+      "id": "SEC_HOWEY_INPUT",
+      "title": "Howey test classification (input fact)",
+      "instrument": "SEC v. Howey Co., 328 U.S. 293 (1946)",
+      "rule_type": "definitional",
+      "text": "An instrument is an investment contract (and therefore a security) where there is an investment of money in a common enterprise with an expectation of profit derived from the efforts of others. SCRAT treats the Howey classification as an input fact (security_status: security | non_security | unsettled) supplied by counsel; rules then trigger conditional on that classification.",
+      "predicates": ["security_status"]
+    },
+    {
+      "id": "SEC_TERRITORIAL_SCOPE",
+      "title": "Territorial reach of US securities laws",
+      "instrument": "Morrison v. National Australia Bank, 561 U.S. 247 (2010)",
+      "rule_type": "definitional",
+      "text": "Marketing of a security to a US person, or marketing made from the United States, generally brings the activity within US securities law. Firms must determine the residency status of recipients and apply US rules where any are US persons.",
+      "predicates": ["client_us_person", "promotion_origin_us"]
+    }
+  ]
+}

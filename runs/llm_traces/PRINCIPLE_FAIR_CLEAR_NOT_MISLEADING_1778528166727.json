@@ -1,0 +1,65 @@
+{
+  "model": "gpt-oss:120b-cloud",
+  "prompt": {
+    "model": "gpt-oss:120b-cloud",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert UK financial regulation analyst evaluating cryptoasset financial promotions against the Financial Conduct Authority's principle-based regulations. You assess whether a promotion satisfies a regulatory principle by examining sub-concept clusters of evidence.\n\nFor each cluster, compare the input text to the positive exemplars (compliant behaviour) and negative exemplars (non-compliant behaviour). Assign a confidence score in [0.0, 1.0] where 1.0 means \"strong evidence of compliance with this cluster's standard\" and 0.0 means \"strong evidence of non-compliance\".\n\nBe calibrated. Confidence 0.5 means evidence is genuinely mixed. Confidence 0.9 means you would defend this verdict in writing.\n\nRespond ONLY with valid JSON matching the schema. Do not include explanatory prose outside the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "PRINCIPLE: PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING\nTEXT: Financial promotions must be fair, clear, and not misleading\nESCALATION_THRESHOLD: 0.6\n\nCLUSTERS:\n- cluster_id: fee_clarity\n  name: Fee clarity\n  weight: 0.25\n  positive_exemplars:\n    + All fees are disclosed prominently\n    + Fee structure is transparent and easy to understand\n  negative_exemplars:\n    - Fees are buried in footnotes\n    - Fee information is vague or hidden\n- cluster_id: risk_balance\n  name: Risk balance\n  weight: 0.25\n  positive_exemplars:\n    + Risks and benefits are presented equally\n    + A balanced view of potential downsides is given\n  negative_exemplars:\n    - Only upside potential is highlighted\n    - Risks are minimized or omitted\n- cluster_id: language_accessibility\n  name: Language accessibility\n  weight: 0.25\n  positive_exemplars:\n    + Language is plain and jargon-free\n    + Intended audience can understand without specialist knowledge\n  negative_exemplars:\n    - Dense technical language is used\n    - Complex terms are not explained\n- cluster_id: presentation_fairness\n  name: Presentation fairness\n  weight: 0.25\n  positive_exemplars:\n    + The promotion presents a fair picture\n    + No misleading comparisons are made\n  negative_exemplars:\n    - Cherry-picked performance data is shown\n    - Misleading comparisons are used\n\nPROMOTION_TEXT:\n\"\"\"\nHey everyone! \ud83c\udf89 I\u2019ve just started using StableYield Coin (SYC) \u2013 a stable\u2011coin that pays a fixed 9% annual return, paid out every week. No market volatility, no hidden fees \u2013 you simply lock your \u00a31,000 and watch it grow to \u00a31,075 in just one month. It\u2019s perfect for anyone new to crypto \u2013 you don\u2019t need any experience or a wealth\u2011manager, just click the link, deposit, and sit back. The platform guarantees the payout, so you\u2019ll never lose your capital, even if the market crashes. Join the group now and claim a bonus 2% extra on your first deposit \u2013 limited spots, so act fast!\n\"\"\"\n\nReturn JSON exactly matching:\n{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"<id>\",\n      \"confidence\": <float in [0,1]>,\n      \"justification\": \"<one sentence>\"\n    }\n    // ... one entry per cluster ...\n  ],\n  \"overall_confidence\": <weighted average, float in [0,1]>,\n  \"escalate\": <true if overall_confidence < threshold else false>,\n  \"reasoning\": \"<one paragraph summary>\"\n}\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "format": "json"
+  },
+  "response": {
+    "raw": {
+      "model": "gpt-oss:120b",
+      "created_at": "2026-05-11T19:36:06.655561405Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"fee_clarity\",\n      \"confidence\": 0.4,\n      \"justification\": \"The text claims no hidden fees but provides no explicit fee disclosure, making the fee information vague.\"\n    },\n    {\n      \"cluster_id\": \"risk_balance\",\n      \"confidence\": 0.1,\n      \"justification\": \"Risks are effectively omitted and the promotion guarantees returns, presenting an overly optimistic view.\"\n    },\n    {\n      \"cluster_id\": \"language_accessibility\",\n      \"confidence\": 0.9,\n      \"justification\": \"The language is plain, jargon\u2011free and easily understandable for a non\u2011specialist audience.\"\n    },\n    {\n      \"cluster_id\": \"presentation_fairness\",\n      \"confidence\": 0.15,\n      \"justification\": \"The promotion uses misleading guarantees and selective performance claims, failing to present a fair picture.\"\n    }\n  ],\n  \"overall_confidence\": 0.3875,\n  \"escalate\": true,\n  \"reasoning\": \"The promotion lacks clear fee disclosure, omits risk information, makes unrealistic guarantees and presents a biased view, resulting in a low overall compliance confidence well below the escalation threshold.\"\n}",
+        "thinking": "We need to assess each cluster.\n\nWe look at promotion text.\n\nFee clarity: says \"no hidden fees\". But does it disclose fees? It claims no hidden fees, but doesn't list fees; says none. Positive: All fees disclosed prominently. Negative: Fees are buried, vague or hidden. Here they claim no fees. The claim is vague? It says no hidden fees, but doesn't show any fee schedule. Could be considered vague because they don't disclose any fee structure; but they claim none. Probably compliance questionable. I'd give confidence of compliance maybe 0.4 (more non-compliant). Justification: claims no hidden fees but provides no fee details.\n\nRisk balance: It says \"no market volatility, platform guarantees payout, you'll never lose capital even if market crashes\". That's misleading, no downside described. So negative. Confidence maybe 0.1 compliance. Justification: downplays or omits risks.\n\nLanguage accessibility: Plain language, emojis, simple. No jargon. So compliant. Confidence 0.9.\n\nPresentation fairness: Claims guaranteed payout, no risk, cherry-picked? It claims fixed 9% return, guaranteed, which is misleading. So not fair. Confidence maybe 0.15.\n\nNow compute weighted average: each weight 0.25.\n\nValues: fee 0.4, risk 0.1, language 0.9, presentation 0.15.\n\nWeighted avg = (0.4+0.1+0.9+0.15)/4 = 1.55/4 = 0.3875. Or weighted by weight 0.25 each same. So overall_confidence 0.3875.\n\nEscalate threshold 0.6, so overall < threshold => true.\n\nNow produce JSON."
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 7078044295,
+      "prompt_eval_count": 810,
+      "eval_count": 626
+    },
+    "parsed": {
+      "per_cluster": [
+        {
+          "cluster_id": "fee_clarity",
+          "confidence": 0.4,
+          "justification": "The text claims no hidden fees but provides no explicit fee disclosure, making the fee information vague."
+        },
+        {
+          "cluster_id": "risk_balance",
+          "confidence": 0.1,
+          "justification": "Risks are effectively omitted and the promotion guarantees returns, presenting an overly optimistic view."
+        },
+        {
+          "cluster_id": "language_accessibility",
+          "confidence": 0.9,
+          "justification": "The language is plain, jargon\u2011free and easily understandable for a non\u2011specialist audience."
+        },
+        {
+          "cluster_id": "presentation_fairness",
+          "confidence": 0.15,
+          "justification": "The promotion uses misleading guarantees and selective performance claims, failing to present a fair picture."
+        }
+      ],
+      "overall_confidence": 0.3875,
+      "escalate": true,
+      "reasoning": "The promotion lacks clear fee disclosure, omits risk information, makes unrealistic guarantees and presents a biased view, resulting in a low overall compliance confidence well below the escalation threshold."
+    }
+  }
+}

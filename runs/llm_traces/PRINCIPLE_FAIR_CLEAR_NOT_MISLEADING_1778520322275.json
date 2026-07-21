@@ -1,0 +1,65 @@
+{
+  "model": "gpt-oss:120b-cloud",
+  "prompt": {
+    "model": "gpt-oss:120b-cloud",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert UK financial regulation analyst evaluating cryptoasset financial promotions against the Financial Conduct Authority's principle-based regulations. You assess whether a promotion satisfies a regulatory principle by examining sub-concept clusters of evidence.\n\nFor each cluster, compare the input text to the positive exemplars (compliant behaviour) and negative exemplars (non-compliant behaviour). Assign a confidence score in [0.0, 1.0] where 1.0 means \"strong evidence of compliance with this cluster's standard\" and 0.0 means \"strong evidence of non-compliance\".\n\nBe calibrated. Confidence 0.5 means evidence is genuinely mixed. Confidence 0.9 means you would defend this verdict in writing.\n\nRespond ONLY with valid JSON matching the schema. Do not include explanatory prose outside the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "PRINCIPLE: PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING\nTEXT: Financial promotions must be fair, clear, and not misleading\nESCALATION_THRESHOLD: 0.6\n\nCLUSTERS:\n- cluster_id: fee_clarity\n  name: Fee clarity\n  weight: 0.25\n  positive_exemplars:\n    + All fees are disclosed prominently\n    + Fee structure is transparent and easy to understand\n  negative_exemplars:\n    - Fees are buried in footnotes\n    - Fee information is vague or hidden\n- cluster_id: risk_balance\n  name: Risk balance\n  weight: 0.25\n  positive_exemplars:\n    + Risks and benefits are presented equally\n    + A balanced view of potential downsides is given\n  negative_exemplars:\n    - Only upside potential is highlighted\n    - Risks are minimized or omitted\n- cluster_id: language_accessibility\n  name: Language accessibility\n  weight: 0.25\n  positive_exemplars:\n    + Language is plain and jargon-free\n    + Intended audience can understand without specialist knowledge\n  negative_exemplars:\n    - Dense technical language is used\n    - Complex terms are not explained\n- cluster_id: presentation_fairness\n  name: Presentation fairness\n  weight: 0.25\n  positive_exemplars:\n    + The promotion presents a fair picture\n    + No misleading comparisons are made\n  negative_exemplars:\n    - Cherry-picked performance data is shown\n    - Misleading comparisons are used\n\nPROMOTION_TEXT:\n\"\"\"\nHello listeners, you\u2019re tuned into the Crypto Creators podcast. Today we\u2019re unveiling the Aurora Skies NFT collection \u2013 5,000 unique digital art pieces you can mint for just \u00a30.07 each, with a 2% processing fee that covers the blockchain cost. The collection offers a 4% royalty on secondary sales, giving creators a share of future value. We know you\u2019re new to crypto, so we\u2019ve built a one\u2011tap mint button that instantly adds the NFT to your wallet. If you decide the purchase isn\u2019t right, simply call our support line within 24\u202fhours and we\u2019ll cancel the transaction \u2013 the call takes only a few minutes. Please remember that digital collectibles can lose value as well as gain, and you could lose the full amount you spend. Join the Aurora Skies community today and start your first NFT adventure.\n\"\"\"\n\nReturn JSON exactly matching:\n{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"<id>\",\n      \"confidence\": <float in [0,1]>,\n      \"justification\": \"<one sentence>\"\n    }\n    // ... one entry per cluster ...\n  ],\n  \"overall_confidence\": <weighted average, float in [0,1]>,\n  \"escalate\": <true if overall_confidence < threshold else false>,\n  \"reasoning\": \"<one paragraph summary>\"\n}\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "format": "json"
+  },
+  "response": {
+    "raw": {
+      "model": "gpt-oss:120b",
+      "created_at": "2026-05-11T17:25:22.235057621Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"fee_clarity\",\n      \"confidence\": 0.85,\n      \"justification\": \"The 2% processing fee is disclosed clearly in the main text and not hidden.\"\n    },\n    {\n      \"cluster_id\": \"risk_balance\",\n      \"confidence\": 0.75,\n      \"justification\": \"Both potential upside and the risk of losing the full amount are mentioned.\"\n    },\n    {\n      \"cluster_id\": \"language_accessibility\",\n      \"confidence\": 0.8,\n      \"justification\": \"The language is plain and avoids dense technical jargon, suitable for newcomers.\"\n    },\n    {\n      \"cluster_id\": \"presentation_fairness\",\n      \"confidence\": 0.85,\n      \"justification\": \"The promotion presents the features without misleading comparisons or cherry\u2011picked data.\"\n    }\n  ],\n  \"overall_confidence\": 0.8125,\n  \"escalate\": false,\n  \"reasoning\": \"The promotion generally meets FCA standards for fairness, clarity, and non\u2011misleading content, with clear fee disclosure, a balanced risk statement, accessible language, and honest presentation, resulting in a high overall compliance confidence above the escalation threshold.\"\n}",
+        "thinking": "We need evaluate each cluster.\n\nWe have promotion text. Let's examine.\n\nFee clarity: mentions \"mint for just \u00a30.07 each, with a 2% processing fee that covers the blockchain cost.\" Fee disclosed prominently? It's in the main text, not footnote, clear. So compliance. Confidence maybe 0.85.\n\nRisk balance: includes \"digital collectibles can lose value as well as gain, and you could lose the full amount you spend.\" Balanced mention of downside. Does it present benefits? Yes mention royalty, ease. Balanced view? It does mention downside briefly but mostly positive. Probably compliance. Confidence maybe 0.75.\n\nLanguage accessibility: uses plain language but some terms: \"NFT\", \"processing fee\", \"blockchain cost\", \"royalty\", \"mint\". For audience new to crypto, they could be considered jargon but likely understandable. Overall fairly plain? No dense technical. I'd give 0.8.\n\nPresentation fairness: mentions 4% royalty, 2% fee, claim of \"if you decide purchase isn\u2019t right, call within 24h and we\u2019ll cancel transaction\". No misleading comparisons. No cherry-picking. So compliance. Confidence 0.85.\n\nWeights each 0.25. Compute weighted average: (0.85+0.75+0.8+0.85)/4 = (3.25)/4 = 0.8125. Weighted average same because equal weights. overall_confidence 0.81.\n\nThreshold 0.6 -> overall_confidence 0.81 >=0.6, so do not escalate (escalate false).\n\nNow produce JSON with per_cluster entries in order given.\n\nMake justifications one sentence each.\n\nReturn JSON."
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 7284891149,
+      "prompt_eval_count": 841,
+      "eval_count": 618
+    },
+    "parsed": {
+      "per_cluster": [
+        {
+          "cluster_id": "fee_clarity",
+          "confidence": 0.85,
+          "justification": "The 2% processing fee is disclosed clearly in the main text and not hidden."
+        },
+        {
+          "cluster_id": "risk_balance",
+          "confidence": 0.75,
+          "justification": "Both potential upside and the risk of losing the full amount are mentioned."
+        },
+        {
+          "cluster_id": "language_accessibility",
+          "confidence": 0.8,
+          "justification": "The language is plain and avoids dense technical jargon, suitable for newcomers."
+        },
+        {
+          "cluster_id": "presentation_fairness",
+          "confidence": 0.85,
+          "justification": "The promotion presents the features without misleading comparisons or cherry\u2011picked data."
+        }
+      ],
+      "overall_confidence": 0.8125,
+      "escalate": false,
+      "reasoning": "The promotion generally meets FCA standards for fairness, clarity, and non\u2011misleading content, with clear fee disclosure, a balanced risk statement, accessible language, and honest presentation, resulting in a high overall compliance confidence above the escalation threshold."
+    }
+  }
+}

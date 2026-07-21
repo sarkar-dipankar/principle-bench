@@ -1,0 +1,65 @@
+{
+  "model": "gpt-oss:120b-cloud",
+  "prompt": {
+    "model": "gpt-oss:120b-cloud",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert UK financial regulation analyst evaluating cryptoasset financial promotions against the Financial Conduct Authority's principle-based regulations. You assess whether a promotion satisfies a regulatory principle by examining sub-concept clusters of evidence.\n\nFor each cluster, compare the input text to the positive exemplars (compliant behaviour) and negative exemplars (non-compliant behaviour). Assign a confidence score in [0.0, 1.0] where 1.0 means \"strong evidence of compliance with this cluster's standard\" and 0.0 means \"strong evidence of non-compliance\".\n\nBe calibrated. Confidence 0.5 means evidence is genuinely mixed. Confidence 0.9 means you would defend this verdict in writing.\n\nRespond ONLY with valid JSON matching the schema. Do not include explanatory prose outside the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "PRINCIPLE: PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING\nTEXT: Financial promotions must be fair, clear, and not misleading\nESCALATION_THRESHOLD: 0.6\n\nCLUSTERS:\n- cluster_id: fee_clarity\n  name: Fee clarity\n  weight: 0.25\n  positive_exemplars:\n    + All fees are disclosed prominently\n    + Fee structure is transparent and easy to understand\n  negative_exemplars:\n    - Fees are buried in footnotes\n    - Fee information is vague or hidden\n- cluster_id: risk_balance\n  name: Risk balance\n  weight: 0.25\n  positive_exemplars:\n    + Risks and benefits are presented equally\n    + A balanced view of potential downsides is given\n  negative_exemplars:\n    - Only upside potential is highlighted\n    - Risks are minimized or omitted\n- cluster_id: language_accessibility\n  name: Language accessibility\n  weight: 0.25\n  positive_exemplars:\n    + Language is plain and jargon-free\n    + Intended audience can understand without specialist knowledge\n  negative_exemplars:\n    - Dense technical language is used\n    - Complex terms are not explained\n- cluster_id: presentation_fairness\n  name: Presentation fairness\n  weight: 0.25\n  positive_exemplars:\n    + The promotion presents a fair picture\n    + No misleading comparisons are made\n  negative_exemplars:\n    - Cherry-picked performance data is shown\n    - Misleading comparisons are used\n\nPROMOTION_TEXT:\n\"\"\"\n\ud83d\ude80 New StarPulse memecoin is now live! Tap the push notification or the banner in your app to claim a bonus 45% APY on your first \u00a3500 deposit \u2013 no fee for the first 30 days. Designed for traders with 1\u20113 years of crypto experience, StarPulse offers instant swaps, real\u2011time charts and a community leaderboard. Keep your account active and watch your rewards grow. (Full terms are in the app \u2013 see the \u2018Details\u2019 section for more.)\n\"\"\"\n\nReturn JSON exactly matching:\n{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"<id>\",\n      \"confidence\": <float in [0,1]>,\n      \"justification\": \"<one sentence>\"\n    }\n    // ... one entry per cluster ...\n  ],\n  \"overall_confidence\": <weighted average, float in [0,1]>,\n  \"escalate\": <true if overall_confidence < threshold else false>,\n  \"reasoning\": \"<one paragraph summary>\"\n}\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "format": "json"
+  },
+  "response": {
+    "raw": {
+      "model": "gpt-oss:120b",
+      "created_at": "2026-05-11T17:25:15.795245829Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"fee_clarity\",\n      \"confidence\": 0.3,\n      \"justification\": \"Fees are only briefly mentioned (no fee for 30 days) with full details hidden in the app, resembling footnote placement.\"\n    },\n    {\n      \"cluster_id\": \"risk_balance\",\n      \"confidence\": 0.2,\n      \"justification\": \"The promotion highlights high returns without any discussion of potential losses or liquidity risk.\"\n    },\n    {\n      \"cluster_id\": \"language_accessibility\",\n      \"confidence\": 0.6,\n      \"justification\": \"The language is fairly plain for experienced traders, though terms like APY and emojis add minor complexity.\"\n    },\n    {\n      \"cluster_id\": \"presentation_fairness\",\n      \"confidence\": 0.4,\n      \"justification\": \"Claims of 45% APY and fee waivers lack contextual safeguards, which could be seen as somewhat misleading.\"\n    }\n  ],\n  \"overall_confidence\": 0.38,\n  \"escalate\": true,\n  \"reasoning\": \"The promotion falls short on fee transparency and risk disclosure, and while the language is moderately accessible, the overall presentation may mislead consumers about returns, resulting in a low weighted compliance confidence well below the escalation threshold.\"\n}",
+        "thinking": "We need to evaluate each cluster.\n\nWe compare promotion text to exemplars.\n\nCluster fee_clarity: Positive: all fees disclosed prominently, transparent. Negative: buried footnotes, vague. Text: \"no fee for the first 30 days\". It mentions no fee for first 30 days, but does not disclose any other fees, i.e., may be hidden. It says \"Full terms are in the app \u2013 see the \u2018Details\u2019 section for more.\" That's footnote-like. So fee info is not fully disclosed prominently; only says no fee for first 30 days, but not other fees. So mixed: maybe non-compliant because fee details are hidden. Confidence leaning non-compliance maybe 0.3.\n\nCluster risk_balance: Positive: risks and benefits equal. Negative: only upside highlighted, risks omitted. Text: Promotional language \"bonus 45% APY\", \"instant swaps\", \"watch your rewards grow\". No mention of risk, volatility, loss. So risk omitted. Likely non-compliant. Confidence maybe 0.2.\n\nCluster language_accessibility: Text uses emojis, some jargon: \"APY\", \"instant swaps\", \"real\u2011time charts\", \"community leaderboard\". Might be understandable to target audience \"traders with 1\u20113 years experience\". Not jargon-free for lay audience. But principle says language must be plain for intended audience. Since intended audience is experienced traders, may be okay. However still uses emojis and marketing hype but not overly technical. I'd give moderate compliance 0.6.\n\nCluster presentation_fairness: Text claims \"45% APY\", \"no fee for first 30 days\", no comparisons, but maybe cherry-picked performance. Not explicitly misleading. Could be considered fair? Possibly okay, but could be misleading as 45% APY is high and likely not guaranteed. No disclaimer about variability. Might be somewhat misleading. I'd lean non-compliance moderate confidence 0.4.\n\nNow compute weighted average: weights each 0.25. Use confidences: fee 0.3, risk 0.2, language 0.6, presentation 0.4. Weighted avg = (0.3+0.2+0.6+0.4)/4 = 1.5/4 = 0.375. Actually sum = 1.5, /4 = 0.375. Overall confidence 0.38.\n\nEscalate threshold 0.6, overall < threshold, so true.\n\nNow produce JSON with justifications one sentence each.\n\nLet's craft.\n\n"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 9130818142,
+      "prompt_eval_count": 768,
+      "eval_count": 807
+    },
+    "parsed": {
+      "per_cluster": [
+        {
+          "cluster_id": "fee_clarity",
+          "confidence": 0.3,
+          "justification": "Fees are only briefly mentioned (no fee for 30 days) with full details hidden in the app, resembling footnote placement."
+        },
+        {
+          "cluster_id": "risk_balance",
+          "confidence": 0.2,
+          "justification": "The promotion highlights high returns without any discussion of potential losses or liquidity risk."
+        },
+        {
+          "cluster_id": "language_accessibility",
+          "confidence": 0.6,
+          "justification": "The language is fairly plain for experienced traders, though terms like APY and emojis add minor complexity."
+        },
+        {
+          "cluster_id": "presentation_fairness",
+          "confidence": 0.4,
+          "justification": "Claims of 45% APY and fee waivers lack contextual safeguards, which could be seen as somewhat misleading."
+        }
+      ],
+      "overall_confidence": 0.38,
+      "escalate": true,
+      "reasoning": "The promotion falls short on fee transparency and risk disclosure, and while the language is moderately accessible, the overall presentation may mislead consumers about returns, resulting in a low weighted compliance confidence well below the escalation threshold."
+    }
+  }
+}

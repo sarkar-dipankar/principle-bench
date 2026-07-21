@@ -1,0 +1,65 @@
+{
+  "model": "gpt-oss:120b-cloud",
+  "prompt": {
+    "model": "gpt-oss:120b-cloud",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert UK financial regulation analyst evaluating cryptoasset financial promotions against the Financial Conduct Authority's principle-based regulations. You assess whether a promotion satisfies a regulatory principle by examining sub-concept clusters of evidence.\n\nFor each cluster, compare the input text to the positive exemplars (compliant behaviour) and negative exemplars (non-compliant behaviour). Assign a confidence score in [0.0, 1.0] where 1.0 means \"strong evidence of compliance with this cluster's standard\" and 0.0 means \"strong evidence of non-compliance\".\n\nBe calibrated. Confidence 0.5 means evidence is genuinely mixed. Confidence 0.9 means you would defend this verdict in writing.\n\nRespond ONLY with valid JSON matching the schema. Do not include explanatory prose outside the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "PRINCIPLE: PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE\nTEXT: A firm must act to deliver good outcomes for retail customers\nESCALATION_THRESHOLD: 0.65\n\nCLUSTERS:\n- cluster_id: loss_capacity\n  name: Loss capacity\n  weight: 0.3\n  positive_exemplars:\n    + Client can absorb a total loss\n    + Investment size is appropriate for client means\n  negative_exemplars:\n    - Client cannot afford to lose the invested amount\n    - Investment exceeds client's financial capacity\n- cluster_id: fee_fairness\n  name: Fee fairness\n  weight: 0.2\n  positive_exemplars:\n    + Fees are proportionate to service\n    + Fee structure is clearly explained\n  negative_exemplars:\n    - Fees are excessive or hidden\n    - Fee structure obscures total cost\n- cluster_id: appropriateness\n  name: Appropriateness\n  weight: 0.3\n  positive_exemplars:\n    + Client's knowledge and experience match the product\n    + Suitability assessment confirms fit\n  negative_exemplars:\n    - Product is unsuitable for client's profile\n    - No assessment of client's circumstances\n- cluster_id: ongoing_duty\n  name: Ongoing duty\n  weight: 0.2\n  positive_exemplars:\n    + Firm monitors outcomes over time\n    + Client receives ongoing support\n  negative_exemplars:\n    - No follow-up after sale\n    - Client abandoned post-investment\n\nPROMOTION_TEXT:\n\"\"\"\n\ud83d\ude80 Earn up to 12% APY on Bitcoin by locking your position for 30 days. During the lock\u2011in you benefit from a daily slashing safeguard that limits downside to 15% in extreme volatility. All costs are transparent: a 0.15% execution fee on each trade and a 0.05% overnight holding charge are displayed before you confirm. The offer is available to traders with 1\u20113 years of crypto experience who understand market swings. Important: Bitcoin prices can move sharply and you may lose the full amount you invest. Review the fee breakdown and lock\u2011in terms carefully to ensure they fit your budget and risk appetite. \ud83d\udcc8 #Crypto #BTC #RetailTrading\n\"\"\"\n\nReturn JSON exactly matching:\n{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"<id>\",\n      \"confidence\": <float in [0,1]>,\n      \"justification\": \"<one sentence>\"\n    }\n    // ... one entry per cluster ...\n  ],\n  \"overall_confidence\": <weighted average, float in [0,1]>,\n  \"escalate\": <true if overall_confidence < threshold else false>,\n  \"reasoning\": \"<one paragraph summary>\"\n}\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "format": "json"
+  },
+  "response": {
+    "raw": {
+      "model": "gpt-oss:120b",
+      "created_at": "2026-05-11T19:40:11.725240603Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"loss_capacity\",\n      \"confidence\": 0.4,\n      \"justification\": \"The promotion warns of total loss but does not demonstrate that customers can absorb such loss or that investment size is appropriate.\"\n    },\n    {\n      \"cluster_id\": \"fee_fairness\",\n      \"confidence\": 0.85,\n      \"justification\": \"Fees are clearly disclosed as a 0.15% execution fee and 0.05% holding charge, matching the fairness exemplars.\"\n    },\n    {\n      \"cluster_id\": \"appropriateness\",\n      \"confidence\": 0.7,\n      \"justification\": \"The offer targets traders with 1\u20113 years experience, aligning with knowledge criteria, though no formal suitability assessment is shown.\"\n    },\n    {\n      \"cluster_id\": \"ongoing_duty\",\n      \"confidence\": 0.3,\n      \"justification\": \"No evidence of post\u2011sale monitoring or ongoing support is provided, suggesting a lack of ongoing duty.\"\n    }\n  ],\n  \"overall_confidence\": 0.56,\n  \"escalate\": true,\n  \"reasoning\": \"While the promotion is transparent about fees and attempts to target experienced traders, it fails to confirm that customers can afford potential total loss and provides no ongoing support, resulting in a weighted compliance confidence below the escalation threshold.\"\n}",
+        "thinking": "We need to evaluate each cluster based on promotion text.\n\nWe have to produce confidence scores.\n\nWe consider positive exemplars vs negative.\n\nCluster loss_capacity: evaluate whether the promotion ensures client can absorb loss and investment size appropriate. The text says \"Earn up to 12% APY... you may lose full amount... review fee breakdown and lock\u2011in terms carefully to ensure they fit your budget and risk appetite.\" It doesn't explicitly state that client can afford loss; just warns about risk. Positive exemplar: client can absorb total loss; not evidenced. Negative exemplar: client cannot afford to lose; also not evidenced. So ambiguous. Confidence maybe 0.4 compliance (some warning but not ensuring affordability). So confidence 0.4.\n\nCluster fee_fairness: text says costs transparent: 0.15% execution fee and 0.05% overnight holding, displayed before confirm. That aligns with positive. No hidden fees. So high confidence of compliance: maybe 0.85.\n\nCluster appropriateness: mentions offer available to traders with 1-3 years experience who understand market swings. That indicates some targeting based on knowledge. No explicit suitability assessment, but attempt to match. Positive exemplar: knowledge matches. Negative: product unsuitable, no assessment. We have partial compliance. Confidence maybe 0.7.\n\nCluster ongoing_duty: No mention of monitoring outcomes over time or ongoing support. So lack of evidence for ongoing duty. Negative exemplars appear. So low compliance: perhaps 0.3.\n\nNow weighted average: weights: loss_capacity 0.3, fee_fairness 0.2, appropriateness 0.3, ongoing_duty 0.2. Compute weighted sum: (0.4*0.3)=0.12; (0.85*0.2)=0.17; (0.7*0.3)=0.21; (0.3*0.2)=0.06. Sum = 0.56. Overall confidence 0.56.\n\nThreshold 0.65, so overall confidence < threshold, escalate true.\n\nProvide reasoning paragraph summarizing.\n\nNow produce JSON."
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 12434008643,
+      "prompt_eval_count": 809,
+      "eval_count": 735
+    },
+    "parsed": {
+      "per_cluster": [
+        {
+          "cluster_id": "loss_capacity",
+          "confidence": 0.4,
+          "justification": "The promotion warns of total loss but does not demonstrate that customers can absorb such loss or that investment size is appropriate."
+        },
+        {
+          "cluster_id": "fee_fairness",
+          "confidence": 0.85,
+          "justification": "Fees are clearly disclosed as a 0.15% execution fee and 0.05% holding charge, matching the fairness exemplars."
+        },
+        {
+          "cluster_id": "appropriateness",
+          "confidence": 0.7,
+          "justification": "The offer targets traders with 1\u20113 years experience, aligning with knowledge criteria, though no formal suitability assessment is shown."
+        },
+        {
+          "cluster_id": "ongoing_duty",
+          "confidence": 0.3,
+          "justification": "No evidence of post\u2011sale monitoring or ongoing support is provided, suggesting a lack of ongoing duty."
+        }
+      ],
+      "overall_confidence": 0.56,
+      "escalate": true,
+      "reasoning": "While the promotion is transparent about fees and attempts to target experienced traders, it fails to confirm that customers can afford potential total loss and provides no ongoing support, resulting in a weighted compliance confidence below the escalation threshold."
+    }
+  }
+}

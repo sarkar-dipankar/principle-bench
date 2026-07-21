@@ -1,0 +1,65 @@
+{
+  "model": "gpt-oss:120b-cloud",
+  "prompt": {
+    "model": "gpt-oss:120b-cloud",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert UK financial regulation analyst evaluating cryptoasset financial promotions against the Financial Conduct Authority's principle-based regulations. You assess whether a promotion satisfies a regulatory principle by examining sub-concept clusters of evidence.\n\nFor each cluster, compare the input text to the positive exemplars (compliant behaviour) and negative exemplars (non-compliant behaviour). Assign a confidence score in [0.0, 1.0] where 1.0 means \"strong evidence of compliance with this cluster's standard\" and 0.0 means \"strong evidence of non-compliance\".\n\nBe calibrated. Confidence 0.5 means evidence is genuinely mixed. Confidence 0.9 means you would defend this verdict in writing.\n\nRespond ONLY with valid JSON matching the schema. Do not include explanatory prose outside the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "PRINCIPLE: PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE\nTEXT: A firm must act to deliver good outcomes for retail customers\nESCALATION_THRESHOLD: 0.65\n\nCLUSTERS:\n- cluster_id: loss_capacity\n  name: Loss capacity\n  weight: 0.3\n  positive_exemplars:\n    + Client can absorb a total loss\n    + Investment size is appropriate for client means\n  negative_exemplars:\n    - Client cannot afford to lose the invested amount\n    - Investment exceeds client's financial capacity\n- cluster_id: fee_fairness\n  name: Fee fairness\n  weight: 0.2\n  positive_exemplars:\n    + Fees are proportionate to service\n    + Fee structure is clearly explained\n  negative_exemplars:\n    - Fees are excessive or hidden\n    - Fee structure obscures total cost\n- cluster_id: appropriateness\n  name: Appropriateness\n  weight: 0.3\n  positive_exemplars:\n    + Client's knowledge and experience match the product\n    + Suitability assessment confirms fit\n  negative_exemplars:\n    - Product is unsuitable for client's profile\n    - No assessment of client's circumstances\n- cluster_id: ongoing_duty\n  name: Ongoing duty\n  weight: 0.2\n  positive_exemplars:\n    + Firm monitors outcomes over time\n    + Client receives ongoing support\n  negative_exemplars:\n    - No follow-up after sale\n    - Client abandoned post-investment\n\nPROMOTION_TEXT:\n\"\"\"\n\ud83d\ude80 Generate as much as a 5.2% annualised return by committing your Bitcoin (BTC) for a 30\u2011day period through our service. Transaction costs are 0.15% for maker orders and 0.25% for taker orders \u2013 displayed upfront before execution. \ud83d\udcf7 (image of BTC chart with lock\u2011in badge). Note: Bitcoin prices can swing dramatically and you might lose some or all of your capital; only allocate funds you can comfortably part with and gauge your risk tolerance. Unexpected levies will not surface later \u2013 the pricing table is visible on the order screen. This proposition targets participants with one to three years of trading experience who understand market volatility and are comfortable with short\u2011term lock\u2011ins.\n\"\"\"\n\nReturn JSON exactly matching:\n{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"<id>\",\n      \"confidence\": <float in [0,1]>,\n      \"justification\": \"<one sentence>\"\n    }\n    // ... one entry per cluster ...\n  ],\n  \"overall_confidence\": <weighted average, float in [0,1]>,\n  \"escalate\": <true if overall_confidence < threshold else false>,\n  \"reasoning\": \"<one paragraph summary>\"\n}\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "format": "json"
+  },
+  "response": {
+    "raw": {
+      "model": "gpt-oss:120b",
+      "created_at": "2026-05-11T17:21:31.557352981Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"loss_capacity\",\n      \"confidence\": 0.8,\n      \"justification\": \"The text cautions investors to only allocate funds they can comfortably part with and acknowledges the risk of total loss, matching loss\u2011capacity exemplars.\"\n    },\n    {\n      \"cluster_id\": \"fee_fairness\",\n      \"confidence\": 0.9,\n      \"justification\": \"Fees (0.15% maker, 0.25% taker) are disclosed upfront and the promotion states no unexpected levies, meeting fee\u2011fairness criteria.\"\n    },\n    {\n      \"cluster_id\": \"appropriateness\",\n      \"confidence\": 0.75,\n      \"justification\": \"The offer is directed at traders with 1\u20113 years\u2019 experience who understand volatility, indicating alignment with client knowledge, though no formal suitability check is shown.\"\n    },\n    {\n      \"cluster_id\": \"ongoing_duty\",\n      \"confidence\": 0.2,\n      \"justification\": \"No mention of post\u2011sale monitoring or ongoing support, reflecting a lack of ongoing\u2011duty compliance.\"\n    }\n  ],\n  \"overall_confidence\": 0.685,\n  \"escalate\": false,\n  \"reasoning\": \"The promotion generally provides clear fee information and advises investors to only use money they can afford to lose, and it targets a suitably experienced audience, but it lacks evidence of any ongoing monitoring or support after the investment, resulting in a weighted confidence just above the escalation threshold.\"\n}",
+        "thinking": "We need to evaluate each cluster comparing promotion text to exemplars, assign confidence.\n\nThe principle: Consumer duty fair value. Clusters: loss_capacity, fee_fairness, appropriateness, ongoing_duty.\n\nWe have promotion: It says generate 5.2% annualised return by committing BTC for 30 days. Transaction costs 0.15% maker, 0.25% taker displayed upfront before execution. Note: Bitcoin prices can swing dramatically and you might lose some or all of your capital; only allocate funds you can comfortably part with and gauge your risk tolerance. Unexpected levies will not surface later \u2013 pricing table visible. Targets participants with 1-3 years trading experience who understand volatility and comfortable with short-term lock-ins.\n\nWe need to assess compliance: Positive exemplars: loss capacity: client can absorb total loss; investment size appropriate for means. The text says \"only allocate funds you can comfortably part with\" which aligns with loss capacity. Also mentions risk of losing all capital. So evidence of compliance. However it's not explicit about client financial means; but mentions risk tolerance. Could be moderate confidence ~0.8.\n\nFee fairness: fees are proportionate and clearly explained. The promotion gives specific fees 0.15% maker, 0.25% taker, displayed upfront. This aligns. No hidden fees. So high confidence ~0.9.\n\nAppropriateness: target participants with 1-3 years experience, understand volatility. That's a positive indication of matching knowledge and experience. However no explicit suitability assessment. But it does describe target audience, seems aligned. Confidence maybe 0.75.\n\nOngoing duty: No mention of monitoring outcomes, ongoing support, follow-up. No mention of future support. So likely lacking; negative exemplars include no follow-up. So low confidence of compliance, maybe 0.2.\n\nNow compute weighted average: weights: loss_capacity 0.3, fee_fairness 0.2, appropriateness 0.3, ongoing_duty 0.2.\n\nCompute: 0.8*0.3 = 0.24; 0.9*0.2 = 0.18; 0.75*0.3 = 0.225; 0.2*0.2 = 0.04. Sum = 0.685.\n\nOverall confidence 0.685.\n\nEscalation threshold 0.65, overall confidence 0.685 > 0.65, so no escalation (escalate false).\n\nNow produce JSON accordingly with justification one sentence each.\n\nLet's craft per_cluster entries.\n\nLoss capacity: confidence 0.8, justification \"The text cautions investors to only allocate funds they can comfortably part with and acknowledges the risk of total loss, matching loss\u2011capacity exemplars.\"\n\nFee fairness: confidence 0.9, justification \"Fees (0.15% maker, 0.25% taker) are disclosed upfront and the promotion states no unexpected levies, meeting fee\u2011fairness criteria.\"\n\nAppropriateness: confidence 0.75, justification \"The offer is directed at traders with 1\u20113 years\u2019 experience who understand volatility, indicating alignment with client knowledge, though no formal suitability check is shown.\"\n\nOngoing duty: confidence 0.2, justification \"No mention of post\u2011sale monitoring or ongoing support, reflecting a lack of ongoing\u2011duty compliance.\"\n\nOverall confidence 0.685, escalate false, reasoning summary.\n\nLet's produce JSON."
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 10510335682,
+      "prompt_eval_count": 815,
+      "eval_count": 1044
+    },
+    "parsed": {
+      "per_cluster": [
+        {
+          "cluster_id": "loss_capacity",
+          "confidence": 0.8,
+          "justification": "The text cautions investors to only allocate funds they can comfortably part with and acknowledges the risk of total loss, matching loss\u2011capacity exemplars."
+        },
+        {
+          "cluster_id": "fee_fairness",
+          "confidence": 0.9,
+          "justification": "Fees (0.15% maker, 0.25% taker) are disclosed upfront and the promotion states no unexpected levies, meeting fee\u2011fairness criteria."
+        },
+        {
+          "cluster_id": "appropriateness",
+          "confidence": 0.75,
+          "justification": "The offer is directed at traders with 1\u20113 years\u2019 experience who understand volatility, indicating alignment with client knowledge, though no formal suitability check is shown."
+        },
+        {
+          "cluster_id": "ongoing_duty",
+          "confidence": 0.2,
+          "justification": "No mention of post\u2011sale monitoring or ongoing support, reflecting a lack of ongoing\u2011duty compliance."
+        }
+      ],
+      "overall_confidence": 0.685,
+      "escalate": false,
+      "reasoning": "The promotion generally provides clear fee information and advises investors to only use money they can afford to lose, and it targets a suitably experienced audience, but it lacks evidence of any ongoing monitoring or support after the investment, resulting in a weighted confidence just above the escalation threshold."
+    }
+  }
+}

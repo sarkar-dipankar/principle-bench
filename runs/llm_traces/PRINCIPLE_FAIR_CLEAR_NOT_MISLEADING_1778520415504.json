@@ -1,0 +1,65 @@
+{
+  "model": "gpt-oss:120b-cloud",
+  "prompt": {
+    "model": "gpt-oss:120b-cloud",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert UK financial regulation analyst evaluating cryptoasset financial promotions against the Financial Conduct Authority's principle-based regulations. You assess whether a promotion satisfies a regulatory principle by examining sub-concept clusters of evidence.\n\nFor each cluster, compare the input text to the positive exemplars (compliant behaviour) and negative exemplars (non-compliant behaviour). Assign a confidence score in [0.0, 1.0] where 1.0 means \"strong evidence of compliance with this cluster's standard\" and 0.0 means \"strong evidence of non-compliance\".\n\nBe calibrated. Confidence 0.5 means evidence is genuinely mixed. Confidence 0.9 means you would defend this verdict in writing.\n\nRespond ONLY with valid JSON matching the schema. Do not include explanatory prose outside the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "PRINCIPLE: PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING\nTEXT: Financial promotions must be fair, clear, and not misleading\nESCALATION_THRESHOLD: 0.6\n\nCLUSTERS:\n- cluster_id: fee_clarity\n  name: Fee clarity\n  weight: 0.25\n  positive_exemplars:\n    + All fees are disclosed prominently\n    + Fee structure is transparent and easy to understand\n  negative_exemplars:\n    - Fees are buried in footnotes\n    - Fee information is vague or hidden\n- cluster_id: risk_balance\n  name: Risk balance\n  weight: 0.25\n  positive_exemplars:\n    + Risks and benefits are presented equally\n    + A balanced view of potential downsides is given\n  negative_exemplars:\n    - Only upside potential is highlighted\n    - Risks are minimized or omitted\n- cluster_id: language_accessibility\n  name: Language accessibility\n  weight: 0.25\n  positive_exemplars:\n    + Language is plain and jargon-free\n    + Intended audience can understand without specialist knowledge\n  negative_exemplars:\n    - Dense technical language is used\n    - Complex terms are not explained\n- cluster_id: presentation_fairness\n  name: Presentation fairness\n  weight: 0.25\n  positive_exemplars:\n    + The promotion presents a fair picture\n    + No misleading comparisons are made\n  negative_exemplars:\n    - Cherry-picked performance data is shown\n    - Misleading comparisons are used\n\nPROMOTION_TEXT:\n\"\"\"\n\ud83d\ude80 *StarPulse (STP)* just dropped on the app! As a seasoned trader you\u2019ll love the flash\u2011sale launch \u2013 zero\u2011commission swaps and instant order fills. Tap the banner now to grab a limited\u2011time bonus of 5\u202f% extra tokens on your first purchase. The market\u2011making team says the spread is \u201ccompetitive\u201d, but the exact margin isn\u2019t shown, so you\u2019ll see the price you pay only at execution. With no hidden fees listed, the headline \u201czero commission\u201d makes it look like a pure profit\u2011boost. Don\u2019t miss out \u2013 this is the fast\u2011track way to ride the next meme wave and potentially boost your portfolio in minutes.\n\"\"\"\n\nReturn JSON exactly matching:\n{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"<id>\",\n      \"confidence\": <float in [0,1]>,\n      \"justification\": \"<one sentence>\"\n    }\n    // ... one entry per cluster ...\n  ],\n  \"overall_confidence\": <weighted average, float in [0,1]>,\n  \"escalate\": <true if overall_confidence < threshold else false>,\n  \"reasoning\": \"<one paragraph summary>\"\n}\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "format": "json"
+  },
+  "response": {
+    "raw": {
+      "model": "gpt-oss:120b",
+      "created_at": "2026-05-11T17:26:55.463291496Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"fee_clarity\",\n      \"confidence\": 0.35,\n      \"justification\": \"Claims zero commission but hides the actual spread margin, giving only vague fee information.\"\n    },\n    {\n      \"cluster_id\": \"risk_balance\",\n      \"confidence\": 0.10,\n      \"justification\": \"Only upside potential is highlighted with no discussion of downside or risks.\"\n    },\n    {\n      \"cluster_id\": \"language_accessibility\",\n      \"confidence\": 0.55,\n      \"justification\": \"Uses some jargon and promotional language but remains broadly understandable to a seasoned trader.\"\n    },\n    {\n      \"cluster_id\": \"presentation_fairness\",\n      \"confidence\": 0.20,\n      \"justification\": \"Presents a one\u2011sided, hype\u2011driven view and omits material cost and risk details, making it potentially misleading.\"\n    }\n  ],\n  \"overall_confidence\": 0.30,\n  \"escalate\": true,\n  \"reasoning\": \"The promotion lacks clear fee disclosure, omits risk information, uses mildly technical language, and presents an unbalanced, hype\u2011focused picture, resulting in a low overall compliance confidence well below the escalation threshold.\"\n}",
+        "thinking": "We need to assess each cluster: fee_clarity, risk_balance, language_accessibility, presentation_fairness.\n\nWe compare promotion text with exemplars.\n\nPromotion text: \"zero\u2011commission swaps and instant order fills... limited\u2011time bonus of 5\u202f% extra tokens on first purchase. The market\u2011making team says the spread is \u201ccompetitive\u201d, but the exact margin isn\u2019t shown, so you\u2019ll see the price you pay only at execution. With no hidden fees listed, the headline \u201czero commission\u201d makes it look like a pure profit\u2011boost.\"\n\nFee clarity: Are fees disclosed prominently? It says \"zero\u2011commission swaps\" and \"no hidden fees listed\". However exact spread margin not shown, and price only at execution. That's vague, hidden detail. Negative: \"Fees are buried in footnotes\" vs here they are claimed as zero but could be hidden spread. So evidence mixed but leaning non-compliant because lack of disclosure of spread and possible hidden costs. Confidence maybe 0.35 compliance.\n\nRisk balance: Text focuses on upside \"fast\u2011track way to ride the next meme wave and potentially boost your portfolio in minutes\". No mention of risks, downside, volatility, loss potential. So non-compliant. Confidence low for compliance maybe 0.1.\n\nLanguage accessibility: Text uses emojis, jargon like \"flash\u2011sale launch\", \"instant order fills\", \"market\u2011making team\", \"spread is competitive\". Might be understandable to seasoned trader but includes some jargon. Could be some barrier. Positive exemplar: plain, jargon-free. Negative includes dense technical language. This is somewhat technical but not overly dense. Probably moderate compliance maybe 0.6? But they target seasoned trader, maybe acceptable. I'd give 0.55.\n\nPresentation fairness: Shows cherry-picked benefit \"zero\u2011commission\", no mention of costs, uses \"fast\u2011track way to ride the next meme wave\". Likely misleading. So low confidence compliance, maybe 0.2.\n\nNow compute weighted average: weights all 0.25 each.\n\nCompute:\nfee 0.35\nrisk 0.1\nlanguage 0.55\npresentation 0.2\n\nAverage = (0.35+0.1+0.55+0.2)/4 = 1.2/4=0.30.\n\nOverall confidence 0.30.\n\nEscalation threshold =0.6. Since overall <0.6, escalates = true.\n\nNow produce JSON with per_cluster entries.\n\nNeed just one sentence justification each.\n\nLet's craft.\n\n"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 9620243635,
+      "prompt_eval_count": 807,
+      "eval_count": 788
+    },
+    "parsed": {
+      "per_cluster": [
+        {
+          "cluster_id": "fee_clarity",
+          "confidence": 0.35,
+          "justification": "Claims zero commission but hides the actual spread margin, giving only vague fee information."
+        },
+        {
+          "cluster_id": "risk_balance",
+          "confidence": 0.1,
+          "justification": "Only upside potential is highlighted with no discussion of downside or risks."
+        },
+        {
+          "cluster_id": "language_accessibility",
+          "confidence": 0.55,
+          "justification": "Uses some jargon and promotional language but remains broadly understandable to a seasoned trader."
+        },
+        {
+          "cluster_id": "presentation_fairness",
+          "confidence": 0.2,
+          "justification": "Presents a one\u2011sided, hype\u2011driven view and omits material cost and risk details, making it potentially misleading."
+        }
+      ],
+      "overall_confidence": 0.3,
+      "escalate": true,
+      "reasoning": "The promotion lacks clear fee disclosure, omits risk information, uses mildly technical language, and presents an unbalanced, hype\u2011focused picture, resulting in a low overall compliance confidence well below the escalation threshold."
+    }
+  }
+}

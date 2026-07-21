@@ -1,0 +1,65 @@
+{
+  "model": "gpt-oss:120b-cloud",
+  "prompt": {
+    "model": "gpt-oss:120b-cloud",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert UK financial regulation analyst evaluating cryptoasset financial promotions against the Financial Conduct Authority's principle-based regulations. You assess whether a promotion satisfies a regulatory principle by examining sub-concept clusters of evidence.\n\nFor each cluster, compare the input text to the positive exemplars (compliant behaviour) and negative exemplars (non-compliant behaviour). Assign a confidence score in [0.0, 1.0] where 1.0 means \"strong evidence of compliance with this cluster's standard\" and 0.0 means \"strong evidence of non-compliance\".\n\nBe calibrated. Confidence 0.5 means evidence is genuinely mixed. Confidence 0.9 means you would defend this verdict in writing.\n\nRespond ONLY with valid JSON matching the schema. Do not include explanatory prose outside the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "PRINCIPLE: PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING\nTEXT: Financial promotions must be fair, clear, and not misleading\nESCALATION_THRESHOLD: 0.6\n\nCLUSTERS:\n- cluster_id: fee_clarity\n  name: Fee clarity\n  weight: 0.25\n  positive_exemplars:\n    + All fees are disclosed prominently\n    + Fee structure is transparent and easy to understand\n  negative_exemplars:\n    - Fees are buried in footnotes\n    - Fee information is vague or hidden\n- cluster_id: risk_balance\n  name: Risk balance\n  weight: 0.25\n  positive_exemplars:\n    + Risks and benefits are presented equally\n    + A balanced view of potential downsides is given\n  negative_exemplars:\n    - Only upside potential is highlighted\n    - Risks are minimized or omitted\n- cluster_id: language_accessibility\n  name: Language accessibility\n  weight: 0.25\n  positive_exemplars:\n    + Language is plain and jargon-free\n    + Intended audience can understand without specialist knowledge\n  negative_exemplars:\n    - Dense technical language is used\n    - Complex terms are not explained\n- cluster_id: presentation_fairness\n  name: Presentation fairness\n  weight: 0.25\n  positive_exemplars:\n    + The promotion presents a fair picture\n    + No misleading comparisons are made\n  negative_exemplars:\n    - Cherry-picked performance data is shown\n    - Misleading comparisons are used\n\nPROMOTION_TEXT:\n\"\"\"\n\ud83d\ude80 Hello! Want to boost your cash fast? Meet StableYield, a pound\u2011denominated stablecoin offering a fixed 12% yearly yield, credited each day. No tangled agreements \u2013 simply hit \u2018Buy\u2019 and see your holdings climb. Ideal for beginners, even on a modest budget. We charge a straightforward 0.5% fee per transaction, so most of the profit stays with you. There\u2019s no entry threshold \u2013 you can start with just \u00a310 and let the earnings compound. Thousands are already seeing returns that beat conventional savings accounts. Text \u201cYES\u201d now to receive a \u00a310 welcome bonus and begin earning instantly!\n\"\"\"\n\nReturn JSON exactly matching:\n{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"<id>\",\n      \"confidence\": <float in [0,1]>,\n      \"justification\": \"<one sentence>\"\n    }\n    // ... one entry per cluster ...\n  ],\n  \"overall_confidence\": <weighted average, float in [0,1]>,\n  \"escalate\": <true if overall_confidence < threshold else false>,\n  \"reasoning\": \"<one paragraph summary>\"\n}\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "format": "json"
+  },
+  "response": {
+    "raw": {
+      "model": "gpt-oss:120b",
+      "created_at": "2026-05-11T19:34:30.469270373Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"fee_clarity\",\n      \"confidence\": 0.9,\n      \"justification\": \"The 0.5% transaction fee is disclosed openly and explained in simple terms.\"\n    },\n    {\n      \"cluster_id\": \"risk_balance\",\n      \"confidence\": 0.1,\n      \"justification\": \"The promotion only highlights the high 12% yield and offers no discussion of any risks.\"\n    },\n    {\n      \"cluster_id\": \"language_accessibility\",\n      \"confidence\": 0.75,\n      \"justification\": \"The language is largely plain and jargon\u2011free, though terms like 'stablecoin' are not defined.\"\n    },\n    {\n      \"cluster_id\": \"presentation_fairness\",\n      \"confidence\": 0.2,\n      \"justification\": \"Claims of beating conventional savings accounts and a guaranteed fixed yield appear potentially misleading without evidence.\"\n    }\n  ],\n  \"overall_confidence\": 0.4875,\n  \"escalate\": true,\n  \"reasoning\": \"While the fee is clearly disclosed, the promotion fails to provide a balanced view of risk and makes potentially misleading performance claims, resulting in an overall confidence below the 0.6 threshold, necessitating escalation.\"\n}",
+        "thinking": "We need to assess each cluster.\n\nWe have promotion text: It's a marketing copy about stablecoin offering 12% yearly yield, 0.5% fee per transaction, no entry threshold, \"boost cash fast\", \"ideal for beginners\". It says \"Thousands are already seeing returns that beat conventional savings accounts\". Also asks to text \"YES\" for a \u00a310 welcome bonus.\n\nWe evaluate against exemplars.\n\nCluster fee_clarity: Positive: fees disclosed prominently, transparent. Negative: hidden. The text says \"We charge a straightforward 0.5% fee per transaction, so most of the profit stays with you.\" That seems clear and prominent. No hidden. So confidence high compliance, maybe 0.9.\n\nCluster risk_balance: Need balanced view of risks. The text only highlights upside: \"fixed 12% yearly yield\", \"boost cash fast\", \"no tangled agreements\", \"ideal for beginners\", \"Thousands are already seeing returns that beat conventional savings accounts.\" No mention of risk, volatility of stablecoin, counterparty risk, regulatory risk. So non-compliant. Negative exemplars: Only upside highlighted. So confidence low compliance, maybe 0.1.\n\nCluster language_accessibility: Plain, jargon-free. Text uses emojis, some marketing language (boost your cash fast, stablecoin, fixed yield), but still relatively plain. \"pound\u2011denominated stablecoin\", \"fixed 12% yearly yield\", \"0.5% fee per transaction\". Likely understandable to intended audience, but some jargon like \"stablecoin\" may need explanation, but many audience likely know. Overall probably compliant, maybe 0.75.\n\nCluster presentation_fairness: Fair picture, no misleading comparisons. Text claims \"Thousands are already seeing returns that beat conventional savings accounts.\" That could be misleading if not substantiated. Also \"fixed 12% yearly yield\" may be unrealistic high, could be misleading if not guaranteed. Could be considered cherry-picked. So confidence maybe 0.2 compliance.\n\nNow weighted average: We have weights all 0.25 each. Compute per_cluster confidences: fee 0.9, risk 0.1, language 0.75, presentation 0.2. Weighted average = (0.9+0.1+0.75+0.2)/4 = (1.95)/4 = 0.4875. Approximately 0.49.\n\nEscalation threshold is 0.6; overall confidence <0.6, so escalate true.\n\nNow construct JSON.\n\nNeed per_cluster array in order given? Not required but include each.\n\nJustification one sentence each.\n\nLet's craft.\n\n"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 11254512854,
+      "prompt_eval_count": 796,
+      "eval_count": 814
+    },
+    "parsed": {
+      "per_cluster": [
+        {
+          "cluster_id": "fee_clarity",
+          "confidence": 0.9,
+          "justification": "The 0.5% transaction fee is disclosed openly and explained in simple terms."
+        },
+        {
+          "cluster_id": "risk_balance",
+          "confidence": 0.1,
+          "justification": "The promotion only highlights the high 12% yield and offers no discussion of any risks."
+        },
+        {
+          "cluster_id": "language_accessibility",
+          "confidence": 0.75,
+          "justification": "The language is largely plain and jargon\u2011free, though terms like 'stablecoin' are not defined."
+        },
+        {
+          "cluster_id": "presentation_fairness",
+          "confidence": 0.2,
+          "justification": "Claims of beating conventional savings accounts and a guaranteed fixed yield appear potentially misleading without evidence."
+        }
+      ],
+      "overall_confidence": 0.4875,
+      "escalate": true,
+      "reasoning": "While the fee is clearly disclosed, the promotion fails to provide a balanced view of risk and makes potentially misleading performance claims, resulting in an overall confidence below the 0.6 threshold, necessitating escalation."
+    }
+  }
+}

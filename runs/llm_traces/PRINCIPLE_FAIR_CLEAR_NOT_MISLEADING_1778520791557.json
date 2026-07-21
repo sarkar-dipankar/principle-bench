@@ -1,0 +1,65 @@
+{
+  "model": "gpt-oss:120b-cloud",
+  "prompt": {
+    "model": "gpt-oss:120b-cloud",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert UK financial regulation analyst evaluating cryptoasset financial promotions against the Financial Conduct Authority's principle-based regulations. You assess whether a promotion satisfies a regulatory principle by examining sub-concept clusters of evidence.\n\nFor each cluster, compare the input text to the positive exemplars (compliant behaviour) and negative exemplars (non-compliant behaviour). Assign a confidence score in [0.0, 1.0] where 1.0 means \"strong evidence of compliance with this cluster's standard\" and 0.0 means \"strong evidence of non-compliance\".\n\nBe calibrated. Confidence 0.5 means evidence is genuinely mixed. Confidence 0.9 means you would defend this verdict in writing.\n\nRespond ONLY with valid JSON matching the schema. Do not include explanatory prose outside the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "PRINCIPLE: PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING\nTEXT: Financial promotions must be fair, clear, and not misleading\nESCALATION_THRESHOLD: 0.6\n\nCLUSTERS:\n- cluster_id: fee_clarity\n  name: Fee clarity\n  weight: 0.25\n  positive_exemplars:\n    + All fees are disclosed prominently\n    + Fee structure is transparent and easy to understand\n  negative_exemplars:\n    - Fees are buried in footnotes\n    - Fee information is vague or hidden\n- cluster_id: risk_balance\n  name: Risk balance\n  weight: 0.25\n  positive_exemplars:\n    + Risks and benefits are presented equally\n    + A balanced view of potential downsides is given\n  negative_exemplars:\n    - Only upside potential is highlighted\n    - Risks are minimized or omitted\n- cluster_id: language_accessibility\n  name: Language accessibility\n  weight: 0.25\n  positive_exemplars:\n    + Language is plain and jargon-free\n    + Intended audience can understand without specialist knowledge\n  negative_exemplars:\n    - Dense technical language is used\n    - Complex terms are not explained\n- cluster_id: presentation_fairness\n  name: Presentation fairness\n  weight: 0.25\n  positive_exemplars:\n    + The promotion presents a fair picture\n    + No misleading comparisons are made\n  negative_exemplars:\n    - Cherry-picked performance data is shown\n    - Misleading comparisons are used\n\nPROMOTION_TEXT:\n\"\"\"\nHello,\n\nWe\u2019re pleased to announce NovaCoin (NVC), a mid\u2011cap digital asset trading on CryptoXExchange. Each trade of NVC attracts a 0.15\u202f% charge and withdrawals carry a 0.05\u202f% charge, both displayed on the confirmation screen prior to execution. In the past year the token has moved between \u00a30.78 and \u00a31.22, illustrating typical price swings. As with any crypto\u2011asset, its price may move up or down dramatically and you might lose some or all of the capital you commit. We suggest reviewing the brief information sheet attached, which clarifies concepts such as \u201cstaking\u201d and \u201cliquidity\u201d. Should you need assistance, our customer service team is available to answer queries.\n\nTrade responsibly,\nThe NovaCoin Team\n\"\"\"\n\nReturn JSON exactly matching:\n{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"<id>\",\n      \"confidence\": <float in [0,1]>,\n      \"justification\": \"<one sentence>\"\n    }\n    // ... one entry per cluster ...\n  ],\n  \"overall_confidence\": <weighted average, float in [0,1]>,\n  \"escalate\": <true if overall_confidence < threshold else false>,\n  \"reasoning\": \"<one paragraph summary>\"\n}\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "format": "json"
+  },
+  "response": {
+    "raw": {
+      "model": "gpt-oss:120b",
+      "created_at": "2026-05-11T17:33:11.517457451Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"fee_clarity\",\n      \"confidence\": 0.9,\n      \"justification\": \"Fees are explicitly disclosed (0.15% trade, 0.05% withdrawal) and noted as shown on the confirmation screen prior to execution.\"\n    },\n    {\n      \"cluster_id\": \"risk_balance\",\n      \"confidence\": 0.85,\n      \"justification\": \"Both upside and downside are mentioned, including the possibility of losing all capital, providing a balanced view of risk.\"\n    },\n    {\n      \"cluster_id\": \"language_accessibility\",\n      \"confidence\": 0.75,\n      \"justification\": \"The wording is largely plain, with only minor technical terms that are said to be explained in an attached information sheet.\"\n    },\n    {\n      \"cluster_id\": \"presentation_fairness\",\n      \"confidence\": 0.9,\n      \"justification\": \"The promotion presents a fair picture of price swings without cherry\u2011picked data or misleading comparisons.\"\n    }\n  ],\n  \"overall_confidence\": 0.85,\n  \"escalate\": false,\n  \"reasoning\": \"The promotion clearly discloses fees, provides a balanced risk narrative, uses generally understandable language, and avoids misleading presentations, resulting in a high overall compliance confidence well above the escalation threshold.\"\n}",
+        "thinking": "We need to assess each cluster.\n\nGiven promotion: It discloses fees clearly: \"Each trade ... 0.15% charge and withdrawals 0.05% charge, both displayed on confirmation screen prior to execution.\" That's prominent, transparent. So high confidence compliance for fee_clarity cluster, maybe 0.9.\n\nRisk_balance: It mentions price swings, may move up or down dramatically, you might lose some or all capital. Gives balanced view: mentions downside. No overemphasis of upside. Good. Confidence maybe 0.85.\n\nLanguage_accessibility: Language is plain, jitter: It uses some terms like \"mid\u2011cap digital asset\", \"staking\", \"liquidity\" but says info sheet clarifies. Overall fairly plain. Could be 0.8. Maybe some jargon but explained. So 0.75.\n\nPresentation_fairness: It presents typical price swings, no cherry-picked data, no misleading comparisons. So compliance high, 0.9.\n\nNow compute weighted average: each weight 0.25. Weighted sum = average of confidences. Let's compute: (0.9+0.85+0.75+0.9)/4 = (3.4)/4 = 0.85. Wait sum: 0.9+0.85=1.75, +0.75=2.5, +0.9=3.4. /4 = 0.85. Overall_confidence 0.85.\n\nThreshold 0.6 -> overall_confidence >= threshold, so escalate false.\n\nReturn JSON with per_cluster entries.\n\nJustification single sentence each.\n\nNow produce JSON."
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 8357664005,
+      "prompt_eval_count": 827,
+      "eval_count": 629
+    },
+    "parsed": {
+      "per_cluster": [
+        {
+          "cluster_id": "fee_clarity",
+          "confidence": 0.9,
+          "justification": "Fees are explicitly disclosed (0.15% trade, 0.05% withdrawal) and noted as shown on the confirmation screen prior to execution."
+        },
+        {
+          "cluster_id": "risk_balance",
+          "confidence": 0.85,
+          "justification": "Both upside and downside are mentioned, including the possibility of losing all capital, providing a balanced view of risk."
+        },
+        {
+          "cluster_id": "language_accessibility",
+          "confidence": 0.75,
+          "justification": "The wording is largely plain, with only minor technical terms that are said to be explained in an attached information sheet."
+        },
+        {
+          "cluster_id": "presentation_fairness",
+          "confidence": 0.9,
+          "justification": "The promotion presents a fair picture of price swings without cherry\u2011picked data or misleading comparisons."
+        }
+      ],
+      "overall_confidence": 0.85,
+      "escalate": false,
+      "reasoning": "The promotion clearly discloses fees, provides a balanced risk narrative, uses generally understandable language, and avoids misleading presentations, resulting in a high overall compliance confidence well above the escalation threshold."
+    }
+  }
+}

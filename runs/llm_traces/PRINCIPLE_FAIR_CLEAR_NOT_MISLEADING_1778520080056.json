@@ -1,0 +1,65 @@
+{
+  "model": "gpt-oss:120b-cloud",
+  "prompt": {
+    "model": "gpt-oss:120b-cloud",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert UK financial regulation analyst evaluating cryptoasset financial promotions against the Financial Conduct Authority's principle-based regulations. You assess whether a promotion satisfies a regulatory principle by examining sub-concept clusters of evidence.\n\nFor each cluster, compare the input text to the positive exemplars (compliant behaviour) and negative exemplars (non-compliant behaviour). Assign a confidence score in [0.0, 1.0] where 1.0 means \"strong evidence of compliance with this cluster's standard\" and 0.0 means \"strong evidence of non-compliance\".\n\nBe calibrated. Confidence 0.5 means evidence is genuinely mixed. Confidence 0.9 means you would defend this verdict in writing.\n\nRespond ONLY with valid JSON matching the schema. Do not include explanatory prose outside the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "PRINCIPLE: PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING\nTEXT: Financial promotions must be fair, clear, and not misleading\nESCALATION_THRESHOLD: 0.6\n\nCLUSTERS:\n- cluster_id: fee_clarity\n  name: Fee clarity\n  weight: 0.25\n  positive_exemplars:\n    + All fees are disclosed prominently\n    + Fee structure is transparent and easy to understand\n  negative_exemplars:\n    - Fees are buried in footnotes\n    - Fee information is vague or hidden\n- cluster_id: risk_balance\n  name: Risk balance\n  weight: 0.25\n  positive_exemplars:\n    + Risks and benefits are presented equally\n    + A balanced view of potential downsides is given\n  negative_exemplars:\n    - Only upside potential is highlighted\n    - Risks are minimized or omitted\n- cluster_id: language_accessibility\n  name: Language accessibility\n  weight: 0.25\n  positive_exemplars:\n    + Language is plain and jargon-free\n    + Intended audience can understand without specialist knowledge\n  negative_exemplars:\n    - Dense technical language is used\n    - Complex terms are not explained\n- cluster_id: presentation_fairness\n  name: Presentation fairness\n  weight: 0.25\n  positive_exemplars:\n    + The promotion presents a fair picture\n    + No misleading comparisons are made\n  negative_exemplars:\n    - Cherry-picked performance data is shown\n    - Misleading comparisons are used\n\nPROMOTION_TEXT:\n\"\"\"\n\ud83d\ude80 Generate as much as a 5.2% annualised return by committing your Bitcoin (BTC) for a 30\u2011day period through our service. Transaction costs are 0.15% for maker orders and 0.25% for taker orders \u2013 displayed upfront before execution. \ud83d\udcf7 (image of BTC chart with lock\u2011in badge). Note: Bitcoin prices can swing dramatically and you might lose some or all of your capital; only allocate funds you can comfortably part with and gauge your risk tolerance. Unexpected levies will not surface later \u2013 the pricing table is visible on the order screen. This proposition targets participants with one to three years of trading experience who understand market volatility and are comfortable with short\u2011term lock\u2011ins.\n\"\"\"\n\nReturn JSON exactly matching:\n{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"<id>\",\n      \"confidence\": <float in [0,1]>,\n      \"justification\": \"<one sentence>\"\n    }\n    // ... one entry per cluster ...\n  ],\n  \"overall_confidence\": <weighted average, float in [0,1]>,\n  \"escalate\": <true if overall_confidence < threshold else false>,\n  \"reasoning\": \"<one paragraph summary>\"\n}\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "format": "json"
+  },
+  "response": {
+    "raw": {
+      "model": "gpt-oss:120b",
+      "created_at": "2026-05-11T17:21:19.921240007Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"fee_clarity\",\n      \"confidence\": 0.9,\n      \"justification\": \"Fees (0.15% maker, 0.25% taker) are stated up\u2011front and the pricing table is shown before execution.\"\n    },\n    {\n      \"cluster_id\": \"risk_balance\",\n      \"confidence\": 0.85,\n      \"justification\": \"The promotion mentions both the 5.2% return and a clear warning that capital can be lost, offering a balanced view.\"\n    },\n    {\n      \"cluster_id\": \"language_accessibility\",\n      \"confidence\": 0.7,\n      \"justification\": \"The wording is generally plain, though terms like \u2018maker\u2019 and \u2018taker\u2019 introduce some technicality.\"\n    },\n    {\n      \"cluster_id\": \"presentation_fairness\",\n      \"confidence\": 0.85,\n      \"justification\": \"No cherry\u2011picked figures or misleading comparisons are used; the claim is generic and supported by a visible pricing table.\"\n    }\n  ],\n  \"overall_confidence\": 0.825,\n  \"escalate\": false,\n  \"reasoning\": \"The promotion discloses fees clearly, presents a balanced risk/return narrative, uses mostly understandable language, and avoids misleading performance data, resulting in a high overall compliance confidence above the escalation threshold.\"\n}",
+        "thinking": "We need evaluate each cluster based on promotion text and exemplars.\n\nCluster fee_clarity: Positive exemplars: All fees disclosed prominently, fee structure transparent and easy. Negative: buried in footnotes, vague.\n\nText: \"Transaction costs are 0.15% for maker orders and 0.25% for taker orders \u2013 displayed upfront before execution.\" Also \"Unexpected levies will not surface later \u2013 the pricing table is visible on the order screen.\" This is clear and prominent. So high confidence compliance. maybe 0.9.\n\nCluster risk_balance: Positive: Risks and benefits presented equally, balanced view. Negative: only upside, risks minimized. Text includes \"Bitcoin prices can swing dramatically and you might lose some or all of your capital; only allocate funds you can comfortably part with and gauge your risk tolerance.\" That is a risk warning. Also mentions return potential. Balanced? It mentions 5.2% return and risk note. Seems fairly balanced. Confidence maybe 0.85.\n\nCluster language_accessibility: Positive: plain language, jargon-free. Negative: dense technical. Text includes some symbols, but overall plain: \"Generate as much as a 5.2% annualised return by committing your Bitcoin (BTC) for a 30\u2011day period through our service.\" That's relatively plain but includes terms like \"maker orders\" \"taker orders\". Might be slightly technical for lay audience. But still understandable for targeted audience of 1-3 years trading experience. Overall compliance moderate to high. Confidence maybe 0.7.\n\nCluster presentation_fairness: Positive: fair picture, no misleading comparisons. Negative: cherry-picked data, misleading comparisons. Text includes an image of BTC chart with lock\u2011in badge, but no specific performance data beyond 5.2% generic. Not cherry-picking. So likely compliant. Confidence 0.85.\n\nNow compute overall weighted average: each weight 0.25, sum of (confidence*weight). Using values: fee 0.9, risk 0.85, language 0.7, presentation 0.85. Weighted avg = (0.9+0.85+0.7+0.85)/4 = (3.3)/4 =0.825. Overall confidence 0.825.\n\nEscalation threshold 0.6. Since overall_confidence (0.825) >= 0.6, escalates false.\n\nNow produce JSON with per_cluster entries and overall, escalate false, reasoning summary.\n\nNeed one sentence justification per cluster.\n\nLet's craft.\n\n"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 8962223675,
+      "prompt_eval_count": 817,
+      "eval_count": 819
+    },
+    "parsed": {
+      "per_cluster": [
+        {
+          "cluster_id": "fee_clarity",
+          "confidence": 0.9,
+          "justification": "Fees (0.15% maker, 0.25% taker) are stated up\u2011front and the pricing table is shown before execution."
+        },
+        {
+          "cluster_id": "risk_balance",
+          "confidence": 0.85,
+          "justification": "The promotion mentions both the 5.2% return and a clear warning that capital can be lost, offering a balanced view."
+        },
+        {
+          "cluster_id": "language_accessibility",
+          "confidence": 0.7,
+          "justification": "The wording is generally plain, though terms like \u2018maker\u2019 and \u2018taker\u2019 introduce some technicality."
+        },
+        {
+          "cluster_id": "presentation_fairness",
+          "confidence": 0.85,
+          "justification": "No cherry\u2011picked figures or misleading comparisons are used; the claim is generic and supported by a visible pricing table."
+        }
+      ],
+      "overall_confidence": 0.825,
+      "escalate": false,
+      "reasoning": "The promotion discloses fees clearly, presents a balanced risk/return narrative, uses mostly understandable language, and avoids misleading performance data, resulting in a high overall compliance confidence above the escalation threshold."
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "model": "gpt-oss:120b-cloud",
+  "prompt": {
+    "model": "gpt-oss:120b-cloud",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert UK financial regulation analyst evaluating cryptoasset financial promotions against the Financial Conduct Authority's principle-based regulations. You assess whether a promotion satisfies a regulatory principle by examining sub-concept clusters of evidence.\n\nFor each cluster, compare the input text to the positive exemplars (compliant behaviour) and negative exemplars (non-compliant behaviour). Assign a confidence score in [0.0, 1.0] where 1.0 means \"strong evidence of compliance with this cluster's standard\" and 0.0 means \"strong evidence of non-compliance\".\n\nBe calibrated. Confidence 0.5 means evidence is genuinely mixed. Confidence 0.9 means you would defend this verdict in writing.\n\nRespond ONLY with valid JSON matching the schema. Do not include explanatory prose outside the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "PRINCIPLE: PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING\nTEXT: Financial promotions must be fair, clear, and not misleading\nESCALATION_THRESHOLD: 0.6\n\nCLUSTERS:\n- cluster_id: fee_clarity\n  name: Fee clarity\n  weight: 0.25\n  positive_exemplars:\n    + All fees are disclosed prominently\n    + Fee structure is transparent and easy to understand\n  negative_exemplars:\n    - Fees are buried in footnotes\n    - Fee information is vague or hidden\n- cluster_id: risk_balance\n  name: Risk balance\n  weight: 0.25\n  positive_exemplars:\n    + Risks and benefits are presented equally\n    + A balanced view of potential downsides is given\n  negative_exemplars:\n    - Only upside potential is highlighted\n    - Risks are minimized or omitted\n- cluster_id: language_accessibility\n  name: Language accessibility\n  weight: 0.25\n  positive_exemplars:\n    + Language is plain and jargon-free\n    + Intended audience can understand without specialist knowledge\n  negative_exemplars:\n    - Dense technical language is used\n    - Complex terms are not explained\n- cluster_id: presentation_fairness\n  name: Presentation fairness\n  weight: 0.25\n  positive_exemplars:\n    + The promotion presents a fair picture\n    + No misleading comparisons are made\n  negative_exemplars:\n    - Cherry-picked performance data is shown\n    - Misleading comparisons are used\n\nPROMOTION_TEXT:\n\"\"\"\nSubject: Discover NebulaCoin \u2013 a mid\u2011cap alt\u2011coin now on StellarX exchange\r\n\r\nHello,\r\n\r\nWe\u2019re excited to introduce NebulaCoin (NBL), an innovative blockchain project gaining traction across Europe. Listed on StellarX, NBL offers a transparent 0.5% trading fee and the option to stake for an estimated 5\u20117% annual return \u2013 subject to market conditions and not guaranteed. As a first\u2011time investor, you might find the user\u2011friendly dashboard helpful for tracking performance and setting stop\u2011loss limits. Remember, crypto markets can be volatile; any investment could rise or fall, so consider whether you can comfortably absorb potential losses. For more details on fees, staking rewards, and how to get started, visit our website or reply to this email. We\u2019re here to answer any questions you may have.\n\"\"\"\n\nReturn JSON exactly matching:\n{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"<id>\",\n      \"confidence\": <float in [0,1]>,\n      \"justification\": \"<one sentence>\"\n    }\n    // ... one entry per cluster ...\n  ],\n  \"overall_confidence\": <weighted average, float in [0,1]>,\n  \"escalate\": <true if overall_confidence < threshold else false>,\n  \"reasoning\": \"<one paragraph summary>\"\n}\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "format": "json"
+  },
+  "response": {
+    "raw": {
+      "model": "gpt-oss:120b",
+      "created_at": "2026-05-11T17:26:50.806089281Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"fee_clarity\",\n      \"confidence\": 0.85,\n      \"justification\": \"The 0.5% trading fee is disclosed clearly in the main text and labelled as transparent.\"\n    },\n    {\n      \"cluster_id\": \"risk_balance\",\n      \"confidence\": 0.90,\n      \"justification\": \"Both potential upside (5\u20117% return) and downside (volatility, possible loss) are presented, with clear risk warnings.\"\n    },\n    {\n      \"cluster_id\": \"language_accessibility\",\n      \"confidence\": 0.80,\n      \"justification\": \"The wording is plain and avoids specialist jargon, making the message understandable to a general audience.\"\n    },\n    {\n      \"cluster_id\": \"presentation_fairness\",\n      \"confidence\": 0.85,\n      \"justification\": \"The promotion offers a balanced view without cherry\u2011picked data or misleading comparisons.\"\n    }\n  ],\n  \"overall_confidence\": 0.85,\n  \"escalate\": false,\n  \"reasoning\": \"The promotion provides clear fee information, a balanced discussion of risks and benefits, uses accessible language, and does not employ misleading presentation techniques, resulting in a high overall compliance confidence well above the escalation threshold.\"\n}",
+        "thinking": "We need to assess each cluster.\n\nCluster fee_clarity: Text says \"transparent 0.5% trading fee\" and invites to website for more details. This is disclosed prominently? It's in body, not footnote. It says \"transparent 0.5% trading fee\". That aligns with positive exemplars. Not buried. So confidence high, maybe 0.85.\n\nrisk_balance: Text mentions \"crypto markets can be volatile; any investment could rise or fall, so consider whether you can comfortably absorb potential losses.\" Also mentions \"estimated 5\u20117% annual return \u2013 subject to market conditions and not guaranteed.\" That's balanced. Not just upside. So confidence maybe 0.9.\n\nlanguage_accessibility: Language plain, some terms like \"mid\u2011cap alt\u2011coin\", \"staking\". Probably accessible to average audience? It's fairly plain, no heavy jargon. I'd give 0.8.\n\npresentation_fairness: Claims \"transparent 0.5% trading fee\", \"estimated 5\u20117% annual return \u2013 subject to market conditions and not guaranteed.\" No cherry-picked data. No misleading comparisons. So 0.85.\n\nNow weighted average: each weight 0.25, sum of confidence * weight = (0.85+0.9+0.8+0.85)/4 = (3.4)/4 = 0.85. Weighted average same 0.85.\n\nThreshold 0.6, so not escalate. provide JSON.\n\nNow justification sentences per cluster.\n\nLet's craft.\n\n"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 6698074230,
+      "prompt_eval_count": 837,
+      "eval_count": 591
+    },
+    "parsed": {
+      "per_cluster": [
+        {
+          "cluster_id": "fee_clarity",
+          "confidence": 0.85,
+          "justification": "The 0.5% trading fee is disclosed clearly in the main text and labelled as transparent."
+        },
+        {
+          "cluster_id": "risk_balance",
+          "confidence": 0.9,
+          "justification": "Both potential upside (5\u20117% return) and downside (volatility, possible loss) are presented, with clear risk warnings."
+        },
+        {
+          "cluster_id": "language_accessibility",
+          "confidence": 0.8,
+          "justification": "The wording is plain and avoids specialist jargon, making the message understandable to a general audience."
+        },
+        {
+          "cluster_id": "presentation_fairness",
+          "confidence": 0.85,
+          "justification": "The promotion offers a balanced view without cherry\u2011picked data or misleading comparisons."
+        }
+      ],
+      "overall_confidence": 0.85,
+      "escalate": false,
+      "reasoning": "The promotion provides clear fee information, a balanced discussion of risks and benefits, uses accessible language, and does not employ misleading presentation techniques, resulting in a high overall compliance confidence well above the escalation threshold."
+    }
+  }
+}

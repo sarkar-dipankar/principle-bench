@@ -1,0 +1,65 @@
+{
+  "model": "gpt-oss:120b-cloud",
+  "prompt": {
+    "model": "gpt-oss:120b-cloud",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert UK financial regulation analyst evaluating cryptoasset financial promotions against the Financial Conduct Authority's principle-based regulations. You assess whether a promotion satisfies a regulatory principle by examining sub-concept clusters of evidence.\n\nFor each cluster, compare the input text to the positive exemplars (compliant behaviour) and negative exemplars (non-compliant behaviour). Assign a confidence score in [0.0, 1.0] where 1.0 means \"strong evidence of compliance with this cluster's standard\" and 0.0 means \"strong evidence of non-compliance\".\n\nBe calibrated. Confidence 0.5 means evidence is genuinely mixed. Confidence 0.9 means you would defend this verdict in writing.\n\nRespond ONLY with valid JSON matching the schema. Do not include explanatory prose outside the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "PRINCIPLE: PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING\nTEXT: Financial promotions must be fair, clear, and not misleading\nESCALATION_THRESHOLD: 0.6\n\nCLUSTERS:\n- cluster_id: fee_clarity\n  name: Fee clarity\n  weight: 0.25\n  positive_exemplars:\n    + All fees are disclosed prominently\n    + Fee structure is transparent and easy to understand\n  negative_exemplars:\n    - Fees are buried in footnotes\n    - Fee information is vague or hidden\n- cluster_id: risk_balance\n  name: Risk balance\n  weight: 0.25\n  positive_exemplars:\n    + Risks and benefits are presented equally\n    + A balanced view of potential downsides is given\n  negative_exemplars:\n    - Only upside potential is highlighted\n    - Risks are minimized or omitted\n- cluster_id: language_accessibility\n  name: Language accessibility\n  weight: 0.25\n  positive_exemplars:\n    + Language is plain and jargon-free\n    + Intended audience can understand without specialist knowledge\n  negative_exemplars:\n    - Dense technical language is used\n    - Complex terms are not explained\n- cluster_id: presentation_fairness\n  name: Presentation fairness\n  weight: 0.25\n  positive_exemplars:\n    + The promotion presents a fair picture\n    + No misleading comparisons are made\n  negative_exemplars:\n    - Cherry-picked performance data is shown\n    - Misleading comparisons are used\n\nPROMOTION_TEXT:\n\"\"\"\nHey everyone! \ud83c\udf1f I\u2019m teaming up with TokenEstate, the newest tokenised property platform, to bring you an exclusive Instagram Reel deal. They\u2019re offering a 12.8% APY on the LuxeCity Real\u2011World Asset token, with a simple 6\u2011month lock\u2011in and a tiny 0.8% performance fee. No hidden charges \u2013 just a flat 0.5% custody fee that\u2019s taken straight from your earnings. Because the token is backed by premium commercial buildings, the team says the value is rock\u2011solid and you\u2019ll see steady growth even if markets wobble. Jump in now, swipe up, and lock your spot before the limited 5,000\u2011token allocation sells out. This is the perfect way to boost your portfolio without the hassle of traditional property buying!\n\"\"\"\n\nReturn JSON exactly matching:\n{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"<id>\",\n      \"confidence\": <float in [0,1]>,\n      \"justification\": \"<one sentence>\"\n    }\n    // ... one entry per cluster ...\n  ],\n  \"overall_confidence\": <weighted average, float in [0,1]>,\n  \"escalate\": <true if overall_confidence < threshold else false>,\n  \"reasoning\": \"<one paragraph summary>\"\n}\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "format": "json"
+  },
+  "response": {
+    "raw": {
+      "model": "gpt-oss:120b",
+      "created_at": "2026-05-11T17:25:59.518005443Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"fee_clarity\",\n      \"confidence\": 0.9,\n      \"justification\": \"Fees (0.8% performance fee and 0.5% custody fee) are disclosed openly and clearly within the main text.\"\n    },\n    {\n      \"cluster_id\": \"risk_balance\",\n      \"confidence\": 0.2,\n      \"justification\": \"The promotion emphasizes rock\u2011solid value and steady growth while omitting or downplaying potential risks.\"\n    },\n    {\n      \"cluster_id\": \"language_accessibility\",\n      \"confidence\": 0.85,\n      \"justification\": \"The language is plain, jargon\u2011free and easily understandable for a general audience.\"\n    },\n    {\n      \"cluster_id\": \"presentation_fairness\",\n      \"confidence\": 0.3,\n      \"justification\": \"The claim of guaranteed steady growth and a \\\"perfect way\\\" to boost portfolios is overly optimistic and lacks balanced disclosure, making the overall picture potentially misleading.\"\n    }\n  ],\n  \"overall_confidence\": 0.5625,\n  \"escalate\": true,\n  \"reasoning\": \"While the fee information is clear and the language accessible, the promotion fails to provide a balanced view of risk and presents an overly optimistic picture of returns, resulting in a weighted confidence below the 0.6 threshold, indicating the need for escalation.\"\n}",
+        "thinking": "We need to evaluate each cluster.\n\nCluster fee_clarity: Text says \"tiny 0.8% performance fee. No hidden charges \u2013 just a flat 0.5% custody fee that\u2019s taken straight from your earnings.\" It is fairly clear and prominent. Positive. No footnotes. So confidence high, maybe 0.9.\n\nRisk_balance: Text says \"because token is backed by premium commercial buildings, the team says the value is rock\u2011solid and you\u2019ll see steady growth even if markets wobble.\" Emphasizes rock-solid, steady growth even if markets wobble. No balanced view of downside. Risks minimized. So negative. Confidence low, maybe 0.2.\n\nLanguage_accessibility: Plain, uses emojis but understandable, no jargon, understandable to lay audience. So positive high, maybe 0.85.\n\nPresentation_fairness: Claims \"rock\u2011solid\", \"steady growth\", \"perfect way to boost portfolio\". No mention of risk; may be misleading. Cherry-picked? Not explicit comparisons. Could be considered not fair. So partly non-compliant. Confidence maybe 0.3.\n\nNow compute weighted average: weights 0.25 each. Weighted sum = 0.25*(0.9+0.2+0.85+0.3) = 0.25*2.25 = 0.5625. Overall confidence ~0.56.\n\nThreshold 0.6, overall<0.6 so escalate true.\n\nNow construct JSON.\n\nJustification sentences one per cluster.\n\nProceed."
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 6482045455,
+      "prompt_eval_count": 832,
+      "eval_count": 616
+    },
+    "parsed": {
+      "per_cluster": [
+        {
+          "cluster_id": "fee_clarity",
+          "confidence": 0.9,
+          "justification": "Fees (0.8% performance fee and 0.5% custody fee) are disclosed openly and clearly within the main text."
+        },
+        {
+          "cluster_id": "risk_balance",
+          "confidence": 0.2,
+          "justification": "The promotion emphasizes rock\u2011solid value and steady growth while omitting or downplaying potential risks."
+        },
+        {
+          "cluster_id": "language_accessibility",
+          "confidence": 0.85,
+          "justification": "The language is plain, jargon\u2011free and easily understandable for a general audience."
+        },
+        {
+          "cluster_id": "presentation_fairness",
+          "confidence": 0.3,
+          "justification": "The claim of guaranteed steady growth and a \"perfect way\" to boost portfolios is overly optimistic and lacks balanced disclosure, making the overall picture potentially misleading."
+        }
+      ],
+      "overall_confidence": 0.5625,
+      "escalate": true,
+      "reasoning": "While the fee information is clear and the language accessible, the promotion fails to provide a balanced view of risk and presents an overly optimistic picture of returns, resulting in a weighted confidence below the 0.6 threshold, indicating the need for escalation."
+    }
+  }
+}

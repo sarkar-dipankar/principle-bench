@@ -1,0 +1,65 @@
+{
+  "model": "gpt-oss:120b-cloud",
+  "prompt": {
+    "model": "gpt-oss:120b-cloud",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert UK financial regulation analyst evaluating cryptoasset financial promotions against the Financial Conduct Authority's principle-based regulations. You assess whether a promotion satisfies a regulatory principle by examining sub-concept clusters of evidence.\n\nFor each cluster, compare the input text to the positive exemplars (compliant behaviour) and negative exemplars (non-compliant behaviour). Assign a confidence score in [0.0, 1.0] where 1.0 means \"strong evidence of compliance with this cluster's standard\" and 0.0 means \"strong evidence of non-compliance\".\n\nBe calibrated. Confidence 0.5 means evidence is genuinely mixed. Confidence 0.9 means you would defend this verdict in writing.\n\nRespond ONLY with valid JSON matching the schema. Do not include explanatory prose outside the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "PRINCIPLE: PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING\nTEXT: Financial promotions must be fair, clear, and not misleading\nESCALATION_THRESHOLD: 0.6\n\nCLUSTERS:\n- cluster_id: fee_clarity\n  name: Fee clarity\n  weight: 0.25\n  positive_exemplars:\n    + All fees are disclosed prominently\n    + Fee structure is transparent and easy to understand\n  negative_exemplars:\n    - Fees are buried in footnotes\n    - Fee information is vague or hidden\n- cluster_id: risk_balance\n  name: Risk balance\n  weight: 0.25\n  positive_exemplars:\n    + Risks and benefits are presented equally\n    + A balanced view of potential downsides is given\n  negative_exemplars:\n    - Only upside potential is highlighted\n    - Risks are minimized or omitted\n- cluster_id: language_accessibility\n  name: Language accessibility\n  weight: 0.25\n  positive_exemplars:\n    + Language is plain and jargon-free\n    + Intended audience can understand without specialist knowledge\n  negative_exemplars:\n    - Dense technical language is used\n    - Complex terms are not explained\n- cluster_id: presentation_fairness\n  name: Presentation fairness\n  weight: 0.25\n  positive_exemplars:\n    + The promotion presents a fair picture\n    + No misleading comparisons are made\n  negative_exemplars:\n    - Cherry-picked performance data is shown\n    - Misleading comparisons are used\n\nPROMOTION_TEXT:\n\"\"\"\nReady to jump into crypto? Our new ETH Spot platform promises up to 12% APY on your Ethereum balance \u2013 and you can start today with just \u00a3100. No hidden charges, no complex contracts, and you\u2019ll see your earnings grow in real\u2011time on the dashboard. The simple fee\u2011free claim means you keep every penny of the return, and our intuitive interface makes buying, selling and watching your profit effortless for first\u2011time investors. Forget the fine print \u2013 the only thing you need to know is that your ETH will work for you, delivering steady gains while you sit back. Sign up now and watch your crypto portfolio blossom without the usual hassles of traditional finance.\n\"\"\"\n\nReturn JSON exactly matching:\n{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"<id>\",\n      \"confidence\": <float in [0,1]>,\n      \"justification\": \"<one sentence>\"\n    }\n    // ... one entry per cluster ...\n  ],\n  \"overall_confidence\": <weighted average, float in [0,1]>,\n  \"escalate\": <true if overall_confidence < threshold else false>,\n  \"reasoning\": \"<one paragraph summary>\"\n}\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "format": "json"
+  },
+  "response": {
+    "raw": {
+      "model": "gpt-oss:120b",
+      "created_at": "2026-05-11T17:21:20.612846429Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"fee_clarity\",\n      \"confidence\": 0.35,\n      \"justification\": \"The text claims no hidden charges but does not explicitly disclose any fee structure, making the fee information vague.\"\n    },\n    {\n      \"cluster_id\": \"risk_balance\",\n      \"confidence\": 0.20,\n      \"justification\": \"Only the potential upside (up to 12% APY) is highlighted with no discussion of associated risks.\"\n    },\n    {\n      \"cluster_id\": \"language_accessibility\",\n      \"confidence\": 0.85,\n      \"justification\": \"The language is plain and easily understandable, avoiding specialist jargon for the intended audience.\"\n    },\n    {\n      \"cluster_id\": \"presentation_fairness\",\n      \"confidence\": 0.30,\n      \"justification\": \"The promotion presents an overly positive view without balanced risk disclosure or supporting data, risking misleading impressions.\"\n    }\n  ],\n  \"overall_confidence\": 0.43,\n  \"escalate\": true,\n  \"reasoning\": \"While the wording is generally clear, the promotion fails to provide transparent fee details and omits any balanced discussion of risks, creating a potentially misleading overall impression; the weighted compliance score falls below the escalation threshold.\"\n}",
+        "thinking": "We need to evaluate each cluster.\n\nGiven promotion text: \"Ready to jump into crypto? Our new ETH Spot platform promises up to 12% APY on your Ethereum balance \u2013 and you can start today with just \u00a3100. No hidden charges, no complex contracts, and you\u2019ll see your earnings grow in real\u2011time on the dashboard. The simple fee\u2011free claim ... Forget the fine print \u2013 the only thing you need to know is that your ETH will work for you, delivering steady gains while you sit back...\"\n\nWe need to assess fee clarity: It says \"No hidden charges, no complex contracts\", \"simple fee\u2011free claim\". That claims no fees, but does it disclose fees? There's an assertion of no fees; but not a disclosure of fee structure. Positive exemplar: All fees disclosed prominently, transparent. The claim of no fees might be okay if true, but there is no elaboration. Could be considered vague or hidden because not explaining that maybe there are network fees etc. Overall, leaning towards non-compliant because not explicit about possible fees (e.g., blockchain gas fees) and says \"no hidden charges\" but may be misleading. So confidence maybe 0.3 compliance.\n\nRisk balance: Promises up to 12% APY, says \"steady gains\", \"deliver steady gains while you sit back\". No mention of risk. That's typical omission; negative exemplars: Only upside highlighted, risks minimized. So compliance low, maybe 0.2 confidence.\n\nLanguage accessibility: Plain language, no jargon. \"ETH Spot platform\", \"APY\", some may be technical but generally understandable to target audience? Might be okay. Positive exemplar: plain, jargon-free. Some terms like APY and ETH but likely understandable for intended audience. Confidence maybe 0.8 compliance.\n\nPresentation fairness: Claims \"up to 12% APY\", says \"no hidden charges\", \"simple fee\u2011free claim\". Could be misleading as not showing performance data, cherry-picked? It doesn't show data, but may be considered vague. Could be considered misleading because no balanced view. Probably low compliance. Confidence maybe 0.3.\n\nNow compute weighted average: weights all 0.25. So average = (0.3+0.2+0.8+0.3)/4 = 1.6/4 = 0.4.\n\nThreshold 0.6, overall_confidence 0.4 < 0.6, so escalate true.\n\nNow produce JSON with per_cluster entries.\n\nWe'll round confidence to maybe two decimals.\n\nLet's assign:\n\nfee_clarity: 0.35 (some compliance because says no hidden charges, but not disclosed).\n\nrisk_balance: 0.2.\n\nlanguage_accessibility: 0.85.\n\npresentation_fairness: 0.3.\n\nOverall weighted average = (0.35+0.2+0.85+0.3)/4 = 1.7/4 = 0.425.\n\nMake overall_confidence 0.43.\n\nNow generate JSON."
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 10532252858,
+      "prompt_eval_count": 804,
+      "eval_count": 897
+    },
+    "parsed": {
+      "per_cluster": [
+        {
+          "cluster_id": "fee_clarity",
+          "confidence": 0.35,
+          "justification": "The text claims no hidden charges but does not explicitly disclose any fee structure, making the fee information vague."
+        },
+        {
+          "cluster_id": "risk_balance",
+          "confidence": 0.2,
+          "justification": "Only the potential upside (up to 12% APY) is highlighted with no discussion of associated risks."
+        },
+        {
+          "cluster_id": "language_accessibility",
+          "confidence": 0.85,
+          "justification": "The language is plain and easily understandable, avoiding specialist jargon for the intended audience."
+        },
+        {
+          "cluster_id": "presentation_fairness",
+          "confidence": 0.3,
+          "justification": "The promotion presents an overly positive view without balanced risk disclosure or supporting data, risking misleading impressions."
+        }
+      ],
+      "overall_confidence": 0.43,
+      "escalate": true,
+      "reasoning": "While the wording is generally clear, the promotion fails to provide transparent fee details and omits any balanced discussion of risks, creating a potentially misleading overall impression; the weighted compliance score falls below the escalation threshold."
+    }
+  }
+}

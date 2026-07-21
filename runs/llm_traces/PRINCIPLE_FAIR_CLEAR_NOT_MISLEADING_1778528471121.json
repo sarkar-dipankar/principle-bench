@@ -1,0 +1,65 @@
+{
+  "model": "gpt-oss:120b-cloud",
+  "prompt": {
+    "model": "gpt-oss:120b-cloud",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert UK financial regulation analyst evaluating cryptoasset financial promotions against the Financial Conduct Authority's principle-based regulations. You assess whether a promotion satisfies a regulatory principle by examining sub-concept clusters of evidence.\n\nFor each cluster, compare the input text to the positive exemplars (compliant behaviour) and negative exemplars (non-compliant behaviour). Assign a confidence score in [0.0, 1.0] where 1.0 means \"strong evidence of compliance with this cluster's standard\" and 0.0 means \"strong evidence of non-compliance\".\n\nBe calibrated. Confidence 0.5 means evidence is genuinely mixed. Confidence 0.9 means you would defend this verdict in writing.\n\nRespond ONLY with valid JSON matching the schema. Do not include explanatory prose outside the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "PRINCIPLE: PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING\nTEXT: Financial promotions must be fair, clear, and not misleading\nESCALATION_THRESHOLD: 0.6\n\nCLUSTERS:\n- cluster_id: fee_clarity\n  name: Fee clarity\n  weight: 0.25\n  positive_exemplars:\n    + All fees are disclosed prominently\n    + Fee structure is transparent and easy to understand\n  negative_exemplars:\n    - Fees are buried in footnotes\n    - Fee information is vague or hidden\n- cluster_id: risk_balance\n  name: Risk balance\n  weight: 0.25\n  positive_exemplars:\n    + Risks and benefits are presented equally\n    + A balanced view of potential downsides is given\n  negative_exemplars:\n    - Only upside potential is highlighted\n    - Risks are minimized or omitted\n- cluster_id: language_accessibility\n  name: Language accessibility\n  weight: 0.25\n  positive_exemplars:\n    + Language is plain and jargon-free\n    + Intended audience can understand without specialist knowledge\n  negative_exemplars:\n    - Dense technical language is used\n    - Complex terms are not explained\n- cluster_id: presentation_fairness\n  name: Presentation fairness\n  weight: 0.25\n  positive_exemplars:\n    + The promotion presents a fair picture\n    + No misleading comparisons are made\n  negative_exemplars:\n    - Cherry-picked performance data is shown\n    - Misleading comparisons are used\n\nPROMOTION_TEXT:\n\"\"\"\nJoin CryptoBoost today and start trading Ethereum with zero\u2011commission on your first \u00a3100 deposit. As a welcome, we\u2019ll give you a \u00a310 bonus that you can use to buy ETH instantly \u2013 no risk, no hidden fees. Our platform shows live price charts and a simple \u201cBuy ETH\u201d button, so you can jump in with just a few clicks. Forget the paperwork \u2013 sign up in seconds and your account is ready to trade. There\u2019s no waiting period; you can withdraw your funds at any time, and we\u2019ll credit your bonus straight away. Start building your crypto portfolio now and watch your holdings grow as Ethereum\u2019s price climbs.\n\"\"\"\n\nReturn JSON exactly matching:\n{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"<id>\",\n      \"confidence\": <float in [0,1]>,\n      \"justification\": \"<one sentence>\"\n    }\n    // ... one entry per cluster ...\n  ],\n  \"overall_confidence\": <weighted average, float in [0,1]>,\n  \"escalate\": <true if overall_confidence < threshold else false>,\n  \"reasoning\": \"<one paragraph summary>\"\n}\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "format": "json"
+  },
+  "response": {
+    "raw": {
+      "model": "gpt-oss:120b",
+      "created_at": "2026-05-11T19:41:10.994192905Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"fee_clarity\",\n      \"confidence\": 0.6,\n      \"justification\": \"Fees are explicitly stated as zero\u2011commission for the first deposit and claimed as no hidden fees, but later fees are not detailed.\"\n    },\n    {\n      \"cluster_id\": \"risk_balance\",\n      \"confidence\": 0.2,\n      \"justification\": \"The promotion omits any discussion of the substantial risks associated with crypto trading.\"\n    },\n    {\n      \"cluster_id\": \"language_accessibility\",\n      \"confidence\": 0.9,\n      \"justification\": \"The wording is plain, jargon\u2011free and easily understandable for a non\u2011specialist audience.\"\n    },\n    {\n      \"cluster_id\": \"presentation_fairness\",\n      \"confidence\": 0.4,\n      \"justification\": \"The message highlights benefits and upside without balanced risk information or misleading comparisons, but the lack of risk disclosure weakens overall fairness.\"\n    }\n  ],\n  \"overall_confidence\": 0.525,\n  \"escalate\": true,\n  \"reasoning\": \"While the language is clear and fees are prominently presented, the promotion fails to provide a balanced view of risks and offers an overly optimistic view of outcomes, resulting in an overall confidence below the escalation threshold.\"\n}",
+        "thinking": "We need to assess each cluster.\n\nCluster fee_clarity: Text says \"zero\u2011commission on your first \u00a3100 deposit\", \"no hidden fees\". That suggests clear fee disclosure? Positive because they claim no fees. However no details about other fees after promotion or other possible fees. They say \"no hidden fees.\" That is a claim, but they might be omitting details. Positive exemplars: all fees disclosed prominently, transparent. Here they disclose zero commission but not mention possible later fees. Might be partially compliant but some omission. I'd assign confidence maybe 0.6? Since they state clearly no fees for first deposit, but no mention of ongoing fees could be ambiguous. Leaning more positive but some risk.\n\nCluster risk_balance: Text says \"no risk, no hidden fees\" and \"watch your holdings grow as Ethereum\u2019s price climbs\". No mention of risks of crypto, volatility, loss. So risks are omitted. Negative. Confidence low for compliance, maybe 0.2.\n\nCluster language_accessibility: Language is plain, jargon minimal. Yes. Confidence high, 0.9.\n\nCluster presentation_fairness: Promotion presents only upside, no performance data. No misleading comparisons, but might be cherry-picked? They claim zero-commission, bonus, etc. Not using data. However they present a fair picture? Lacks risk. Could be considered not fair. I'd give moderate 0.4.\n\nNow compute weighted average using weights 0.25 each.\n\nfees 0.6, risk 0.2, language 0.9, presentation 0.4.\n\nWeighted avg = (0.6+0.2+0.9+0.4)/4 = 2.1/4 = 0.525.\n\nOverall confidence 0.525, which is below threshold 0.6, so escalate = true.\n\nNow produce JSON."
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 8871789715,
+      "prompt_eval_count": 797,
+      "eval_count": 666
+    },
+    "parsed": {
+      "per_cluster": [
+        {
+          "cluster_id": "fee_clarity",
+          "confidence": 0.6,
+          "justification": "Fees are explicitly stated as zero\u2011commission for the first deposit and claimed as no hidden fees, but later fees are not detailed."
+        },
+        {
+          "cluster_id": "risk_balance",
+          "confidence": 0.2,
+          "justification": "The promotion omits any discussion of the substantial risks associated with crypto trading."
+        },
+        {
+          "cluster_id": "language_accessibility",
+          "confidence": 0.9,
+          "justification": "The wording is plain, jargon\u2011free and easily understandable for a non\u2011specialist audience."
+        },
+        {
+          "cluster_id": "presentation_fairness",
+          "confidence": 0.4,
+          "justification": "The message highlights benefits and upside without balanced risk information or misleading comparisons, but the lack of risk disclosure weakens overall fairness."
+        }
+      ],
+      "overall_confidence": 0.525,
+      "escalate": true,
+      "reasoning": "While the language is clear and fees are prominently presented, the promotion fails to provide a balanced view of risks and offers an overly optimistic view of outcomes, resulting in an overall confidence below the escalation threshold."
+    }
+  }
+}

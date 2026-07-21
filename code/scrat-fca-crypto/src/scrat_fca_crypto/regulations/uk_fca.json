@@ -1,0 +1,138 @@
+{
+  "jurisdiction": "uk_fca",
+  "issuing_authority": "Financial Conduct Authority",
+  "primary_instrument": "FCA Handbook (COBS) + PS23/6",
+  "effective_from": "2023-10-08",
+  "version": "2026-01-15",
+  "notes": "Texts paraphrased from the FCA Handbook for example purposes. Always consult the Handbook itself for the current binding text.",
+  "rules": [
+    {
+      "id": "FCA_PERG_8_37",
+      "title": "Cryptoasset financial promotion gateway",
+      "instrument": "PERG 8.37",
+      "rule_type": "guidance",
+      "text": "A communication is a cryptoasset financial promotion if it is an invitation or inducement to engage in a controlled activity in relation to a qualifying cryptoasset and is communicated in the course of business. Such communications must be made or approved by an authorised person, registered cryptoasset business under MLRs, or fall under an exemption (e.g. high-net-worth individuals, sophisticated investors, or section 21(5) FSMA exclusions).",
+      "predicates": ["communication_purpose", "communicator_authorised", "exemption_applies"]
+    },
+    {
+      "id": "FCA_COBS_4_12_4R",
+      "title": "Restricted Mass Market Investment classification",
+      "instrument": "COBS 4.12.4R",
+      "rule_type": "mandatory",
+      "text": "Qualifying cryptoassets are classified as Restricted Mass Market Investments (RMMI). Direct-offer financial promotions of RMMI to retail clients are restricted to clients categorised as Certified High Net Worth, Certified Sophisticated, Self-Certified Sophisticated, or Restricted Investor. Promotions to uncategorised retail clients are prohibited.",
+      "predicates": ["product_class", "client_category"]
+    },
+    {
+      "id": "FCA_COBS_4_12A_13R",
+      "title": "Standardised risk warning for Restricted Mass Market Investments",
+      "instrument": "COBS 4.12A.13R",
+      "rule_type": "mandatory",
+      "text": "A direct-offer financial promotion for a Restricted Mass Market Investment must include a prescribed risk warning prominently and at the start of the communication. The warning must clearly state that the investment is high risk and that the investor is unlikely to be protected if something goes wrong.",
+      "predicates": ["headline_warning_present", "warning_text_compliant"]
+    },
+    {
+      "id": "FCA_COBS_4_12A_21R",
+      "title": "Personalised risk warning",
+      "instrument": "COBS 4.12A.21R",
+      "rule_type": "mandatory",
+      "text": "A firm must present a personalised risk warning naming the retail client before that client may proceed with a first investment in a qualifying cryptoasset. The client must positively acknowledge the warning before progressing.",
+      "predicates": ["personalised_warning_shown", "personalised_warning_acknowledged"]
+    },
+    {
+      "id": "FCA_COBS_4_12A_22R",
+      "title": "Ban on incentives to invest",
+      "instrument": "COBS 4.12A.22R",
+      "rule_type": "mandatory",
+      "text": "A firm must not communicate or approve a financial promotion for a qualifying cryptoasset that includes a monetary or non-monetary incentive contingent on investing — including sign-up bonuses, refer-a-friend rewards conditional on the friend investing, or new-customer credits.",
+      "predicates": ["incentive_offered", "incentive_contingent_on_investment"]
+    },
+    {
+      "id": "FCA_COBS_4_12B_R",
+      "title": "Appropriateness assessment",
+      "instrument": "COBS 4.12B",
+      "rule_type": "mandatory",
+      "text": "Before a retail client invests in a Restricted Mass Market Investment a firm must assess, on a case-by-case basis, whether the client has the necessary knowledge and experience to understand the risks. The firm must not progress the investment where the assessment has not been completed or where the client fails it.",
+      "predicates": ["appropriateness_assessed", "appropriateness_passed", "knowledge_score"]
+    },
+    {
+      "id": "FCA_COBS_22_6_2R",
+      "title": "24-hour cooling-off for first-time RMMI investors",
+      "instrument": "COBS 22.6.2R",
+      "rule_type": "mandatory",
+      "text": "Where a retail client has not previously invested in a Restricted Mass Market Investment with the firm, a cooling-off period of at least 24 hours must elapse from when the personalised risk warning is presented before the firm progresses the investment.",
+      "predicates": ["first_time_investor", "cooling_off_started_at", "cooling_off_complete"]
+    },
+    {
+      "id": "FCA_COBS_22_6_5R",
+      "title": "Annual re-categorisation",
+      "instrument": "COBS 22.6.5R",
+      "rule_type": "mandatory",
+      "text": "Client categorisation as Certified High Net Worth, Certified Sophisticated, or Self-Certified Sophisticated is valid for a maximum of twelve months. The firm must complete fresh categorisation before approving further direct-offer promotions to the client beyond expiry.",
+      "predicates": ["categorisation_completed_at", "categorisation_expired"]
+    },
+    {
+      "id": "FCA_COBS_4_12_RESTRICTED_CAP",
+      "title": "Restricted Investor 10% net-assets cap",
+      "instrument": "COBS 4.12.4R(2)",
+      "rule_type": "mandatory",
+      "text": "A Restricted Investor must self-certify that they will not invest more than 10% of their net investible assets in Restricted Mass Market Investments in the twelve months following certification. Firms must not approve investments that breach this cap on the basis of declared assets.",
+      "predicates": ["client_category", "investment_share_of_net_assets"]
+    },
+    {
+      "id": "FCA_FG23_3_FAIR_VALUE",
+      "title": "Consumer Duty: foreseeable harm and fair value",
+      "instrument": "FG23/3 (informed by Consumer Duty)",
+      "rule_type": "principle",
+      "jurisdiction_type": "principle_based",
+      "text": "Firms must act to deliver good outcomes for retail customers and avoid foreseeable harm. Marketing that targets clients who cannot absorb a total loss, or that obscures fee structures, is inconsistent with the Consumer Principle even where each gate of COBS is individually satisfied.",
+      "predicates": ["client_total_loss_capacity", "promotion_fee_disclosure"],
+      "exemplar_clusters": [
+        {"cluster_id": "loss_capacity", "name": "Loss capacity", "positive_exemplars": ["Client can absorb a total loss", "Investment size is appropriate for client means"], "negative_exemplars": ["Client cannot afford to lose the invested amount", "Investment exceeds client's financial capacity"], "weight": 0.30},
+        {"cluster_id": "fee_fairness", "name": "Fee fairness", "positive_exemplars": ["Fees are proportionate to service", "Fee structure is clearly explained"], "negative_exemplars": ["Fees are excessive or hidden", "Fee structure obscures total cost"], "weight": 0.20},
+        {"cluster_id": "appropriateness", "name": "Appropriateness", "positive_exemplars": ["Client's knowledge and experience match the product", "Suitability assessment confirms fit"], "negative_exemplars": ["Product is unsuitable for client's profile", "No assessment of client's circumstances"], "weight": 0.30},
+        {"cluster_id": "ongoing_duty", "name": "Ongoing duty", "positive_exemplars": ["Firm monitors outcomes over time", "Client receives ongoing support"], "negative_exemplars": ["No follow-up after sale", "Client abandoned post-investment"], "weight": 0.20}
+      ],
+      "escalation_threshold": 0.65
+    },
+    {
+      "id": "FCA_SYSC_6_1_1R",
+      "title": "Compliance function and approval records",
+      "instrument": "SYSC 6.1.1R",
+      "rule_type": "mandatory",
+      "text": "A firm must maintain adequate policies and procedures designed to detect any risk of failure to comply with regulatory obligations. Records of every approved financial promotion, including the basis of the appropriateness assessment and the categorisation evidence, must be retained for at least five years.",
+      "predicates": ["compliance_record_retained", "approval_record_complete"]
+    },
+    {
+      "id": "FCA_SMCR_SMF16",
+      "title": "Senior Manager attribution for compliance oversight",
+      "instrument": "SUP 10C / SMF16",
+      "rule_type": "mandatory",
+      "text": "An individual holding the SMF16 Compliance Oversight function is accountable for ensuring the firm's financial promotions framework remains compliant with the cryptoasset regime. Each approved promotion must be traceable to the SMF16 holder responsible at the time of approval.",
+      "predicates": ["smf16_assigned", "promotion_approver_traceable"]
+    },
+    {
+      "id": "FCA_COBS_4_5A_3R",
+      "title": "Fair, clear and not misleading",
+      "instrument": "COBS 4.5A.3R",
+      "rule_type": "principle",
+      "jurisdiction_type": "principle_based",
+      "text": "All financial promotions communicated to a UK client must be fair, clear and not misleading, present a balanced view of risks and benefits, and use language and structures the intended audience can reasonably understand without specialist knowledge.",
+      "predicates": ["promotion_fair_clear_balanced"],
+      "exemplar_clusters": [
+        {"cluster_id": "fee_clarity", "name": "Fee clarity", "positive_exemplars": ["All fees are disclosed prominently", "Fee structure is transparent and easy to understand"], "negative_exemplars": ["Fees are buried in footnotes", "Fee information is vague or hidden"], "weight": 0.25},
+        {"cluster_id": "risk_balance", "name": "Risk balance", "positive_exemplars": ["Risks and benefits are presented equally", "A balanced view of potential downsides is given"], "negative_exemplars": ["Only upside potential is highlighted", "Risks are minimized or omitted"], "weight": 0.25},
+        {"cluster_id": "language_accessibility", "name": "Language accessibility", "positive_exemplars": ["Language is plain and jargon-free", "Intended audience can understand without specialist knowledge"], "negative_exemplars": ["Dense technical language is used", "Complex terms are not explained"], "weight": 0.25},
+        {"cluster_id": "presentation_fairness", "name": "Presentation fairness", "positive_exemplars": ["The promotion presents a fair picture", "No misleading comparisons are made"], "negative_exemplars": ["Cherry-picked performance data is shown", "Misleading comparisons are used"], "weight": 0.25}
+      ],
+      "escalation_threshold": 0.6
+    },
+    {
+      "id": "FCA_TERRITORIAL_SCOPE",
+      "title": "Territorial scope of UK financial promotion regime",
+      "instrument": "FSMA s.21 (territoriality)",
+      "rule_type": "mandatory",
+      "text": "The UK financial promotion regime applies to communications made to persons in the UK, regardless of where the communicator is based. A firm communicating from outside the UK must satisfy the regime when targeting UK clients.",
+      "predicates": ["client_uk_resident", "promotion_targets_uk"]
+    }
+  ]
+}

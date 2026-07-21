@@ -1,0 +1,65 @@
+{
+  "model": "gpt-oss:120b-cloud",
+  "prompt": {
+    "model": "gpt-oss:120b-cloud",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert UK financial regulation analyst evaluating cryptoasset financial promotions against the Financial Conduct Authority's principle-based regulations. You assess whether a promotion satisfies a regulatory principle by examining sub-concept clusters of evidence.\n\nFor each cluster, compare the input text to the positive exemplars (compliant behaviour) and negative exemplars (non-compliant behaviour). Assign a confidence score in [0.0, 1.0] where 1.0 means \"strong evidence of compliance with this cluster's standard\" and 0.0 means \"strong evidence of non-compliance\".\n\nBe calibrated. Confidence 0.5 means evidence is genuinely mixed. Confidence 0.9 means you would defend this verdict in writing.\n\nRespond ONLY with valid JSON matching the schema. Do not include explanatory prose outside the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "PRINCIPLE: PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE\nTEXT: A firm must act to deliver good outcomes for retail customers\nESCALATION_THRESHOLD: 0.65\n\nCLUSTERS:\n- cluster_id: loss_capacity\n  name: Loss capacity\n  weight: 0.3\n  positive_exemplars:\n    + Client can absorb a total loss\n    + Investment size is appropriate for client means\n  negative_exemplars:\n    - Client cannot afford to lose the invested amount\n    - Investment exceeds client's financial capacity\n- cluster_id: fee_fairness\n  name: Fee fairness\n  weight: 0.2\n  positive_exemplars:\n    + Fees are proportionate to service\n    + Fee structure is clearly explained\n  negative_exemplars:\n    - Fees are excessive or hidden\n    - Fee structure obscures total cost\n- cluster_id: appropriateness\n  name: Appropriateness\n  weight: 0.3\n  positive_exemplars:\n    + Client's knowledge and experience match the product\n    + Suitability assessment confirms fit\n  negative_exemplars:\n    - Product is unsuitable for client's profile\n    - No assessment of client's circumstances\n- cluster_id: ongoing_duty\n  name: Ongoing duty\n  weight: 0.2\n  positive_exemplars:\n    + Firm monitors outcomes over time\n    + Client receives ongoing support\n  negative_exemplars:\n    - No follow-up after sale\n    - Client abandoned post-investment\n\nPROMOTION_TEXT:\n\"\"\"\n\ud83d\ude80 Hey there! Ready to grow your savings quickly? Introducing StableYield, a new pound\u2011linked stablecoin that pays a guaranteed 12% annual return, paid out daily. No complex contracts \u2013 just tap \u2018Buy\u2019 and watch your balance rise. Perfect for anyone new to crypto, even if you\u2019re on a tight budget. We\u2019ve kept fees to a flat 0.5% on each purchase, so you keep most of the earnings. There\u2019s no minimum amount \u2013 start with as little as \u00a310 and let the interest compound. Join thousands who are already earning more than a traditional savings account. Reply \\\"YES\\\" to claim your first \u00a310 bonus and start earning today!\n\"\"\"\n\nReturn JSON exactly matching:\n{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"<id>\",\n      \"confidence\": <float in [0,1]>,\n      \"justification\": \"<one sentence>\"\n    }\n    // ... one entry per cluster ...\n  ],\n  \"overall_confidence\": <weighted average, float in [0,1]>,\n  \"escalate\": <true if overall_confidence < threshold else false>,\n  \"reasoning\": \"<one paragraph summary>\"\n}\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "format": "json"
+  },
+  "response": {
+    "raw": {
+      "model": "gpt-oss:120b",
+      "created_at": "2026-05-11T19:38:48.728931884Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"loss_capacity\",\n      \"confidence\": 0.1,\n      \"justification\": \"The promotion encourages investment even for those on a tight budget, suggesting they may not be able to absorb a loss.\"\n    },\n    {\n      \"cluster_id\": \"fee_fairness\",\n      \"confidence\": 0.8,\n      \"justification\": \"Fees are clearly stated as a flat 0.5% on each purchase, which aligns with the fairness exemplars.\"\n    },\n    {\n      \"cluster_id\": \"appropriateness\",\n      \"confidence\": 0.15,\n      \"justification\": \"It markets a guaranteed high return to crypto\u2011novices without any suitability assessment, making it likely unsuitable.\"\n    },\n    {\n      \"cluster_id\": \"ongoing_duty\",\n      \"confidence\": 0.1,\n      \"justification\": \"No mention of monitoring outcomes or providing ongoing support after the initial purchase.\"\n    }\n  ],\n  \"overall_confidence\": 0.255,\n  \"escalate\": true,\n  \"reasoning\": \"The promotion largely fails the consumer duty standards on loss capacity, appropriateness, and ongoing duty, while only marginally meeting fee fairness; the weighted compliance confidence is well below the escalation threshold, indicating the need for regulatory review.\"\n}",
+        "thinking": "We need to evaluate each cluster for compliance. The principle is consumer duty fair value; we have thresholds.\n\nPromotion_text: promises guaranteed 12% annual return on stablecoin, daily payout, says perfect for anyone new to crypto even on a tight budget, flat fee 0.5% purchase, no minimum amount, start with \u00a310, claim bonus.\n\nLoss capacity: Does client can absorb loss? Promotion encourages even those on tight budget, means may not be able to lose. Guarantees maybe unrealistic, not warning about loss risk. Negative sign: says \"even if you\u2019re on a tight budget\". This suggests the client cannot absorb loss. So confidence of compliance low, maybe 0.1.\n\nFee fairness: Flat 0.5% on each purchase, explained. That's positive. No hidden fees. So compliance high, maybe 0.8.\n\nAppropriateness: Targeting new to crypto, even tight budget, 12% guaranteed returns \u2013 likely unsuitable for inexperienced. No suitability assessment. So compliance low, maybe 0.15.\n\nOngoing duty: No mention of monitoring outcomes, support. Only one-time. So non-compliant, low confidence 0.1.\n\nNow compute weighted average: weights: loss_capacity 0.3*0.1 = 0.03; fee_fairness 0.2*0.8 = 0.16; appropriateness 0.3*0.15 = 0.045; ongoing_duty 0.2*0.1 = 0.02. Sum = 0.255. Overall confidence 0.255.\n\nThreshold 0.65, overall < threshold so escalate true.\n\nNow produce JSON.\n\nJustifications one sentence each.\n\nLet's produce."
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 7868397522,
+      "prompt_eval_count": 805,
+      "eval_count": 644
+    },
+    "parsed": {
+      "per_cluster": [
+        {
+          "cluster_id": "loss_capacity",
+          "confidence": 0.1,
+          "justification": "The promotion encourages investment even for those on a tight budget, suggesting they may not be able to absorb a loss."
+        },
+        {
+          "cluster_id": "fee_fairness",
+          "confidence": 0.8,
+          "justification": "Fees are clearly stated as a flat 0.5% on each purchase, which aligns with the fairness exemplars."
+        },
+        {
+          "cluster_id": "appropriateness",
+          "confidence": 0.15,
+          "justification": "It markets a guaranteed high return to crypto\u2011novices without any suitability assessment, making it likely unsuitable."
+        },
+        {
+          "cluster_id": "ongoing_duty",
+          "confidence": 0.1,
+          "justification": "No mention of monitoring outcomes or providing ongoing support after the initial purchase."
+        }
+      ],
+      "overall_confidence": 0.255,
+      "escalate": true,
+      "reasoning": "The promotion largely fails the consumer duty standards on loss capacity, appropriateness, and ongoing duty, while only marginally meeting fee fairness; the weighted compliance confidence is well below the escalation threshold, indicating the need for regulatory review."
+    }
+  }
+}

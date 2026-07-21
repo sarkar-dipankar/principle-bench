@@ -1,0 +1,273 @@
+%% Appendix — unlimited length per SeT-LLM CFP (4pp main limit excludes refs + appendix).
+
+\section{Related Work}\label{app:related}
+
+\paragraph{Principles versus rules.}
+Dworkin~\cite{dworkin1967model} argues rules operate all-or-nothing whereas
+principles carry comparative weight; Black~\cite{black2008forms,black2010rise}
+traces the rise and post-crisis retreat of principles-based financial
+regulation, and Braithwaite~\cite{braithwaite2002rules} shows principles are
+needed when rules over- or under-reach. The implication for automated
+compliance is direct: a system limited to encoding rules cannot evaluate
+principles, however advanced its rule engine.
+
+\paragraph{Automated compliance and legal NLP.}
+Sergot et al.~\cite{sergot1986british} represented the British Nationality Act
+in Horn clauses; Governatori and Rotolo~\cite{governatori2008algorithm} added
+defeasible reasoning; Athan et al.~\cite{athan2013oasis} formalised LegalRuleML;
+Hashmi~\cite{hashmi2015methodology} keys on modal verbs (``must,'' ``shall'')
+that principle-based regimes do not use. On the learning side, Reimers and
+Gurevych~\cite{reimers2019sentencebert} introduced Sentence-BERT, Chalkidis et
+al.~\cite{chalkidis2020legalbert} specialised BERT for legal text, and
+\emph{LegalBench}~\cite{guha2023legalbench} curates legal-reasoning tasks for
+LLMs; we depart from this work by targeting \emph{evaluative} regulation and a
+purpose-built perturbation suite.
+
+\paragraph{Prototypes, calibration, and LLM-as-judge.}
+\textsc{Ceca}'s exemplar clusters extend prototypical
+networks~\cite{snell2017prototypical,luo2023prototype} and prototype-based
+explanation~\cite{chen2019protopnet} to regulatory text. Guo et
+al.~\cite{guo2017calibration} show modern classifiers are overconfident and
+post-hoc scaling helps; Zheng et al.~\cite{zheng2023llmjudge} find LLM judges
+near human agreement on benchmark tasks but biased. We further find them
+poorly calibrated and adversarially gameable in regulatory settings. Work on auditability and accountability (Mehrabi et
+al.~\cite{mehrabi2021survey}, Arrieta et al.~\cite{arrieta2020explainable},
+Mitchell et al.~\cite{mitchell2021algorithmic}, and the NIST~\cite{nist2022bias}
+and ACM~\cite{acm2022principles} frameworks) motivates our
+transparency-by-design per-exemplar attribution over post-hoc rationalisation.
+
+\section{\textsc{Ceca} Method Details}\label{app:method}
+
+\textsc{Ceca} is built in four layers on a pluggable embedder
+$\phi:\mathit{String}\to\mathbb{R}^d$.
+
+\paragraph{Base exemplar-cluster scoring.}
+With $\cos(u,v)=u\cdot v/(\|u\|\,\|v\|)$ and $\sigma(z)=1/(1+e^{-z})$, the raw
+cluster confidence is
+\begin{equation}
+\begin{split}
+\rho(c,x)=\sigma\!\Big(\,&\textstyle\frac{1}{|E^+|}\sum_{e\in E^+}\cos(\phi(x),\phi(e))\\[-2pt]
+                  -\;&\textstyle\frac{1}{|E^-|}\sum_{e\in E^-}\cos(\phi(x),\phi(e))\Big)
+\end{split}
+\label{eq:cluster}
+\end{equation}
+and the principle-level raw score is the weighted mean
+\begin{equation}
+\hat{s}(P,x)=\frac{\sum_{c\in C}w_c\,\rho(c,x)}{\sum_{c\in C}w_c}.
+\label{eq:overall}
+\end{equation}
+Averaging (rather than maximising) makes $\rho$ robust to a single spurious
+exemplar match. Assuming unit-normalised embeddings ($\|\phi(\cdot)\|=1$, the
+standard sentence-transformer convention), $\rho$ is Lipschitz in any single
+exemplar: replacing $\phi(e_j)\in E^+$ by $\phi(e_j)+\delta$ with
+$\|\delta\|\le\epsilon$ shifts the positive-cosine average by at most
+$\epsilon/|E^+|$, so $|\Delta\rho|\le\sigma'(\cdot)\cdot\epsilon/|E^+|\le
+\epsilon/(4|E^+|)$ (using $\sigma'\le1/4$); the symmetric bound
+$\epsilon/(4|E^-|)$ holds for negative exemplars, and $\hat{s}$ inherits the
+bound through a convex combination. The empirical adversarial-deception rate is
+the worst-case figure when the perturbation is a deliberate text-level
+keyword-stuffing edit rather than an infinitesimal embedding shift.
+
+\paragraph{Platt calibration.}
+Raw scores are sigmoids of cosine differences and occupy a narrow sub-interval
+of $[0,1]$. We fit a logistic $s=\sigma(a\hat{s}+b)$ on a held-out development
+split (Newton--Raphson on cross-entropy; coefficients persisted to disk). The
+calibrated $s$ is what a regulator sees; $\tau$ is then an empirical-probability
+cut-off, not an arbitrary sigmoid output. We also report isotonic regression as
+a robustness check.
+
+\paragraph{Counterfactual attribution.}
+For an assessment $(s,\{a_i\})$, \textsc{Ceca} emits, for each exemplar
+$e\in E^+_i\cup E^-_i$, the counterfactual $s_{\setminus e}$ obtained if $e$ were
+removed, and the signed delta $\Delta_e=s-s_{\setminus e}$. Because the assessor
+is a closed-form function of the exemplar set, the predicted $s_{\setminus e}$
+exactly matches re-running the assessor with $e$ removed. Faithfulness is
+stronger than this identity: does the highest-$|\Delta|$ exemplar carry the
+verdict? Empirically (\S\ref{app:results}), removing the top-attributed exemplar
+flips the verdict on 4\% [95\% CI 1--8\%] of inputs and shifts the score by
+$10\times$ the mean shift of a random exemplar.
+
+\paragraph{Cascade with LLM-as-judge.}
+Any embedder producing a per-cluster score in $[0,1]$ can be the primary. When
+the primary's confidence $s$ falls in a dev-tuned band $[\ell,h]$, the cascade
+defers to an LLM-judge with access to the same principle and exemplars;
+otherwise it emits the primary's verdict. It provides per-exemplar attribution
+for the high-confidence majority and LLM rationale for the low-confidence
+minority, while bounding judge invocations. A primary whose scores cluster at
+the band mid-point defers everything (vacuous cascade); one whose scores spread
+across $[0,1]$ supports meaningful deferral.
+
+\section{\textsc{Principle-Bench} Construction}\label{app:bench}
+
+\paragraph{Generation.}
+Each scenario is anchored on one of 22 author-prepared summaries informed by
+public FCA material (Finalised Guidance, Dear-CEO letters on cryptoasset
+financial promotions, FOS Ombudsman decisions, and FCA-published exemplars; see
+the reading list in the supplementary release). \texttt{gpt-oss:120b} is
+prompted with the seed, a target verdict, and (channel, product, audience)
+constraints, and is forbidden from using any exemplar phrase verbatim. The
+target verdict is the ground truth. Paraphrases are LLM rewrites with $\le5$
+shared content tokens with any exemplar (stop-words removed; script-verified).
+For the adversarial split we attempted 30 keyword-stuffed variants per
+polarity-flip target; 28 were retained after the generator's safety alignment
+refused 2 prompts framed as ``stuff misleading promotions with compliance
+language''; itself a small finding about open-weight safety filters in
+compliance-testing contexts. Adversarial variants insert $\ge3$ opposite-polarity
+exemplar phrases while preserving the substantive verdict.
+
+\paragraph{Pre-registered rubric.}
+Before any scenario was authored or labelled, we committed and tagged two
+assessment rubrics (one per principle) operationalising the regulation handbooks
+into per-cluster 1--5 Likert criteria and an escalation rule. The rubric commit
+and tag \texttt{v0-rubric-prereg} pre-date every label commit in the repository,
+a tamper-evident record that the criteria were fixed before scoring.
+
+\paragraph{Limitations.}
+Labels are author-assigned via the rubric (no external annotator). We mitigate by
+(a)~pre-registering and tagging the rubric before scoring, and (b)~anchoring each
+scenario on a public FCA-material summary so the verdict is constrained by
+external regulatory practice. We disclose that no external annotator validation
+was performed; a regulator panel for inter-annotator agreement is left to
+successor work. \emph{Corpus/judge family overlap}: the corpus is authored by
+\texttt{gpt-oss:120b} and one judge configuration is the same model; we partly
+mitigate with the different-family second judge (\texttt{kimi-k2.6}) and the
+inter-judge $\kappa$ analysis (Table~\ref{tab:kappa}). Regenerating the corpus
+with a non-overlapping family is left to a successor benchmark.
+
+\section{Full Experimental Setup}\label{app:setup}
+
+\paragraph{Methods.}
+\textbf{Keyword}: bag-of-clusters embedder (one dimension per cluster; entries
+are L2-normalised pos-minus-neg counts). \textbf{MiniLM}:
+\texttt{all-MiniLM-L6-v2} (384-dim). \textbf{BGE}:
+\texttt{bge-base-en-v1.5} (768-dim). \textbf{Ollama-mxbai}:
+\texttt{mxbai-embed-large} (1024-dim) via local Ollama. \textbf{LLM-judge}:
+\texttt{gpt-oss:120b} via Ollama Cloud (temperature~0, seed~42). \textbf{Cascade}:
+keyword-primary with LLM-judge fallback when $s\in[0.4,0.6]$. We use the keyword
+primary because MiniLM raw scores spanned only $[0.476,0.522]$ on original,
+making a 20-sample Platt fit degenerate (slope $a\approx-773$); the keyword
+embedder's wider range $[0.39,0.66]$ supports stable band tuning.
+
+\paragraph{Procedure and metrics.}
+Calibrators and the cascade band are tuned on a 20-scenario dev subset of
+\emph{original}; metrics use the remaining 80 plus all perturbation splits.
+For 7--16\% of \emph{original} scenarios the judge returns malformed JSON;
+these are excluded from judge cells (the $n$ column). Metrics: accuracy,
+precision, recall, F1, per-cluster AUC, false-compliance rate, ECE
+\citep{guo2017calibration}, Brier score. All point estimates carry bootstrap
+95\% CIs ($10^4$ resamples); paired comparisons use McNemar's exact test.
+
+\section{Full Results}\label{app:results}
+
+\paragraph{Per-cluster AUC (Table~\ref{tab:per_cluster_auc}).}
+Keyword and LLM-judge carry the most per-cluster signal; sentence-transformer
+embedders are near-random, and several Ollama-mxbai clusters score below 0.5
+(0.03--0.09 on three Consumer Duty clusters), i.e.\ an inverted similarity
+ordering, evidence that off-the-shelf embeddings used directly can mislead
+per-cluster attribution.
+
+\paragraph{Counterfactual faithfulness.}
+Tested on all 100 \emph{original} scenarios with keyword and MiniLM backends.
+Removing the top-$|\Delta|$ exemplar moves the score by mean $\Delta s=0.018$
+(keyword) and $0.0045$ (MiniLM), respectively $10\times$ and $2.3\times$ the
+random-exemplar control, and flips the verdict on 4\% [CI 1--8\%] (keyword) and
+0\% (MiniLM, reflecting its compressed range). Attribution ranks influence correctly on both;
+only the keyword primary produces score movement large enough to flip a binary
+verdict on this corpus.
+
+\paragraph{Cascade cost (Table~\ref{tab:cascade}).}
+The dev-tuned band $[0.40,0.60]$ defers \cascadeDeferralPct{} of inputs. ECE is
+bounded between components and exceeds LLM-judge ECE here; the calibration
+cost of mixing poorly calibrated keyword with well-calibrated judge verdicts.
+Wall-clock latency is not systematically lower because both shared a
+rate-limited endpoint; under independent scheduling expected latency is
+$\text{def}\cdot t_\text{judge}+t_\text{primary}\approx0.89\cdot19.7+0.01
+\approx17.6$s ($\sim$11\% below the judge). The deployable saving is in the
+\emph{count} of judge invocations plus the attribution layer on the
+high-confidence majority.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{llccccc}
+\toprule
+\textbf{Principle} & \textbf{Cluster} & \textbf{Kw} & \textbf{MiniLM} & \textbf{BGE} & \textbf{mxbai} & \textbf{LLM} \\
+\midrule
+\multirow{4}{*}{CD}
+ & Appropriateness   & 0.60 & 0.59 & 0.55 & 0.09 & 0.95 \\
+ & Fee fairness      & 0.78 & 0.41 & 0.18 & 0.03 & 0.93 \\
+ & Loss capacity     & 0.58 & 0.68 & 0.64 & 0.60 & 0.92 \\
+ & Ongoing duty      & 0.68 & 0.45 & 0.53 & 0.37 & 0.92 \\
+\midrule
+\multirow{4}{*}{COBS}
+ & Fee clarity       & 0.72 & 0.58 & 0.20 & 0.06 & 0.96 \\
+ & Lang.\ access.    & 0.36 & 0.49 & 0.31 & 0.25 & 0.67 \\
+ & Present.\ fair.   & 0.77 & 0.32 & 0.26 & 0.35 & 0.98 \\
+ & Risk balance      & 0.54 & 0.33 & 0.49 & 0.34 & 0.99 \\
+\bottomrule
+\end{tabular}
+\caption{Per-cluster AUC on \emph{original}: each cluster's confidence $a_i$ as a
+standalone classifier of expected-escalate vs.\ expected-comply.}
+\label{tab:per_cluster_auc}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Method} & \textbf{Accuracy} & \textbf{ECE} & \textbf{Deferral} & \textbf{Latency (s)} \\
+\midrule
+Keyword   & 0.53 & 0.152 & n/a & 0.007 \\
+LLM-judge & 0.85 & 0.068 & n/a & 19.743 \\
+Cascade   & 0.80 & 0.099 & 89\% & 25.308 \\
+\bottomrule
+\end{tabular}
+\caption{Cascade vs.\ components on \emph{original} (averaged over both
+principles). Latency is same-environment wall-clock under a shared rate-limited
+endpoint; see text for the independent-scheduling bound.}
+\label{tab:cascade}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.24\textwidth]{figures/paraphrase_robustness.pdf}\hfill
+\includegraphics[width=0.24\textwidth]{figures/roc_per_method.pdf}\hfill
+\includegraphics[width=0.24\textwidth]{figures/threshold_sensitivity.pdf}\hfill
+\includegraphics[width=0.24\textwidth]{figures/attribution_example.pdf}
+\caption{Supporting diagnostics (adversarial deception is
+Fig.~\ref{fig:adversarial} and reliability diagrams Fig.~\ref{fig:reliability}
+in the main text). From left to right: paraphrase robustness gap (smaller is
+better); per-method ROC; escalation rate vs.\ $\tau$ over the 10 boundary
+scenarios (all methods cross 50\% in $\tau\in[0.45,0.55]$; $n=10$, a
+qualitative check); and a worked \textsc{Ceca} attribution example on a
+Consumer-Duty-adversarial scenario (signed $\Delta_e$ for the 8
+highest-magnitude exemplars, concentrating on ``language accessibility'').}
+\label{fig:appfigs}
+\end{figure*}
+
+\section{Ethical Considerations}\label{app:ethics}
+
+\textbf{Author-labelled benchmark.} Labels are author-assigned per a
+pre-registered rubric; reproducibility is preserved via the rubric and
+corpus-freeze tags, but inter-annotator agreement is not reported (no external
+annotator). The path to a regulator-validated successor is mapped above.
+\textbf{Dual-use.} A principle-assessment tool can triage compliance for
+regulators or be used to optimise promotions against the metric while leaving
+practice unchanged; our adversarial experiment quantifies this directly. Any
+method with a non-trivial deception rate cannot safely be the sole primary
+assessor. We recommend periodic human review and public reporting of
+method-specific deception rates. \textbf{Synthetic provenance.} Scenarios are
+synthetic but anchored on author-prepared summaries of public FCA material; no
+verbatim enforcement-document text is used. \textbf{Bias.} Curated exemplars
+embed the curator's normative judgements; the pre-registered rubric, open
+exemplar set, and counterfactual interface make these inspectable and
+contestable, relocating the curation question from a hidden classifier to a
+public artefact rather than eliminating it.
+
+\section{Reproducibility}\label{app:repro}
+
+We release the method code, prompts, raw LLM responses, fitted calibrators, the
+full benchmark, and the pre-registration tags (\texttt{v0-rubric-prereg},
+\texttt{v1-corpus-frozen}) at \url{https://github.com/sarkar-dipankar/principle-bench},
+whose commit ordering establishes that the rubric pre-dates all labelling. The full sweep (6
+methods~$\times$~4 splits~$\times\le2$ principles) caches one embedding per
+(model, exemplar) pair; bootstrap CIs use $10^4$ resamples.

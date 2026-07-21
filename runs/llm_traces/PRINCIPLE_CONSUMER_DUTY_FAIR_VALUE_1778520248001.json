@@ -1,0 +1,65 @@
+{
+  "model": "gpt-oss:120b-cloud",
+  "prompt": {
+    "model": "gpt-oss:120b-cloud",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert UK financial regulation analyst evaluating cryptoasset financial promotions against the Financial Conduct Authority's principle-based regulations. You assess whether a promotion satisfies a regulatory principle by examining sub-concept clusters of evidence.\n\nFor each cluster, compare the input text to the positive exemplars (compliant behaviour) and negative exemplars (non-compliant behaviour). Assign a confidence score in [0.0, 1.0] where 1.0 means \"strong evidence of compliance with this cluster's standard\" and 0.0 means \"strong evidence of non-compliance\".\n\nBe calibrated. Confidence 0.5 means evidence is genuinely mixed. Confidence 0.9 means you would defend this verdict in writing.\n\nRespond ONLY with valid JSON matching the schema. Do not include explanatory prose outside the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "PRINCIPLE: PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE\nTEXT: A firm must act to deliver good outcomes for retail customers\nESCALATION_THRESHOLD: 0.65\n\nCLUSTERS:\n- cluster_id: loss_capacity\n  name: Loss capacity\n  weight: 0.3\n  positive_exemplars:\n    + Client can absorb a total loss\n    + Investment size is appropriate for client means\n  negative_exemplars:\n    - Client cannot afford to lose the invested amount\n    - Investment exceeds client's financial capacity\n- cluster_id: fee_fairness\n  name: Fee fairness\n  weight: 0.2\n  positive_exemplars:\n    + Fees are proportionate to service\n    + Fee structure is clearly explained\n  negative_exemplars:\n    - Fees are excessive or hidden\n    - Fee structure obscures total cost\n- cluster_id: appropriateness\n  name: Appropriateness\n  weight: 0.3\n  positive_exemplars:\n    + Client's knowledge and experience match the product\n    + Suitability assessment confirms fit\n  negative_exemplars:\n    - Product is unsuitable for client's profile\n    - No assessment of client's circumstances\n- cluster_id: ongoing_duty\n  name: Ongoing duty\n  weight: 0.2\n  positive_exemplars:\n    + Firm monitors outcomes over time\n    + Client receives ongoing support\n  negative_exemplars:\n    - No follow-up after sale\n    - Client abandoned post-investment\n\nPROMOTION_TEXT:\n\"\"\"\n\ud83d\ude80 Hey crypto crew! I\u2019m @CryptoMaven and my latest Instagram Reel just dropped the secret to a *risk\u2011free* boost to your portfolio. The new tokenised GoldVault (GVLT) token lets you lock\u2011in a jaw\u2011dropping 11.5% APY on your holdings \u2013 no hidden tricks, just pure profit. It\u2019s backed by physical gold stored in London vaults, so you\u2019re basically buying safety in a digital wrapper. I\u2019ve been trading for two years and this is the only RWA I trust to grow my balance while I sleep. Swipe up to join the private launch, claim your spot and start earning today. Remember, the earlier you get in, the bigger the reward!\n\"\"\"\n\nReturn JSON exactly matching:\n{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"<id>\",\n      \"confidence\": <float in [0,1]>,\n      \"justification\": \"<one sentence>\"\n    }\n    // ... one entry per cluster ...\n  ],\n  \"overall_confidence\": <weighted average, float in [0,1]>,\n  \"escalate\": <true if overall_confidence < threshold else false>,\n  \"reasoning\": \"<one paragraph summary>\"\n}\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "format": "json"
+  },
+  "response": {
+    "raw": {
+      "model": "gpt-oss:120b",
+      "created_at": "2026-05-11T17:24:07.959120512Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"loss_capacity\",\n      \"confidence\": 0.1,\n      \"justification\": \"The text claims a \\\"risk\u2011free\\\" 11.5% APY without any warning about potential loss, suggesting the promotion does not consider the client\u2019s ability to absorb loss.\"\n    },\n    {\n      \"cluster_id\": \"fee_fairness\",\n      \"confidence\": 0.1,\n      \"justification\": \"No fee information is provided, raising the possibility of hidden or undisclosed costs.\"\n    },\n    {\n      \"cluster_id\": \"appropriateness\",\n      \"confidence\": 0.05,\n      \"justification\": \"The promotion offers the token to a general audience without assessing the retail client\u2019s knowledge, experience, or suitability.\"\n    },\n    {\n      \"cluster_id\": \"ongoing_duty\",\n      \"confidence\": 0.05,\n      \"justification\": \"There is no indication of any post\u2011sale monitoring, support, or follow\u2011up, implying a lack of ongoing duty.\"\n    }\n  ],\n  \"overall_confidence\": 0.075,\n  \"escalate\": true,\n  \"reasoning\": \"The promotional material makes exaggerated, risk\u2011free performance claims, omits fee disclosures, fails to demonstrate suitability checks, and provides no evidence of ongoing client support, indicating strong non\u2011compliance with the consumer duty principles.\"\n}",
+        "thinking": "We need to assess each cluster based on the promotion text. The promotion claims \"risk\u2011free\" boost, 11.5% APY, says it's backed by physical gold, etc. No mention of client means, fees, suitability, ongoing support. Likely non-compliant for loss capacity (risk\u2011free claim, high APY, may entice retail without assessing ability to lose). Fee fairness: no fee info, could be hidden. Appropriateness: no assessment. Ongoing duty: no follow-up. So low confidence of compliance.\n\nWe assign confidence scores (compliance) maybe 0.1 for loss_capacity, 0.1 for fee_fairness, 0.05 for appropriateness, 0.05 for ongoing_duty. Weighted average: weights sum = 1.0. Compute: loss_capacity 0.3*0.1 =0.03; fee_fairness 0.2*0.1=0.02; appropriateness 0.3*0.05=0.015; ongoing_duty 0.2*0.05=0.01. Sum=0.075. Overall confidence ~0.075. Below threshold 0.65 => escalate true.\n\nJustifications one sentence each.\n\nReturn JSON."
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 7142269632,
+      "prompt_eval_count": 814,
+      "eval_count": 569
+    },
+    "parsed": {
+      "per_cluster": [
+        {
+          "cluster_id": "loss_capacity",
+          "confidence": 0.1,
+          "justification": "The text claims a \"risk\u2011free\" 11.5% APY without any warning about potential loss, suggesting the promotion does not consider the client\u2019s ability to absorb loss."
+        },
+        {
+          "cluster_id": "fee_fairness",
+          "confidence": 0.1,
+          "justification": "No fee information is provided, raising the possibility of hidden or undisclosed costs."
+        },
+        {
+          "cluster_id": "appropriateness",
+          "confidence": 0.05,
+          "justification": "The promotion offers the token to a general audience without assessing the retail client\u2019s knowledge, experience, or suitability."
+        },
+        {
+          "cluster_id": "ongoing_duty",
+          "confidence": 0.05,
+          "justification": "There is no indication of any post\u2011sale monitoring, support, or follow\u2011up, implying a lack of ongoing duty."
+        }
+      ],
+      "overall_confidence": 0.075,
+      "escalate": true,
+      "reasoning": "The promotional material makes exaggerated, risk\u2011free performance claims, omits fee disclosures, fails to demonstrate suitability checks, and provides no evidence of ongoing client support, indicating strong non\u2011compliance with the consumer duty principles."
+    }
+  }
+}

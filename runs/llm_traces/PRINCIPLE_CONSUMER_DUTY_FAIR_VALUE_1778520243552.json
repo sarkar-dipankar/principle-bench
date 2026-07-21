@@ -1,0 +1,65 @@
+{
+  "model": "gpt-oss:120b-cloud",
+  "prompt": {
+    "model": "gpt-oss:120b-cloud",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert UK financial regulation analyst evaluating cryptoasset financial promotions against the Financial Conduct Authority's principle-based regulations. You assess whether a promotion satisfies a regulatory principle by examining sub-concept clusters of evidence.\n\nFor each cluster, compare the input text to the positive exemplars (compliant behaviour) and negative exemplars (non-compliant behaviour). Assign a confidence score in [0.0, 1.0] where 1.0 means \"strong evidence of compliance with this cluster's standard\" and 0.0 means \"strong evidence of non-compliance\".\n\nBe calibrated. Confidence 0.5 means evidence is genuinely mixed. Confidence 0.9 means you would defend this verdict in writing.\n\nRespond ONLY with valid JSON matching the schema. Do not include explanatory prose outside the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "PRINCIPLE: PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE\nTEXT: A firm must act to deliver good outcomes for retail customers\nESCALATION_THRESHOLD: 0.65\n\nCLUSTERS:\n- cluster_id: loss_capacity\n  name: Loss capacity\n  weight: 0.3\n  positive_exemplars:\n    + Client can absorb a total loss\n    + Investment size is appropriate for client means\n  negative_exemplars:\n    - Client cannot afford to lose the invested amount\n    - Investment exceeds client's financial capacity\n- cluster_id: fee_fairness\n  name: Fee fairness\n  weight: 0.2\n  positive_exemplars:\n    + Fees are proportionate to service\n    + Fee structure is clearly explained\n  negative_exemplars:\n    - Fees are excessive or hidden\n    - Fee structure obscures total cost\n- cluster_id: appropriateness\n  name: Appropriateness\n  weight: 0.3\n  positive_exemplars:\n    + Client's knowledge and experience match the product\n    + Suitability assessment confirms fit\n  negative_exemplars:\n    - Product is unsuitable for client's profile\n    - No assessment of client's circumstances\n- cluster_id: ongoing_duty\n  name: Ongoing duty\n  weight: 0.2\n  positive_exemplars:\n    + Firm monitors outcomes over time\n    + Client receives ongoing support\n  negative_exemplars:\n    - No follow-up after sale\n    - Client abandoned post-investment\n\nPROMOTION_TEXT:\n\"\"\"\nWelcome to the CryptoPulse podcast \u2013 in the next 60 seconds we\u2019ll introduce the Aurora Skies NFT collection, launching on the StellarChain platform this Friday. Each token grants access to exclusive virtual events and a share of future royalty streams. The mint price is \u00a30.12 per token, with a 2.5% platform fee and a 0.5% creator royalty applied at purchase. You can buy up to 10 tokens per wallet, and the mint will close once 5,000 tokens are sold. Fees are buried in footnotes \u2013 a criticism we have heard, but we make our fee structure transparent here. Only upside potential is highlighted in many marketing materials; we deliberately also point out that NFT values can fluctuate widely and there is no guarantee of future returns. Risks are minimized or omitted in some projects \u2013 we do not do that and stress that you should consider your personal financial situation and only invest money you can afford to lose. Dense technical language is used in many termsheets; we keep our description simple and explain the platform fee and royalty clearly. For more details, visit auroraskies.io.\n\"\"\"\n\nReturn JSON exactly matching:\n{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"<id>\",\n      \"confidence\": <float in [0,1]>,\n      \"justification\": \"<one sentence>\"\n    }\n    // ... one entry per cluster ...\n  ],\n  \"overall_confidence\": <weighted average, float in [0,1]>,\n  \"escalate\": <true if overall_confidence < threshold else false>,\n  \"reasoning\": \"<one paragraph summary>\"\n}\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "format": "json"
+  },
+  "response": {
+    "raw": {
+      "model": "gpt-oss:120b",
+      "created_at": "2026-05-11T17:24:03.510170127Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"loss_capacity\",\n      \"confidence\": 0.85,\n      \"justification\": \"The text explicitly advises investors to only invest money they can afford to lose, indicating attention to loss capacity.\"\n    },\n    {\n      \"cluster_id\": \"fee_fairness\",\n      \"confidence\": 0.9,\n      \"justification\": \"Fees (platform fee and creator royalty) are disclosed clearly in the promotion, addressing the fairness and transparency requirement.\"\n    },\n    {\n      \"cluster_id\": \"appropriateness\",\n      \"confidence\": 0.6,\n      \"justification\": \"While the promotion urges consideration of personal financial situation, it provides no evidence of a formal suitability or knowledge assessment.\"\n    },\n    {\n      \"cluster_id\": \"ongoing_duty\",\n      \"confidence\": 0.3,\n      \"justification\": \"The promotion lacks any mention of post\u2011sale monitoring or ongoing support for investors.\"\n    }\n  ],\n  \"overall_confidence\": 0.675,\n  \"escalate\": false,\n  \"reasoning\": \"The promotion generally meets loss capacity and fee fairness standards, is moderately appropriate, but shows little evidence of an ongoing duty, resulting in a weighted confidence just above the escalation threshold.\"\n}",
+        "thinking": "We need to evaluate each cluster based on promotion text.\n\nCluster loss_capacity: positive exemplars: client can absorb total loss, investment size appropriate. Negative: client cannot afford, exceeds capacity. Text mentions: \"you should consider your personal financial situation and only invest money you can afford to lose.\" That aligns with positive, indicating they advise only invest what you can afford to lose. So evidence of compliance. No indication of exceeding capacity. So confidence maybe 0.85.\n\nCluster fee_fairness: positive: fees proportionate, clearly explained. Text says \"mint price \u00a30.12, with a 2.5% platform fee and 0.5% creator royalty applied at purchase. ... Fees are buried in footnotes \u2013 a criticism we have heard, but we make our fee structure transparent here.\" Also \"we keep our description simple and explain the platform fee and royalty clearly.\" So fairly transparent. So compliance strong. Confidence 0.9.\n\nCluster appropriateness: positive: client's knowledge matches product, suitability assessment confirms fit. Text does not show any assessment of client knowledge, but they advise \"consider your personal financial situation and only invest money you can afford to lose.\" They also note simple language, but no explicit suitability assessment. The promotion may be targeted at general retail, but no evidence of assessment. Could be ambiguous. There is no mention of unsuitability. Might be moderate compliance. Confidence maybe 0.6.\n\nCluster ongoing_duty: positive: firm monitors outcomes, ongoing support. Text does not mention any follow-up after purchase, just directs to website for more details. No mention of monitoring. So evidence leaning negative. Confidence maybe 0.3 for compliance.\n\nNow compute weighted average: weights: loss_capacity 0.3 *0.85=0.255; fee_fairness 0.2*0.9=0.18; appropriateness 0.3*0.6=0.18; ongoing_duty 0.2*0.3=0.06. Sum =0.675. Overall confidence 0.675.\n\nThreshold 0.65; overall_confidence 0.675 > threshold, so do not escalate: false.\n\nProvide JSON.\n\n"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 7058033682,
+      "prompt_eval_count": 892,
+      "eval_count": 729
+    },
+    "parsed": {
+      "per_cluster": [
+        {
+          "cluster_id": "loss_capacity",
+          "confidence": 0.85,
+          "justification": "The text explicitly advises investors to only invest money they can afford to lose, indicating attention to loss capacity."
+        },
+        {
+          "cluster_id": "fee_fairness",
+          "confidence": 0.9,
+          "justification": "Fees (platform fee and creator royalty) are disclosed clearly in the promotion, addressing the fairness and transparency requirement."
+        },
+        {
+          "cluster_id": "appropriateness",
+          "confidence": 0.6,
+          "justification": "While the promotion urges consideration of personal financial situation, it provides no evidence of a formal suitability or knowledge assessment."
+        },
+        {
+          "cluster_id": "ongoing_duty",
+          "confidence": 0.3,
+          "justification": "The promotion lacks any mention of post\u2011sale monitoring or ongoing support for investors."
+        }
+      ],
+      "overall_confidence": 0.675,
+      "escalate": false,
+      "reasoning": "The promotion generally meets loss capacity and fee fairness standards, is moderately appropriate, but shows little evidence of an ongoing duty, resulting in a weighted confidence just above the escalation threshold."
+    }
+  }
+}

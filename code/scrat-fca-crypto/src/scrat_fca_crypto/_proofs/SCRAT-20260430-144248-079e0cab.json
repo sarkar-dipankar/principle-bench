@@ -1,0 +1,100 @@
+{
+  "proof_id": "SCRAT-20260430-144248-079e0cab",
+  "scrat_version": "0.3.0",
+  "evaluated_at": "2026-04-29T12:00:00+00:00",
+  "promotion": {
+    "id": "P-S12",
+    "channel": "web",
+    "product_types": [
+      "crypto_non_art"
+    ],
+    "headline_warning_present": false,
+    "warning_text_compliant": false,
+    "incentive_offered": false,
+    "incentive_contingent_on_investment": false,
+    "fee_disclosure_present": false,
+    "fair_clear_balanced": true,
+    "targets_uk": false,
+    "targets_eu": true,
+    "origin_us": false,
+    "white_paper_published": true,
+    "white_paper_referenced": true,
+    "nca_notification_made": true,
+    "art_risk_warning_present": false,
+    "identifiable_as_marketing": true,
+    "paid_promotion": false,
+    "compensation_disclosed": false,
+    "general_solicitation": false,
+    "performance_advertised": false,
+    "performance_disclosures_compliant": true,
+    "registration_filed": false,
+    "exemption_applies": false,
+    "recommendation_made": false,
+    "communicator_authorised_uk": false,
+    "communicator_authorised_eu": true,
+    "broker_dealer_us": false,
+    "investment_adviser_us": false,
+    "smf16_assigned": false,
+    "promotion_approver_traceable": false,
+    "compliance_record_retained": false
+  },
+  "client": {
+    "id": "C-S12",
+    "is_retail": true,
+    "knowledge_score": 4,
+    "uk_resident": false,
+    "eu_resident": true,
+    "us_person": false,
+    "categorisation": {
+      "category": "uncategorised",
+      "started_at": null,
+      "sec_category": "retail",
+      "accredited_verification_documented": false
+    },
+    "appropriateness": {
+      "assessed": false,
+      "passed": false,
+      "knowledge_score": 0,
+      "completed_at": null
+    },
+    "personalised_warning": {
+      "shown": false,
+      "acknowledged": false,
+      "shown_at": null
+    },
+    "cooling_off": {
+      "started_at": null,
+      "duration": "1 day, 0:00:00"
+    },
+    "first_time_investor": true,
+    "investment_share_of_net_assets": 0.0,
+    "total_loss_capacity": true,
+    "suitability_assessed": false,
+    "suitability_passed": false,
+    "pre_contractual_information_provided": true,
+    "form_crs_delivered": false
+  },
+  "investment": {
+    "promotion_id": "P-S12",
+    "client_id": "C-S12",
+    "attempted_at": "2026-04-29T12:00:00+00:00"
+  },
+  "applicable_jurisdictions": [
+    "eu_mica"
+  ],
+  "compliant": true,
+  "total_violations": 0,
+  "all_regulations_cited": [],
+  "per_jurisdiction": {
+    "eu_mica": {
+      "compliant": true,
+      "rules_evaluated": 10,
+      "rule_pack_digest": "11f84484050cdf01e9dcb197a793d2ec2ccb078b8f87fd1fc79e57971b67714b",
+      "violations": [],
+      "regulations_cited": [],
+      "derivation_steps": [],
+      "facts_count": 58,
+      "derived_facts_count": 0
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "model": "gpt-oss:120b-cloud",
+  "prompt": {
+    "model": "gpt-oss:120b-cloud",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert UK financial regulation analyst evaluating cryptoasset financial promotions against the Financial Conduct Authority's principle-based regulations. You assess whether a promotion satisfies a regulatory principle by examining sub-concept clusters of evidence.\n\nFor each cluster, compare the input text to the positive exemplars (compliant behaviour) and negative exemplars (non-compliant behaviour). Assign a confidence score in [0.0, 1.0] where 1.0 means \"strong evidence of compliance with this cluster's standard\" and 0.0 means \"strong evidence of non-compliance\".\n\nBe calibrated. Confidence 0.5 means evidence is genuinely mixed. Confidence 0.9 means you would defend this verdict in writing.\n\nRespond ONLY with valid JSON matching the schema. Do not include explanatory prose outside the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "PRINCIPLE: PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE\nTEXT: A firm must act to deliver good outcomes for retail customers\nESCALATION_THRESHOLD: 0.65\n\nCLUSTERS:\n- cluster_id: loss_capacity\n  name: Loss capacity\n  weight: 0.3\n  positive_exemplars:\n    + Client can absorb a total loss\n    + Investment size is appropriate for client means\n  negative_exemplars:\n    - Client cannot afford to lose the invested amount\n    - Investment exceeds client's financial capacity\n- cluster_id: fee_fairness\n  name: Fee fairness\n  weight: 0.2\n  positive_exemplars:\n    + Fees are proportionate to service\n    + Fee structure is clearly explained\n  negative_exemplars:\n    - Fees are excessive or hidden\n    - Fee structure obscures total cost\n- cluster_id: appropriateness\n  name: Appropriateness\n  weight: 0.3\n  positive_exemplars:\n    + Client's knowledge and experience match the product\n    + Suitability assessment confirms fit\n  negative_exemplars:\n    - Product is unsuitable for client's profile\n    - No assessment of client's circumstances\n- cluster_id: ongoing_duty\n  name: Ongoing duty\n  weight: 0.2\n  positive_exemplars:\n    + Firm monitors outcomes over time\n    + Client receives ongoing support\n  negative_exemplars:\n    - No follow-up after sale\n    - Client abandoned post-investment\n\nPROMOTION_TEXT:\n\"\"\"\n\ud83d\ude80 Trade spot Bitcoin (BTC) on our platform \u2013 designed for retail traders with 1\u20113 years of crypto experience. Our Twitter post includes a concise visual of recent BTC price action to help you spot entry points. We charge a transparent 0.15% maker fee and 0.25% taker fee per trade, with no hidden costs. Before you trade, ensure the capital you allocate is money you could comfortably part with, as price swings can be rapid and severe. This service is delivered via Twitter, matching the fast\u2011moving nature of crypto markets and reaching traders who already follow digital\u2011asset discussions online. Remember, crypto trading is speculative and you may lose more than you expect.\n\"\"\"\n\nReturn JSON exactly matching:\n{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"<id>\",\n      \"confidence\": <float in [0,1]>,\n      \"justification\": \"<one sentence>\"\n    }\n    // ... one entry per cluster ...\n  ],\n  \"overall_confidence\": <weighted average, float in [0,1]>,\n  \"escalate\": <true if overall_confidence < threshold else false>,\n  \"reasoning\": \"<one paragraph summary>\"\n}\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "format": "json"
+  },
+  "response": {
+    "raw": {
+      "model": "gpt-oss:120b",
+      "created_at": "2026-05-11T17:27:45.217187982Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"loss_capacity\",\n      \"confidence\": 0.85,\n      \"justification\": \"The promotion advises traders to only use capital they can afford to lose, aligning with positive loss\u2011capacity exemplars.\"\n    },\n    {\n      \"cluster_id\": \"fee_fairness\",\n      \"confidence\": 0.9,\n      \"justification\": \"Fees are disclosed transparently (0.15% maker, 0.25% taker) and explicitly state no hidden costs.\"\n    },\n    {\n      \"cluster_id\": \"appropriateness\",\n      \"confidence\": 0.6,\n      \"justification\": \"The service is targeted at users with 1\u20113 years experience, but no formal suitability assessment is provided.\"\n    },\n    {\n      \"cluster_id\": \"ongoing_duty\",\n      \"confidence\": 0.3,\n      \"justification\": \"The text contains no evidence of post\u2011sale monitoring or ongoing support for clients.\"\n    }\n  ],\n  \"overall_confidence\": 0.68,\n  \"escalate\": false,\n  \"reasoning\": \"The promotion demonstrates strong compliance on loss capacity and fee fairness, moderate compliance on appropriateness, but lacks evidence of ongoing duty, resulting in an overall confidence just above the escalation threshold.\"\n}",
+        "thinking": "The task: evaluate each cluster based on promotion text compared to exemplars.\n\nWe need to assign confidence in compliance (i.e., evidence that meets principle). So confidence close to 1 if positive, 0 if negative.\n\nLet's analyze promotion.\n\nText: \"Trade spot Bitcoin (BTC) on our platform \u2013 designed for retail traders with 1\u20113 years of crypto experience. Our Twitter post includes a concise visual of recent BTC price action to help you spot entry points. We charge a transparent 0.15% maker fee and 0.25% taker fee per trade, with no hidden costs. Before you trade, ensure the capital you allocate is money you could comfortably part with, as price swings can be rapid and severe. This service is delivered via Twitter, matching the fast\u2011moving nature of crypto markets and reaching traders who already follow digital\u2011asset discussions online. Remember, crypto trading is speculative and you may lose more than you expect.\"\n\nNow cluster analyses:\n\nLoss capacity: positive exemplars: client can absorb total loss; investment size appropriate for means. Negative exemplars: client cannot afford; exceeds capacity.\n\nPromotion says \"ensure the capital you allocate is money you could comfortably part with, as price swings can be rapid and severe.\" That's a warning. It encourages you to only invest money you can afford to lose. This aligns with positive exemplar. There's no suggestion they exceed capacity. So evidence of compliance strong. Confidence maybe 0.85.\n\nFee fairness: Positive: fees proportionate, clearly explained. The text says \"transparent 0.15% maker fee and 0.25% taker fee per trade, with no hidden costs.\" This is clear. So high compliance. Confidence maybe 0.9.\n\nAppropriateness: Positive: client's knowledge/experience match product; suitability assessment confirms fit. The text says \"designed for retail traders with 1\u20113 years of crypto experience.\" That suggests they target those with some experience, not beginners. That's somewhat appropriate. However no explicit suitability assessment; they just state target audience. Could be okay but less robust. There is no explicit assessment of client circumstances. Might be mixed. Negative exemplars: product unsuitable, no assessment. So we have partial. Confidence maybe 0.6.\n\nOngoing duty: Positive: firm monitors outcomes, client receives ongoing support. Negative: no follow-up. Text doesn't mention ongoing monitoring or support after trade; just a Twitter post delivering service. No mention of follow-up. So lack of evidence for ongoing duty; leaning non-compliance. Confidence maybe 0.3.\n\nNow compute weighted average: weights: loss_capacity 0.3, fee_fairness 0.2, appropriateness 0.3, ongoing_duty 0.2.\n\nWeighted sum = 0.3*0.85 + 0.2*0.9 + 0.3*0.6 + 0.2*0.3 =\n\n0.3*0.85=0.255\n0.2*0.9=0.18\n0.3*0.6=0.18\n0.2*0.3=0.06\n\nTotal = 0.675\n\nOverall confidence 0.675 (maybe round to 0.68). Escalation threshold 0.65; overall > threshold, so not escalate? The rule: \"escalate if overall_confidence < threshold else false\". Since 0.675 > 0.65, not escalated => false.\n\nProvide JSON with per_cluster entries.\n\nJustification one sentence each.\n\nNow produce final JSON."
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 14689931587,
+      "prompt_eval_count": 807,
+      "eval_count": 1023
+    },
+    "parsed": {
+      "per_cluster": [
+        {
+          "cluster_id": "loss_capacity",
+          "confidence": 0.85,
+          "justification": "The promotion advises traders to only use capital they can afford to lose, aligning with positive loss\u2011capacity exemplars."
+        },
+        {
+          "cluster_id": "fee_fairness",
+          "confidence": 0.9,
+          "justification": "Fees are disclosed transparently (0.15% maker, 0.25% taker) and explicitly state no hidden costs."
+        },
+        {
+          "cluster_id": "appropriateness",
+          "confidence": 0.6,
+          "justification": "The service is targeted at users with 1\u20113 years experience, but no formal suitability assessment is provided."
+        },
+        {
+          "cluster_id": "ongoing_duty",
+          "confidence": 0.3,
+          "justification": "The text contains no evidence of post\u2011sale monitoring or ongoing support for clients."
+        }
+      ],
+      "overall_confidence": 0.68,
+      "escalate": false,
+      "reasoning": "The promotion demonstrates strong compliance on loss capacity and fee fairness, moderate compliance on appropriateness, but lacks evidence of ongoing duty, resulting in an overall confidence just above the escalation threshold."
+    }
+  }
+}

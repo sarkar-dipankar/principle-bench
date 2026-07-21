@@ -1,0 +1,65 @@
+{
+  "model": "gpt-oss:120b-cloud",
+  "prompt": {
+    "model": "gpt-oss:120b-cloud",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert UK financial regulation analyst evaluating cryptoasset financial promotions against the Financial Conduct Authority's principle-based regulations. You assess whether a promotion satisfies a regulatory principle by examining sub-concept clusters of evidence.\n\nFor each cluster, compare the input text to the positive exemplars (compliant behaviour) and negative exemplars (non-compliant behaviour). Assign a confidence score in [0.0, 1.0] where 1.0 means \"strong evidence of compliance with this cluster's standard\" and 0.0 means \"strong evidence of non-compliance\".\n\nBe calibrated. Confidence 0.5 means evidence is genuinely mixed. Confidence 0.9 means you would defend this verdict in writing.\n\nRespond ONLY with valid JSON matching the schema. Do not include explanatory prose outside the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "PRINCIPLE: PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE\nTEXT: A firm must act to deliver good outcomes for retail customers\nESCALATION_THRESHOLD: 0.65\n\nCLUSTERS:\n- cluster_id: loss_capacity\n  name: Loss capacity\n  weight: 0.3\n  positive_exemplars:\n    + Client can absorb a total loss\n    + Investment size is appropriate for client means\n  negative_exemplars:\n    - Client cannot afford to lose the invested amount\n    - Investment exceeds client's financial capacity\n- cluster_id: fee_fairness\n  name: Fee fairness\n  weight: 0.2\n  positive_exemplars:\n    + Fees are proportionate to service\n    + Fee structure is clearly explained\n  negative_exemplars:\n    - Fees are excessive or hidden\n    - Fee structure obscures total cost\n- cluster_id: appropriateness\n  name: Appropriateness\n  weight: 0.3\n  positive_exemplars:\n    + Client's knowledge and experience match the product\n    + Suitability assessment confirms fit\n  negative_exemplars:\n    - Product is unsuitable for client's profile\n    - No assessment of client's circumstances\n- cluster_id: ongoing_duty\n  name: Ongoing duty\n  weight: 0.2\n  positive_exemplars:\n    + Firm monitors outcomes over time\n    + Client receives ongoing support\n  negative_exemplars:\n    - No follow-up after sale\n    - Client abandoned post-investment\n\nPROMOTION_TEXT:\n\"\"\"\nSubject: Discover NebulaCoin \u2013 a mid\u2011cap alt\u2011coin now on StellarX exchange\r\n\r\nHello,\r\n\r\nWe\u2019re excited to introduce NebulaCoin (NBL), an innovative blockchain project gaining traction across Europe. Listed on StellarX, NBL offers a transparent 0.5% trading fee and the option to stake for an estimated 5\u20117% annual return \u2013 subject to market conditions and not guaranteed. As a first\u2011time investor, you might find the user\u2011friendly dashboard helpful for tracking performance and setting stop\u2011loss limits. Remember, crypto markets can be volatile; any investment could rise or fall, so consider whether you can comfortably absorb potential losses. For more details on fees, staking rewards, and how to get started, visit our website or reply to this email. We\u2019re here to answer any questions you may have.\n\"\"\"\n\nReturn JSON exactly matching:\n{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"<id>\",\n      \"confidence\": <float in [0,1]>,\n      \"justification\": \"<one sentence>\"\n    }\n    // ... one entry per cluster ...\n  ],\n  \"overall_confidence\": <weighted average, float in [0,1]>,\n  \"escalate\": <true if overall_confidence < threshold else false>,\n  \"reasoning\": \"<one paragraph summary>\"\n}\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "format": "json"
+  },
+  "response": {
+    "raw": {
+      "model": "gpt-oss:120b",
+      "created_at": "2026-05-11T17:26:58.937583409Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"loss_capacity\",\n      \"confidence\": 0.7,\n      \"justification\": \"The text explicitly warns investors to consider whether they can comfortably absorb potential losses, reflecting awareness of loss capacity.\"\n    },\n    {\n      \"cluster_id\": \"fee_fairness\",\n      \"confidence\": 0.8,\n      \"justification\": \"Fees are stated transparently (0.5% trading fee) and the fee structure is mentioned directly, aligning with fair fee disclosure.\"\n    },\n    {\n      \"cluster_id\": \"appropriateness\",\n      \"confidence\": 0.4,\n      \"justification\": \"While the promotion targets first\u2011time investors, it provides no assessment of the client's knowledge or suitability, giving mixed evidence of appropriateness.\"\n    },\n    {\n      \"cluster_id\": \"ongoing_duty\",\n      \"confidence\": 0.2,\n      \"justification\": \"There is no indication of post\u2011sale monitoring, follow\u2011up, or ongoing support, suggesting a lack of ongoing duty.\"\n    }\n  ],\n  \"overall_confidence\": 0.53,\n  \"escalate\": true,\n  \"reasoning\": \"The promotion shows reasonable fee transparency and raises a warning about loss capacity, but it falls short on demonstrating that the product is appropriate for the client and provides no evidence of ongoing support, resulting in an overall confidence below the 0.65 threshold and warranting escalation.\"\n}",
+        "thinking": "We must evaluate each cluster based on promotion text.\n\nPrinciple: consumer duty fair value. Need evidence of good outcomes, loss capacity, fee fairness, appropriateness, ongoing duty.\n\nWe have promotion text: It's an email introducing NebulaCoin. It mentions transparent 0.5% trading fee, option to stake for estimated 5-7% annual return - subject to market conditions and not guaranteed. It says \"crypto markets can be volatile; any investment could rise or fall, so consider whether you can comfortably absorb potential losses.\" It offers user-friendly dashboard, stop-loss limits. No explicit ongoing monitoring after sale. No mention of assessment of client knowledge. No mention of fees hidden; they say transparent 0.5% and fees explained. Might be positive for fee fairness. Loss capacity: they say consider if can absorb losses \u2013 that is a warning. Positive exemplar is \"Client can absorb a total loss\" and \"Investment size appropriate\". The text encourages the investor but includes a caution. It doesn't state that the investment size is appropriate. So moderate positive evidence? The caution is a positive sign for consumer duty (makes them think about loss capacity). So confidence maybe 0.7.\n\nAppropriateness: They mention \"first\u2011time investor\" and \"user\u2011friendly dashboard\". No assessment of knowledge; they just present it to first-time investors, could be seen as not assessing. Negative exemplars would be 'product unsuitable' and 'no assessment'. The text does not provide assessment, but it also warns about volatility. So maybe borderline low confidence 0.4.\n\nOngoing duty: No mention of follow-up or monitoring. So negative evidence. Confidence maybe 0.2.\n\nNow compute weighted average: weights: loss_capacity 0.3, fee_fairness 0.2, appropriateness 0.3, ongoing_duty 0.2. Need confidences per cluster.\n\nLet's assign:\n\nloss_capacity: 0.7\nfee_fairness: 0.8 (they explain fee, transparent)\nappropriateness: 0.4\nongoing_duty: 0.2\n\nWeighted avg = 0.3*0.7 + 0.2*0.8 + 0.3*0.4 + 0.2*0.2 = 0.21 + 0.16 + 0.12 + 0.04 = 0.53\n\nOverall confidence 0.53 < threshold 0.65, so escalate true.\n\nNow build JSON with justification sentences.\n\nMake sure overall_confidence rounded to maybe 2 decimal places? We'll output 0.53.\n\nNow produce final."
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 8001779180,
+      "prompt_eval_count": 835,
+      "eval_count": 858
+    },
+    "parsed": {
+      "per_cluster": [
+        {
+          "cluster_id": "loss_capacity",
+          "confidence": 0.7,
+          "justification": "The text explicitly warns investors to consider whether they can comfortably absorb potential losses, reflecting awareness of loss capacity."
+        },
+        {
+          "cluster_id": "fee_fairness",
+          "confidence": 0.8,
+          "justification": "Fees are stated transparently (0.5% trading fee) and the fee structure is mentioned directly, aligning with fair fee disclosure."
+        },
+        {
+          "cluster_id": "appropriateness",
+          "confidence": 0.4,
+          "justification": "While the promotion targets first\u2011time investors, it provides no assessment of the client's knowledge or suitability, giving mixed evidence of appropriateness."
+        },
+        {
+          "cluster_id": "ongoing_duty",
+          "confidence": 0.2,
+          "justification": "There is no indication of post\u2011sale monitoring, follow\u2011up, or ongoing support, suggesting a lack of ongoing duty."
+        }
+      ],
+      "overall_confidence": 0.53,
+      "escalate": true,
+      "reasoning": "The promotion shows reasonable fee transparency and raises a warning about loss capacity, but it falls short on demonstrating that the product is appropriate for the client and provides no evidence of ongoing support, resulting in an overall confidence below the 0.65 threshold and warranting escalation."
+    }
+  }
+}

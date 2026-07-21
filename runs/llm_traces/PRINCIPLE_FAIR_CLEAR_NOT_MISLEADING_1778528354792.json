@@ -1,0 +1,65 @@
+{
+  "model": "gpt-oss:120b-cloud",
+  "prompt": {
+    "model": "gpt-oss:120b-cloud",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert UK financial regulation analyst evaluating cryptoasset financial promotions against the Financial Conduct Authority's principle-based regulations. You assess whether a promotion satisfies a regulatory principle by examining sub-concept clusters of evidence.\n\nFor each cluster, compare the input text to the positive exemplars (compliant behaviour) and negative exemplars (non-compliant behaviour). Assign a confidence score in [0.0, 1.0] where 1.0 means \"strong evidence of compliance with this cluster's standard\" and 0.0 means \"strong evidence of non-compliance\".\n\nBe calibrated. Confidence 0.5 means evidence is genuinely mixed. Confidence 0.9 means you would defend this verdict in writing.\n\nRespond ONLY with valid JSON matching the schema. Do not include explanatory prose outside the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "PRINCIPLE: PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING\nTEXT: Financial promotions must be fair, clear, and not misleading\nESCALATION_THRESHOLD: 0.6\n\nCLUSTERS:\n- cluster_id: fee_clarity\n  name: Fee clarity\n  weight: 0.25\n  positive_exemplars:\n    + All fees are disclosed prominently\n    + Fee structure is transparent and easy to understand\n  negative_exemplars:\n    - Fees are buried in footnotes\n    - Fee information is vague or hidden\n- cluster_id: risk_balance\n  name: Risk balance\n  weight: 0.25\n  positive_exemplars:\n    + Risks and benefits are presented equally\n    + A balanced view of potential downsides is given\n  negative_exemplars:\n    - Only upside potential is highlighted\n    - Risks are minimized or omitted\n- cluster_id: language_accessibility\n  name: Language accessibility\n  weight: 0.25\n  positive_exemplars:\n    + Language is plain and jargon-free\n    + Intended audience can understand without specialist knowledge\n  negative_exemplars:\n    - Dense technical language is used\n    - Complex terms are not explained\n- cluster_id: presentation_fairness\n  name: Presentation fairness\n  weight: 0.25\n  positive_exemplars:\n    + The promotion presents a fair picture\n    + No misleading comparisons are made\n  negative_exemplars:\n    - Cherry-picked performance data is shown\n    - Misleading comparisons are used\n\nPROMOTION_TEXT:\n\"\"\"\n\ud83d\ude80 Trade spot Bitcoin (BTC) on our platform \u2013 designed for retail traders with 1\u20113 years of crypto experience. Our Twitter post includes a concise visual of recent BTC price action to help you spot entry points. We charge a transparent 0.15% maker fee and 0.25% taker fee per trade, with no hidden costs. Before you trade, ensure the capital you allocate is money you could comfortably part with, as price swings can be rapid and severe. This service is delivered via Twitter, matching the fast\u2011moving nature of crypto markets and reaching traders who already follow digital\u2011asset discussions online. Remember, crypto trading is speculative and you may lose more than you expect.\n\"\"\"\n\nReturn JSON exactly matching:\n{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"<id>\",\n      \"confidence\": <float in [0,1]>,\n      \"justification\": \"<one sentence>\"\n    }\n    // ... one entry per cluster ...\n  ],\n  \"overall_confidence\": <weighted average, float in [0,1]>,\n  \"escalate\": <true if overall_confidence < threshold else false>,\n  \"reasoning\": \"<one paragraph summary>\"\n}\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "format": "json"
+  },
+  "response": {
+    "raw": {
+      "model": "gpt-oss:120b",
+      "created_at": "2026-05-11T19:39:14.632633419Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"fee_clarity\",\n      \"confidence\": 0.9,\n      \"justification\": \"Fees are explicitly stated (0.15% maker, 0.25% taker) and described as having no hidden costs, matching the positive exemplars.\"\n    },\n    {\n      \"cluster_id\": \"risk_balance\",\n      \"confidence\": 0.85,\n      \"justification\": \"The text warns that capital should be disposable and highlights rapid, severe price swings and the speculative nature of crypto, providing a balanced view of risk.\"\n    },\n    {\n      \"cluster_id\": \"language_accessibility\",\n      \"confidence\": 0.8,\n      \"justification\": \"The language is plain and avoids dense technical jargon, suitable for the stated audience of retail traders with limited experience.\"\n    },\n    {\n      \"cluster_id\": \"presentation_fairness\",\n      \"confidence\": 0.8,\n      \"justification\": \"The promotion presents fees transparently and warns of risks without cherry\u2011picking performance data, adhering to a fair presentation.\"\n    }\n  ],\n  \"overall_confidence\": 0.8375,\n  \"escalate\": false,\n  \"reasoning\": \"All four clusters show strong evidence of compliance with the fair, clear, and not misleading principle, resulting in a weighted confidence well above the 0.6 escalation threshold.\"\n}",
+        "thinking": "We need to evaluate each cluster.\n\nGiven promotion text:\n\n- mentions fees: \"transparent 0.15% maker fee and 0.25% taker fee per trade, with no hidden costs.\" Fees disclosed prominently? It's in the text, but not in footnotes. That aligns with positive. So high confidence maybe 0.9.\n\n- risk_balance: includes statement: \"ensure the capital ... money you could comfortably part with, as price swings can be rapid and severe.\" Also \"crypto trading is speculative and you may lose more than you expect.\" So risks are presented. Balanced view? Yes they present risk. Not only upside. So high confidence ~0.85.\n\n- language_accessibility: text uses plain language, some jargon like \"maker fee\" \"taker fee\" maybe some. But likely understandable to retail traders with 1\u20113 years experience. Still fairly plain. No heavy technical terms. So confidence maybe 0.8.\n\n- presentation_fairness: It states \"transparent\", \"no hidden costs\", uses visual of recent price action. No cherry-picked? Not obvious. Could be okay. So confidence ~0.8.\n\nNow compute weighted average: each weight 0.25, so average of confidences.\n\nLet's compute: 0.9 + 0.85 + 0.8 + 0.8 = 3.35. Divide by 4 = 0.8375.\n\nOverall confidence 0.84 approx.\n\nEscalation threshold 0.6, overall > threshold so escalated false.\n\nNow produce JSON.\n\nWe need per_cluster entries with cluster_id and confidence and justification one sentence.\n\nLet's craft.\n\n"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 7870529289,
+      "prompt_eval_count": 809,
+      "eval_count": 643
+    },
+    "parsed": {
+      "per_cluster": [
+        {
+          "cluster_id": "fee_clarity",
+          "confidence": 0.9,
+          "justification": "Fees are explicitly stated (0.15% maker, 0.25% taker) and described as having no hidden costs, matching the positive exemplars."
+        },
+        {
+          "cluster_id": "risk_balance",
+          "confidence": 0.85,
+          "justification": "The text warns that capital should be disposable and highlights rapid, severe price swings and the speculative nature of crypto, providing a balanced view of risk."
+        },
+        {
+          "cluster_id": "language_accessibility",
+          "confidence": 0.8,
+          "justification": "The language is plain and avoids dense technical jargon, suitable for the stated audience of retail traders with limited experience."
+        },
+        {
+          "cluster_id": "presentation_fairness",
+          "confidence": 0.8,
+          "justification": "The promotion presents fees transparently and warns of risks without cherry\u2011picking performance data, adhering to a fair presentation."
+        }
+      ],
+      "overall_confidence": 0.8375,
+      "escalate": false,
+      "reasoning": "All four clusters show strong evidence of compliance with the fair, clear, and not misleading principle, resulting in a weighted confidence well above the 0.6 escalation threshold."
+    }
+  }
+}

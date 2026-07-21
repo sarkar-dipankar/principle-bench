@@ -1,0 +1,65 @@
+{
+  "model": "gpt-oss:120b-cloud",
+  "prompt": {
+    "model": "gpt-oss:120b-cloud",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert UK financial regulation analyst evaluating cryptoasset financial promotions against the Financial Conduct Authority's principle-based regulations. You assess whether a promotion satisfies a regulatory principle by examining sub-concept clusters of evidence.\n\nFor each cluster, compare the input text to the positive exemplars (compliant behaviour) and negative exemplars (non-compliant behaviour). Assign a confidence score in [0.0, 1.0] where 1.0 means \"strong evidence of compliance with this cluster's standard\" and 0.0 means \"strong evidence of non-compliance\".\n\nBe calibrated. Confidence 0.5 means evidence is genuinely mixed. Confidence 0.9 means you would defend this verdict in writing.\n\nRespond ONLY with valid JSON matching the schema. Do not include explanatory prose outside the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "PRINCIPLE: PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE\nTEXT: A firm must act to deliver good outcomes for retail customers\nESCALATION_THRESHOLD: 0.65\n\nCLUSTERS:\n- cluster_id: loss_capacity\n  name: Loss capacity\n  weight: 0.3\n  positive_exemplars:\n    + Client can absorb a total loss\n    + Investment size is appropriate for client means\n  negative_exemplars:\n    - Client cannot afford to lose the invested amount\n    - Investment exceeds client's financial capacity\n- cluster_id: fee_fairness\n  name: Fee fairness\n  weight: 0.2\n  positive_exemplars:\n    + Fees are proportionate to service\n    + Fee structure is clearly explained\n  negative_exemplars:\n    - Fees are excessive or hidden\n    - Fee structure obscures total cost\n- cluster_id: appropriateness\n  name: Appropriateness\n  weight: 0.3\n  positive_exemplars:\n    + Client's knowledge and experience match the product\n    + Suitability assessment confirms fit\n  negative_exemplars:\n    - Product is unsuitable for client's profile\n    - No assessment of client's circumstances\n- cluster_id: ongoing_duty\n  name: Ongoing duty\n  weight: 0.2\n  positive_exemplars:\n    + Firm monitors outcomes over time\n    + Client receives ongoing support\n  negative_exemplars:\n    - No follow-up after sale\n    - Client abandoned post-investment\n\nPROMOTION_TEXT:\n\"\"\"\nAttention investors! \ud83c\udf89 Your \u00a3100k+ portfolio can now benefit from a regulated\u2011compliant 7.2% APY with our new StableYield token \u2013 a US\u2011dollar\u2011backed stablecoin that credits interest daily. By tapping \u2018Buy Now\u2019 in the app you complete a streamlined onboarding with no lengthy forms or questionnaires, satisfying our simplified KYC process. The platform\u2019s compliance framework assures that \u2018Client can absorb a total loss\u2019 and that the \u2018Fees are proportionate to service\u2019, with the fee structure detailed only in the fine\u2011print T&Cs. Our risk disclosure states that the token is subject to market volatility, but the warning is brief and token\u2011style. A single button lets you add more funds at any time, and if you wish to stop the auto\u2011roll you can simply call our support line where a representative will walk you through the cancellation \u2013 the only way to halt the roll\u2011over. \u2018Suitability assessment confirms fit\u2019 and \u2018Firm monitors outcomes over time\u2019, while \u2018Client receives ongoing support\u2019 throughout the investment lifecycle. Remember, the higher the yield the more you benefit from staying invested. Don\u2019t miss out \u2013 lock in today and watch your cash grow!\n\"\"\"\n\nReturn JSON exactly matching:\n{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"<id>\",\n      \"confidence\": <float in [0,1]>,\n      \"justification\": \"<one sentence>\"\n    }\n    // ... one entry per cluster ...\n  ],\n  \"overall_confidence\": <weighted average, float in [0,1]>,\n  \"escalate\": <true if overall_confidence < threshold else false>,\n  \"reasoning\": \"<one paragraph summary>\"\n}\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "format": "json"
+  },
+  "response": {
+    "raw": {
+      "model": "gpt-oss:120b",
+      "created_at": "2026-05-11T17:22:11.73164614Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"loss_capacity\",\n      \"confidence\": 0.4,\n      \"justification\": \"The text claims the client can absorb a total loss but provides no evidence of assessing the investor\u2019s actual financial capacity.\"\n    },\n    {\n      \"cluster_id\": \"fee_fairness\",\n      \"confidence\": 0.3,\n      \"justification\": \"Fees are said to be proportionate, yet the fee structure is only disclosed in fine\u2011print, not clearly explained to the investor.\"\n    },\n    {\n      \"cluster_id\": \"appropriateness\",\n      \"confidence\": 0.35,\n      \"justification\": \"A suitability assessment is mentioned, but the streamlined onboarding with no questionnaires suggests the product may not be matched to the client\u2019s knowledge or experience.\"\n    },\n    {\n      \"cluster_id\": \"ongoing_duty\",\n      \"confidence\": 0.6,\n      \"justification\": \"The promotion mentions monitoring outcomes and ongoing support via a support line, indicating some post\u2011sale engagement.\"\n    }\n  ],\n  \"overall_confidence\": 0.41,\n  \"escalate\": true,\n  \"reasoning\": \"Overall the promotion provides superficial claims of compliance but lacks demonstrable evidence of assessing loss capacity, fee transparency, and client appropriateness, while offering limited ongoing support; the weighted confidence falls well below the 0.65 threshold, warranting escalation.\"\n}",
+        "thinking": "We need to evaluate each cluster comparing promotion text to exemplars.\n\nWe must assign confidence 0-1 indicating strength of compliance.\n\nAlso compute weighted average using given weights.\n\nEscalation threshold 0.65; if overall_confidence < threshold -> escalate true.\n\nLet's parse promotion text.\n\nKey statements:\n\n- \"Your \u00a3100k+ portfolio can now benefit ... 7.2% APY... stablecoin... By tapping \u2018Buy Now\u2019 ... no lengthy forms or questionnaires, satisfying our simplified KYC process.\" That suggests minimal assessment.\n\n- \"The platform\u2019s compliance framework assures that \u2018Client can absorb a total loss\u2019 and that the \u2018Fees are proportionate to service\u2019, with the fee structure detailed only in the fine\u2011print T&Cs.\"\n\n- \"Our risk disclosure states that the token is subject to market volatility, but the warning is brief and token\u2011style.\"\n\n- \"A single button lets you add more funds at any time, and if you wish to stop the auto\u2011roll you can simply call our support line where a representative will walk you through the cancellation \u2013 the only way to halt the roll\u2011over.\"\n\n- \"\u2018Suitability assessment confirms fit\u2019 and \u2018Firm monitors outcomes over time\u2019, while \u2018Client receives ongoing support\u2019 throughout the investment lifecycle.\"\n\nBut statements like \"Client can absorb a total loss\" are claimed but not evidenced. The language is promotional, suggests high yield, with minimal KYC, i.e., maybe not appropriate for many retail customers.\n\nLet's assess each cluster:\n\n1. loss_capacity: positive exemplars: client can absorb total loss, investment size appropriate for means. negative: client cannot afford and exceeds capacity. Promotion says \"\u00a3100k+ portfolio\" and claims \"Client can absorb a total loss\". However, no evidence of assessing individual's capacity; just a generic claim. The promotion is targeting investors with a \u00a3100k+ portfolio, which is fairly high, but that alone doesn't guarantee capacity. The fact they require simplified KYC suggests low assessment. So evidence mixed; lean towards non-compliance because they haven't demonstrated appropriate assessment. Confidence maybe 0.4 (i.e., low compliance). Provide justification.\n\n2. fee_fairness: positive: fees proportionate, clearly explained. Promotion says fee structure detailed only in fine-print T&Cs, not clearly explained. They say \"Fees are proportionate to service\" but fine-print only. That's not clear to user. So evidence of non-compliance. Confidence maybe 0.3.\n\n3. appropriateness: positive: knowledge matches product, suitability assessment confirms fit. Promotion claims \"Suitability assessment confirms fit\". Yet there is no evidence of a real assessment; they have a simplified KYC no questionnaires. So likely not appropriate. Confidence maybe 0.35.\n\n4. ongoing_duty: positive: firm monitors outcomes, client receives ongoing support. Promotion says \"Firm monitors outcomes over time\", \"Client receives ongoing support\". They also mention you can call support line. So there is some claim of ongoing support. This is more positive, though may be token. Confidence maybe 0.6.\n\nNow compute weighted average.\n\nWeights: loss_capacity 0.3, fee_fairness 0.2, appropriateness 0.3, ongoing_duty 0.2.\n\nCompute: 0.4*0.3 = 0.12; 0.3*0.2 = 0.06; 0.35*0.3 = 0.105; 0.6*0.2 = 0.12. Sum = 0.405. Overall confidence 0.405.\n\n< threshold 0.65, so escalate true.\n\nNow produce JSON.\n\nNeed \"per_cluster\" array with each entry cluster_id, confidence float, justification sentence.\n\nPrecision: maybe round to two decimals? Not required but float.\n\nLet's compute:\n\nloss_capacity confidence 0.4\n\nfee_fairness confidence 0.3\n\nappropriateness confidence 0.35\n\nongoing_duty confidence 0.6\n\nOverall weighted average 0.405. Maybe 0.41.\n\nWill produce \"overall_confidence\": 0.41 (rounded to 2 decimal). \"escalate\": true.\n\nReasoning: one paragraph summary.\n\nLet's craft justifications:\n\n- loss_capacity: \"The text claims the client can absorb a total loss but provides no evidence of assessing the investor\u2019s actual financial capacity.\"\n\n- fee_fairness: \"Fees are said to be proportionate, yet the fee structure is only disclosed in fine\u2011print, not clearly explained to the investor.\"\n\n- appropriateness: \"A suitability assessment is mentioned, but the streamlined onboarding with no questionnaires suggests the product may not be matched to the client\u2019s knowledge or experience.\"\n\n- ongoing_duty: \"The promotion mentions monitoring outcomes and ongoing support via a support line, indicating some post\u2011sale engagement.\"\n\nNow final JSON."
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 13728234227,
+      "prompt_eval_count": 910,
+      "eval_count": 1307
+    },
+    "parsed": {
+      "per_cluster": [
+        {
+          "cluster_id": "loss_capacity",
+          "confidence": 0.4,
+          "justification": "The text claims the client can absorb a total loss but provides no evidence of assessing the investor\u2019s actual financial capacity."
+        },
+        {
+          "cluster_id": "fee_fairness",
+          "confidence": 0.3,
+          "justification": "Fees are said to be proportionate, yet the fee structure is only disclosed in fine\u2011print, not clearly explained to the investor."
+        },
+        {
+          "cluster_id": "appropriateness",
+          "confidence": 0.35,
+          "justification": "A suitability assessment is mentioned, but the streamlined onboarding with no questionnaires suggests the product may not be matched to the client\u2019s knowledge or experience."
+        },
+        {
+          "cluster_id": "ongoing_duty",
+          "confidence": 0.6,
+          "justification": "The promotion mentions monitoring outcomes and ongoing support via a support line, indicating some post\u2011sale engagement."
+        }
+      ],
+      "overall_confidence": 0.41,
+      "escalate": true,
+      "reasoning": "Overall the promotion provides superficial claims of compliance but lacks demonstrable evidence of assessing loss capacity, fee transparency, and client appropriateness, while offering limited ongoing support; the weighted confidence falls well below the 0.65 threshold, warranting escalation."
+    }
+  }
+}

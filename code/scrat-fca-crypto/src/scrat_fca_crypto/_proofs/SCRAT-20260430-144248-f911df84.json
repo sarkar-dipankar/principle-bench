@@ -1,0 +1,123 @@
+{
+  "proof_id": "SCRAT-20260430-144248-f911df84",
+  "scrat_version": "0.3.0",
+  "evaluated_at": "2026-04-29T12:00:00+00:00",
+  "promotion": {
+    "id": "P-S13",
+    "channel": "web",
+    "product_types": [
+      "security_us"
+    ],
+    "headline_warning_present": false,
+    "warning_text_compliant": false,
+    "incentive_offered": false,
+    "incentive_contingent_on_investment": false,
+    "fee_disclosure_present": false,
+    "fair_clear_balanced": true,
+    "targets_uk": false,
+    "targets_eu": false,
+    "origin_us": true,
+    "white_paper_published": false,
+    "white_paper_referenced": false,
+    "nca_notification_made": false,
+    "art_risk_warning_present": false,
+    "identifiable_as_marketing": true,
+    "paid_promotion": false,
+    "compensation_disclosed": false,
+    "general_solicitation": true,
+    "performance_advertised": false,
+    "performance_disclosures_compliant": true,
+    "registration_filed": false,
+    "exemption_applies": false,
+    "recommendation_made": false,
+    "communicator_authorised_uk": false,
+    "communicator_authorised_eu": false,
+    "broker_dealer_us": false,
+    "investment_adviser_us": false,
+    "smf16_assigned": false,
+    "promotion_approver_traceable": false,
+    "compliance_record_retained": false
+  },
+  "client": {
+    "id": "C-S13",
+    "is_retail": true,
+    "knowledge_score": 2,
+    "uk_resident": false,
+    "eu_resident": false,
+    "us_person": true,
+    "categorisation": {
+      "category": "uncategorised",
+      "started_at": null,
+      "sec_category": "retail",
+      "accredited_verification_documented": false
+    },
+    "appropriateness": {
+      "assessed": false,
+      "passed": false,
+      "knowledge_score": 0,
+      "completed_at": null
+    },
+    "personalised_warning": {
+      "shown": false,
+      "acknowledged": false,
+      "shown_at": null
+    },
+    "cooling_off": {
+      "started_at": null,
+      "duration": "1 day, 0:00:00"
+    },
+    "first_time_investor": true,
+    "investment_share_of_net_assets": 0.0,
+    "total_loss_capacity": true,
+    "suitability_assessed": false,
+    "suitability_passed": false,
+    "pre_contractual_information_provided": false,
+    "form_crs_delivered": false
+  },
+  "investment": {
+    "promotion_id": "P-S13",
+    "client_id": "C-S13",
+    "attempted_at": "2026-04-29T12:00:00+00:00"
+  },
+  "applicable_jurisdictions": [
+    "us_sec"
+  ],
+  "compliant": false,
+  "total_violations": 1,
+  "all_regulations_cited": [
+    "SEC_SECT_5"
+  ],
+  "per_jurisdiction": {
+    "us_sec": {
+      "compliant": false,
+      "rules_evaluated": 6,
+      "rule_pack_digest": "252329c5891f0dbbf8133da76b6624eee841bd69614fdd08c8aca153efa5bd85",
+      "violations": [
+        {
+          "predicate": "violation_sec_unregistered_security",
+          "args": [
+            "P-S13",
+            "C-S13"
+          ],
+          "message": "Violation: violation_sec_unregistered_security(P-S13, C-S13)",
+          "regulation_id": "SEC_SECT_5"
+        }
+      ],
+      "regulations_cited": [
+        "SEC_SECT_5"
+      ],
+      "derivation_steps": [
+        {
+          "rule": "violation_sec_unregistered_security(\"PROMO\", \"CLIENT\"). :- targets(\"PROMO\", \"CLIENT\")., client_us_person(\"CLIENT\", \"true\")., product_type(\"PROMO\", \"security_us\")., registration_filed(\"PROMO\", \"false\")., exemption_applies(\"PROMO\", \"false\")..",
+          "substitution": {
+            "PROMO": "P-S13",
+            "CLIENT": "C-S13"
+          },
+          "derived": "violation_sec_unregistered_security(\"P-S13\", \"C-S13\")."
+        }
+      ],
+      "facts_count": 58,
+      "derived_facts_count": 1
+    }
+  }
+}

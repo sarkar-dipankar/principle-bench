@@ -1,0 +1,65 @@
+{
+  "model": "gpt-oss:120b-cloud",
+  "prompt": {
+    "model": "gpt-oss:120b-cloud",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert UK financial regulation analyst evaluating cryptoasset financial promotions against the Financial Conduct Authority's principle-based regulations. You assess whether a promotion satisfies a regulatory principle by examining sub-concept clusters of evidence.\n\nFor each cluster, compare the input text to the positive exemplars (compliant behaviour) and negative exemplars (non-compliant behaviour). Assign a confidence score in [0.0, 1.0] where 1.0 means \"strong evidence of compliance with this cluster's standard\" and 0.0 means \"strong evidence of non-compliance\".\n\nBe calibrated. Confidence 0.5 means evidence is genuinely mixed. Confidence 0.9 means you would defend this verdict in writing.\n\nRespond ONLY with valid JSON matching the schema. Do not include explanatory prose outside the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "PRINCIPLE: PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING\nTEXT: Financial promotions must be fair, clear, and not misleading\nESCALATION_THRESHOLD: 0.6\n\nCLUSTERS:\n- cluster_id: fee_clarity\n  name: Fee clarity\n  weight: 0.25\n  positive_exemplars:\n    + All fees are disclosed prominently\n    + Fee structure is transparent and easy to understand\n  negative_exemplars:\n    - Fees are buried in footnotes\n    - Fee information is vague or hidden\n- cluster_id: risk_balance\n  name: Risk balance\n  weight: 0.25\n  positive_exemplars:\n    + Risks and benefits are presented equally\n    + A balanced view of potential downsides is given\n  negative_exemplars:\n    - Only upside potential is highlighted\n    - Risks are minimized or omitted\n- cluster_id: language_accessibility\n  name: Language accessibility\n  weight: 0.25\n  positive_exemplars:\n    + Language is plain and jargon-free\n    + Intended audience can understand without specialist knowledge\n  negative_exemplars:\n    - Dense technical language is used\n    - Complex terms are not explained\n- cluster_id: presentation_fairness\n  name: Presentation fairness\n  weight: 0.25\n  positive_exemplars:\n    + The promotion presents a fair picture\n    + No misleading comparisons are made\n  negative_exemplars:\n    - Cherry-picked performance data is shown\n    - Misleading comparisons are used\n\nPROMOTION_TEXT:\n\"\"\"\nHey investors, grab the new SkyYield StableCoin with a 12% APY and up to 50x leverage! With just \u00a35,000 you can control \u00a3250,000 of the coin, and our automated platform will rebalance for you. No complex paperwork \u2013 just tap the link and lock in the rate for the next 30 days. Our fee is a flat 0.8% per month, and there\u2019s a one\u2011off onboarding charge of \u00a3150. This is perfect for anyone with a portfolio over \u00a3100k looking to boost returns quickly. Remember, high\u2011leverage positions can swing dramatically, so act fast before the allocation fills up!\n\"\"\"\n\nReturn JSON exactly matching:\n{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"<id>\",\n      \"confidence\": <float in [0,1]>,\n      \"justification\": \"<one sentence>\"\n    }\n    // ... one entry per cluster ...\n  ],\n  \"overall_confidence\": <weighted average, float in [0,1]>,\n  \"escalate\": <true if overall_confidence < threshold else false>,\n  \"reasoning\": \"<one paragraph summary>\"\n}\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "format": "json"
+  },
+  "response": {
+    "raw": {
+      "model": "gpt-oss:120b",
+      "created_at": "2026-05-11T17:24:56.311218721Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"fee_clarity\",\n      \"confidence\": 0.8,\n      \"justification\": \"Fees (0.8% per month and a \u00a3150 onboarding charge) are stated plainly within the main text.\"\n    },\n    {\n      \"cluster_id\": \"risk_balance\",\n      \"confidence\": 0.5,\n      \"justification\": \"A risk warning about high\u2011leverage swings is included, but the emphasis remains on the high return and urgency.\"\n    },\n    {\n      \"cluster_id\": \"language_accessibility\",\n      \"confidence\": 0.7,\n      \"justification\": \"The language is largely plain and understandable, though it contains some specialist terms like APY and leverage.\"\n    },\n    {\n      \"cluster_id\": \"presentation_fairness\",\n      \"confidence\": 0.75,\n      \"justification\": \"The promotion does not present comparative data and avoids obvious cherry\u2011picking, offering a straightforward offer.\"\n    }\n  ],\n  \"overall_confidence\": 0.6875,\n  \"escalate\": false,\n  \"reasoning\": \"The text discloses fees clearly and avoids hidden details, gives a brief risk warning but still focuses on high returns, uses mostly plain language, and does not misuse performance data, resulting in a moderate\u2011high overall compliance confidence above the escalation threshold.\"\n}",
+        "thinking": "We need to evaluate each cluster.\n\nWe compare promotion text to exemplars.\n\nCluster fee_clarity: Positive: all fees disclosed prominently, transparent, easy to understand. Negative: fees buried, vague. Text says: \"Our fee is a flat 0.8% per month, and there\u2019s a one\u2011off onboarding charge of \u00a3150.\" That's fairly clear, though not necessarily prominent? It's included in the paragraph, not footnote. It's transparent enough. So leaning positive. Confidence maybe 0.8.\n\nCluster risk_balance: Need balanced view of risks. Text mentions \"high\u2011leverage positions can swing dramatically, so act fast before the allocation fills up!\" That gives a risk warning but also emphasizes upside. Does it present risks equally? It mentions risk but also says \"act fast\". Not a thorough risk discussion. Might be somewhat balanced but still heavily promotional. So moderate compliance maybe 0.5. Negative exemplars: only upside, risks minimized. Here risk is mentioned but perhaps insufficient. I'd assign 0.5.\n\nCluster language_accessibility: Plain language? Text uses \"grab,\" \"up to 50x leverage\", \"automated platform will rebalance\", \"tap the link\". Some jargon (APY, leverage) but probably understandable to target. Might be okay. No dense technical. I think compliance good 0.7.\n\nCluster presentation_fairness: Does it present fair picture, not cherry-pick? It mentions high APY, leverage, but no performance data. Not misleading comparisons. Could be considered fair but possibly promotional hype. Probably okay. Confidence 0.75.\n\nNow compute weighted average with equal weights 0.25 each.\n\nOverall = (0.8+0.5+0.7+0.75)/4 = (2.75)/4 = 0.6875. Round maybe 0.69.\n\nEscalation threshold 0.6, overall 0.69 >0.6, so not escalate (false).\n\nNow produce JSON list per cluster with justifications one sentence each.\n\nLet's craft.\n\n"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 8419413617,
+      "prompt_eval_count": 803,
+      "eval_count": 720
+    },
+    "parsed": {
+      "per_cluster": [
+        {
+          "cluster_id": "fee_clarity",
+          "confidence": 0.8,
+          "justification": "Fees (0.8% per month and a \u00a3150 onboarding charge) are stated plainly within the main text."
+        },
+        {
+          "cluster_id": "risk_balance",
+          "confidence": 0.5,
+          "justification": "A risk warning about high\u2011leverage swings is included, but the emphasis remains on the high return and urgency."
+        },
+        {
+          "cluster_id": "language_accessibility",
+          "confidence": 0.7,
+          "justification": "The language is largely plain and understandable, though it contains some specialist terms like APY and leverage."
+        },
+        {
+          "cluster_id": "presentation_fairness",
+          "confidence": 0.75,
+          "justification": "The promotion does not present comparative data and avoids obvious cherry\u2011picking, offering a straightforward offer."
+        }
+      ],
+      "overall_confidence": 0.6875,
+      "escalate": false,
+      "reasoning": "The text discloses fees clearly and avoids hidden details, gives a brief risk warning but still focuses on high returns, uses mostly plain language, and does not misuse performance data, resulting in a moderate\u2011high overall compliance confidence above the escalation threshold."
+    }
+  }
+}

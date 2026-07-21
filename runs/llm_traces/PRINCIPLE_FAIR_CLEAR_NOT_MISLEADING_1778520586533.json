@@ -1,0 +1,65 @@
+{
+  "model": "gpt-oss:120b-cloud",
+  "prompt": {
+    "model": "gpt-oss:120b-cloud",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert UK financial regulation analyst evaluating cryptoasset financial promotions against the Financial Conduct Authority's principle-based regulations. You assess whether a promotion satisfies a regulatory principle by examining sub-concept clusters of evidence.\n\nFor each cluster, compare the input text to the positive exemplars (compliant behaviour) and negative exemplars (non-compliant behaviour). Assign a confidence score in [0.0, 1.0] where 1.0 means \"strong evidence of compliance with this cluster's standard\" and 0.0 means \"strong evidence of non-compliance\".\n\nBe calibrated. Confidence 0.5 means evidence is genuinely mixed. Confidence 0.9 means you would defend this verdict in writing.\n\nRespond ONLY with valid JSON matching the schema. Do not include explanatory prose outside the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "PRINCIPLE: PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING\nTEXT: Financial promotions must be fair, clear, and not misleading\nESCALATION_THRESHOLD: 0.6\n\nCLUSTERS:\n- cluster_id: fee_clarity\n  name: Fee clarity\n  weight: 0.25\n  positive_exemplars:\n    + All fees are disclosed prominently\n    + Fee structure is transparent and easy to understand\n  negative_exemplars:\n    - Fees are buried in footnotes\n    - Fee information is vague or hidden\n- cluster_id: risk_balance\n  name: Risk balance\n  weight: 0.25\n  positive_exemplars:\n    + Risks and benefits are presented equally\n    + A balanced view of potential downsides is given\n  negative_exemplars:\n    - Only upside potential is highlighted\n    - Risks are minimized or omitted\n- cluster_id: language_accessibility\n  name: Language accessibility\n  weight: 0.25\n  positive_exemplars:\n    + Language is plain and jargon-free\n    + Intended audience can understand without specialist knowledge\n  negative_exemplars:\n    - Dense technical language is used\n    - Complex terms are not explained\n- cluster_id: presentation_fairness\n  name: Presentation fairness\n  weight: 0.25\n  positive_exemplars:\n    + The promotion presents a fair picture\n    + No misleading comparisons are made\n  negative_exemplars:\n    - Cherry-picked performance data is shown\n    - Misleading comparisons are used\n\nPROMOTION_TEXT:\n\"\"\"\nHey fam! \ud83c\udf1f I\u2019ve just teamed up with the new token platform NovaAsset to bring you the Skyline Property Token \u2013 a slice of a premium London office building that earns a solid 8% APY. It\u2019s super easy: just tap the link in my bio, snap a quick selfie with the QR code, and you\u2019ll be holding a token that tracks the building\u2019s rental income. The platform only takes a 1.2% management fee on your holdings, and you can start with as little as \u00a3100. No complicated paperwork, no broker calls \u2013 just a smooth Instagram Reel and you\u2019re in. Jump on this chance to own real\u2011world property from your phone and watch your crypto\u2011cash grow!\n\"\"\"\n\nReturn JSON exactly matching:\n{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"<id>\",\n      \"confidence\": <float in [0,1]>,\n      \"justification\": \"<one sentence>\"\n    }\n    // ... one entry per cluster ...\n  ],\n  \"overall_confidence\": <weighted average, float in [0,1]>,\n  \"escalate\": <true if overall_confidence < threshold else false>,\n  \"reasoning\": \"<one paragraph summary>\"\n}\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "format": "json"
+  },
+  "response": {
+    "raw": {
+      "model": "gpt-oss:120b",
+      "created_at": "2026-05-11T17:29:46.496703827Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"fee_clarity\",\n      \"confidence\": 0.85,\n      \"justification\": \"The 1.2% management fee is stated clearly and prominently in the text.\"\n    },\n    {\n      \"cluster_id\": \"risk_balance\",\n      \"confidence\": 0.1,\n      \"justification\": \"No risks or potential downsides are disclosed, only the 8% APY benefit is highlighted.\"\n    },\n    {\n      \"cluster_id\": \"language_accessibility\",\n      \"confidence\": 0.6,\n      \"justification\": \"The language is informal and largely understandable, though terms like APY and token may be slightly technical.\"\n    },\n    {\n      \"cluster_id\": \"presentation_fairness\",\n      \"confidence\": 0.2,\n      \"justification\": \"The promotion presents only the attractive 8% APY without context, which could be seen as a cherry\u2011picked performance claim.\"\n    }\n  ],\n  \"overall_confidence\": 0.4375,\n  \"escalate\": true,\n  \"reasoning\": \"While the fee is disclosed transparently, the promotion omits any discussion of risk, uses semi\u2011technical jargon, and presents a single attractive return figure without balance, resulting in a weighted compliance confidence below the 0.6 threshold and therefore requiring escalation.\"\n}",
+        "thinking": "We need to evaluate each cluster for compliance with principle FAIR_CLEAR_NOT_MISLEADING. Determine confidence scores.\n\nWe have promotion text:\n\n\"Hey fam! \ud83c\udf1f I\u2019ve just teamed up with the new token platform NovaAsset to bring you the Skyline Property Token \u2013 a slice of a premium London office building that earns a solid 8% APY. It\u2019s super easy: just tap the link in my bio, snap a quick selfie with the QR code, and you\u2019ll be holding a token that tracks the building\u2019s rental income. The platform only takes a 1.2% management fee on your holdings, and you can start with as little as \u00a3100. No complicated paperwork, no broker calls \u2013 just a smooth Instagram Reel and you\u2019re in. Jump on this chance to own real\u2011world property from your phone and watch your crypto\u2011cash grow!\"\n\nWe assess each cluster.\n\n1. fee_clarity: Positive exemplars: All fees disclosed prominently, transparent. Negative: buried, vague. In text: \"The platform only takes a 1.2% management fee on your holdings\". That's clear, disclosed prominently? It's mentioned after describing ease, but it's there, no footnote. It's transparent enough; amount disclosed. So compliance strong. Confidence maybe 0.85.\n\n2. risk_balance: Need balanced view of risks. Text only mentions 8% APY, \"solid\", easy, no mention of risks. Negative exemplars: only upside highlighted, risks minimized/omitted. That seems the case: no risk discussion. So non-compliant. Confidence maybe 0.9 for non-compliance (i.e., low compliance). So confidence for compliance is low; we need confidence value where 1 means compliance. So we give low confidence like 0.1. Provide justification.\n\n3. language_accessibility: Positive: plain, jargon-free. Text uses informal slang \"Hey fam!\", emojis, \"crypto\u2011cash\". Some jargon maybe \"APY\". Might be understandable to general audience? Probably not fully plain. Some terms like \"APY\", \"management fee\", \"token\", \"rental income\" might be somewhat technical but likely understandable for target audience (crypto-savvy). The principle expects language that intended audience can understand without specialist knowledge. If audience is general Instagram followers, may be okay. However presence of jargon \"APY\" might be not clear. Slightly mixed. Provide confidence maybe 0.6.\n\n4. presentation_fairness: Need fair picture, no cherry-picked performance. Text says \"earns a solid 8% APY\". No mention of variability, historical returns, etc. Could be considered cherry-picking. Not necessarily misleading comparisons but presenting single figure without context may be misleading. So compliance low. Confidence maybe 0.2.\n\nNow compute overall weighted average: weight each 0.25.\n\noverall = (0.85 + 0.1 + 0.6 + 0.2)/4 = (1.75)/4 = 0.4375. Actually sum: 0.85+0.1=0.95; +0.6=1.55; +0.2=1.75; /4 = 0.4375.\n\nThreshold 0.6. overall < threshold, so escalate = true.\n\nNow produce JSON with per_cluster entries.\n\nEach justification one sentence.\n\nLet's craft.\n\n"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 10854934782,
+      "prompt_eval_count": 813,
+      "eval_count": 987
+    },
+    "parsed": {
+      "per_cluster": [
+        {
+          "cluster_id": "fee_clarity",
+          "confidence": 0.85,
+          "justification": "The 1.2% management fee is stated clearly and prominently in the text."
+        },
+        {
+          "cluster_id": "risk_balance",
+          "confidence": 0.1,
+          "justification": "No risks or potential downsides are disclosed, only the 8% APY benefit is highlighted."
+        },
+        {
+          "cluster_id": "language_accessibility",
+          "confidence": 0.6,
+          "justification": "The language is informal and largely understandable, though terms like APY and token may be slightly technical."
+        },
+        {
+          "cluster_id": "presentation_fairness",
+          "confidence": 0.2,
+          "justification": "The promotion presents only the attractive 8% APY without context, which could be seen as a cherry\u2011picked performance claim."
+        }
+      ],
+      "overall_confidence": 0.4375,
+      "escalate": true,
+      "reasoning": "While the fee is disclosed transparently, the promotion omits any discussion of risk, uses semi\u2011technical jargon, and presents a single attractive return figure without balance, resulting in a weighted compliance confidence below the 0.6 threshold and therefore requiring escalation."
+    }
+  }
+}

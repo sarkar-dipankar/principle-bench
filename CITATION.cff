@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use Principle-Bench or CECA, please cite the paper below."
+title: "Principle-Bench + CECA"
+authors:
+  - family-names: Sarkar
+    given-names: Dipankar
+    affiliation: "Independent Researcher"
+    email: dipankar@skelfresearch.com
+license: "MIT OR Apache-2.0"
+repository-code: "https://github.com/sarkar-dipankar/principle-bench"
+preferred-citation:
+  type: conference-paper
+  title: "A Four-Axis Trustworthiness Benchmark for LLM-as-Judge in Principle-Based Regulation"
+  authors:
+    - family-names: Sarkar
+      given-names: Dipankar
+      affiliation: "Independent Researcher"
+  collection-title: "2nd Workshop on Secure and Trustworthy Large Language Models (SeT-LLM @ KDD 2026)"
+  year: 2026

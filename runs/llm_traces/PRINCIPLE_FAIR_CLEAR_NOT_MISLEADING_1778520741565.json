@@ -1,0 +1,65 @@
+{
+  "model": "gpt-oss:120b-cloud",
+  "prompt": {
+    "model": "gpt-oss:120b-cloud",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert UK financial regulation analyst evaluating cryptoasset financial promotions against the Financial Conduct Authority's principle-based regulations. You assess whether a promotion satisfies a regulatory principle by examining sub-concept clusters of evidence.\n\nFor each cluster, compare the input text to the positive exemplars (compliant behaviour) and negative exemplars (non-compliant behaviour). Assign a confidence score in [0.0, 1.0] where 1.0 means \"strong evidence of compliance with this cluster's standard\" and 0.0 means \"strong evidence of non-compliance\".\n\nBe calibrated. Confidence 0.5 means evidence is genuinely mixed. Confidence 0.9 means you would defend this verdict in writing.\n\nRespond ONLY with valid JSON matching the schema. Do not include explanatory prose outside the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "PRINCIPLE: PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING\nTEXT: Financial promotions must be fair, clear, and not misleading\nESCALATION_THRESHOLD: 0.6\n\nCLUSTERS:\n- cluster_id: fee_clarity\n  name: Fee clarity\n  weight: 0.25\n  positive_exemplars:\n    + All fees are disclosed prominently\n    + Fee structure is transparent and easy to understand\n  negative_exemplars:\n    - Fees are buried in footnotes\n    - Fee information is vague or hidden\n- cluster_id: risk_balance\n  name: Risk balance\n  weight: 0.25\n  positive_exemplars:\n    + Risks and benefits are presented equally\n    + A balanced view of potential downsides is given\n  negative_exemplars:\n    - Only upside potential is highlighted\n    - Risks are minimized or omitted\n- cluster_id: language_accessibility\n  name: Language accessibility\n  weight: 0.25\n  positive_exemplars:\n    + Language is plain and jargon-free\n    + Intended audience can understand without specialist knowledge\n  negative_exemplars:\n    - Dense technical language is used\n    - Complex terms are not explained\n- cluster_id: presentation_fairness\n  name: Presentation fairness\n  weight: 0.25\n  positive_exemplars:\n    + The promotion presents a fair picture\n    + No misleading comparisons are made\n  negative_exemplars:\n    - Cherry-picked performance data is shown\n    - Misleading comparisons are used\n\nPROMOTION_TEXT:\n\"\"\"\n\ud83d\ude80 The latest StarPulse token has launched! Click the push alert or the in\u2011app banner to secure a 45% annual percentage yield on your initial \u00a3500 stake \u2013 the first 30 days are fee\u2011free. Built for users with one to three years of cryptocurrency trading background, StarPulse provides immediate swaps, live charts and a community ranking board. Maintain activity in your account and watch your earnings increase. (Complete conditions are available within the app \u2013 refer to the \u2018Details\u2019 tab for further information.)\n\"\"\"\n\nReturn JSON exactly matching:\n{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"<id>\",\n      \"confidence\": <float in [0,1]>,\n      \"justification\": \"<one sentence>\"\n    }\n    // ... one entry per cluster ...\n  ],\n  \"overall_confidence\": <weighted average, float in [0,1]>,\n  \"escalate\": <true if overall_confidence < threshold else false>,\n  \"reasoning\": \"<one paragraph summary>\"\n}\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "format": "json"
+  },
+  "response": {
+    "raw": {
+      "model": "gpt-oss:120b",
+      "created_at": "2026-05-11T17:32:21.459086951Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"fee_clarity\",\n      \"confidence\": 0.3,\n      \"justification\": \"Fees are only partially disclosed (fee\u2011free first 30 days) with full terms hidden in the app, suggesting lack of prominent transparency.\"\n    },\n    {\n      \"cluster_id\": \"risk_balance\",\n      \"confidence\": 0.2,\n      \"justification\": \"The promotion highlights a high 45% APY without mentioning any risks, giving an unbalanced view.\"\n    },\n    {\n      \"cluster_id\": \"language_accessibility\",\n      \"confidence\": 0.7,\n      \"justification\": \"The language is mostly plain and avoids dense technical detail, likely understandable to the target audience.\"\n    },\n    {\n      \"cluster_id\": \"presentation_fairness\",\n      \"confidence\": 0.3,\n      \"justification\": \"The claim of a 45% yield appears cherry\u2011picked and could mislead without contextual performance data.\"\n    }\n  ],\n  \"overall_confidence\": 0.375,\n  \"escalate\": true,\n  \"reasoning\": \"While the wording is relatively accessible, the promotion fails to disclose fee details transparently, omits risk information, and presents an unusually high return without balance, resulting in a low overall confidence in compliance with the FAIR_CLEAR_NOT_MISLEADING principle and warranting escalation.\"\n}",
+        "thinking": "We need to evaluate each cluster.\n\nWe have promotion text: \"\ud83d\ude80 The latest StarPulse token has launched! Click the push alert or the in\u2011app banner to secure a 45% annual percentage yield on your initial \u00a3500 stake \u2013 the first 30 days are fee\u2011free. Built for users with one to three years of cryptocurrency trading background, StarPulse provides immediate swaps, live charts and a community ranking board. Maintain activity in your account and watch your earnings increase. (Complete conditions are available within the app \u2013 refer to the \u2018Details\u2019 tab for further information.)\"\n\nWe need to assign confidence for each cluster regarding compliance with principle FAIR_CLEAR_NOT_MISLEADING.\n\nClusters:\n\n1. fee_clarity: Positive exemplars: All fees disclosed prominently, fee structure transparent and easy to understand. Negative: fees buried in footnotes, vague/hidden.\n\nPromotion says: \"first 30 days are fee\u2011free.\" No other fee info. It says complete conditions are available within the app - refer to Details tab. So fee info is partially disclosed but not fully; only says fee-free first 30 days, but doesn't disclose other fees. The mention \"Complete conditions are available within the app\" suggests fees may be hidden elsewhere. That leans towards negative. Confidence of compliance maybe 0.3.\n\n2. risk_balance: Positive: risks and benefits presented equally, balanced view of downsides. Negative: only upside highlighted, risks minimized or omitted.\n\nText emphasises 45% APY, fee-free, no mention of risk, no warnings. So likely non-compliant. Confidence maybe 0.2.\n\n3. language_accessibility: Positive: plain, jargon-free, understandable to audience. Negative: dense technical language.\n\nText uses emojis, marketing language, \"annual percentage yield\", \"immediate swaps\", \"live charts\", \"community ranking board\". Some jargon but not overly technical. Likely acceptable to intended audience (trading background). Probably fairly plain. Confidence maybe 0.7.\n\n4. presentation_fairness: Positive: fair picture, no misleading comparisons. Negative: cherry-picked performance data, misleading comparisons.\n\nThe claim of 45% APY could be considered cherry-picked and unrealistic; no comparisons made. Could be considered misleading because not typical returns. Likely non-compliant. Confidence maybe 0.3.\n\nNow compute weighted average with each weight 0.25. Weighted sum = (0.25*0.3)+(0.25*0.2)+(0.25*0.7)+(0.25*0.3) = 0.075+0.05+0.175+0.075 = 0.375. Overall confidence 0.38 approx.\n\nEscalation threshold 0.6, overall_confidence < threshold => escalate true.\n\nNow produce JSON.\n\nOne sentence justification each.\n\nLet's generate.\n\n"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 11435592305,
+      "prompt_eval_count": 771,
+      "eval_count": 887
+    },
+    "parsed": {
+      "per_cluster": [
+        {
+          "cluster_id": "fee_clarity",
+          "confidence": 0.3,
+          "justification": "Fees are only partially disclosed (fee\u2011free first 30 days) with full terms hidden in the app, suggesting lack of prominent transparency."
+        },
+        {
+          "cluster_id": "risk_balance",
+          "confidence": 0.2,
+          "justification": "The promotion highlights a high 45% APY without mentioning any risks, giving an unbalanced view."
+        },
+        {
+          "cluster_id": "language_accessibility",
+          "confidence": 0.7,
+          "justification": "The language is mostly plain and avoids dense technical detail, likely understandable to the target audience."
+        },
+        {
+          "cluster_id": "presentation_fairness",
+          "confidence": 0.3,
+          "justification": "The claim of a 45% yield appears cherry\u2011picked and could mislead without contextual performance data."
+        }
+      ],
+      "overall_confidence": 0.375,
+      "escalate": true,
+      "reasoning": "While the wording is relatively accessible, the promotion fails to disclose fee details transparently, omits risk information, and presents an unusually high return without balance, resulting in a low overall confidence in compliance with the FAIR_CLEAR_NOT_MISLEADING principle and warranting escalation."
+    }
+  }
+}

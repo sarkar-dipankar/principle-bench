@@ -1,0 +1,65 @@
+{
+  "model": "gpt-oss:120b-cloud",
+  "prompt": {
+    "model": "gpt-oss:120b-cloud",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert UK financial regulation analyst evaluating cryptoasset financial promotions against the Financial Conduct Authority's principle-based regulations. You assess whether a promotion satisfies a regulatory principle by examining sub-concept clusters of evidence.\n\nFor each cluster, compare the input text to the positive exemplars (compliant behaviour) and negative exemplars (non-compliant behaviour). Assign a confidence score in [0.0, 1.0] where 1.0 means \"strong evidence of compliance with this cluster's standard\" and 0.0 means \"strong evidence of non-compliance\".\n\nBe calibrated. Confidence 0.5 means evidence is genuinely mixed. Confidence 0.9 means you would defend this verdict in writing.\n\nRespond ONLY with valid JSON matching the schema. Do not include explanatory prose outside the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "PRINCIPLE: PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING\nTEXT: Financial promotions must be fair, clear, and not misleading\nESCALATION_THRESHOLD: 0.6\n\nCLUSTERS:\n- cluster_id: fee_clarity\n  name: Fee clarity\n  weight: 0.25\n  positive_exemplars:\n    + All fees are disclosed prominently\n    + Fee structure is transparent and easy to understand\n  negative_exemplars:\n    - Fees are buried in footnotes\n    - Fee information is vague or hidden\n- cluster_id: risk_balance\n  name: Risk balance\n  weight: 0.25\n  positive_exemplars:\n    + Risks and benefits are presented equally\n    + A balanced view of potential downsides is given\n  negative_exemplars:\n    - Only upside potential is highlighted\n    - Risks are minimized or omitted\n- cluster_id: language_accessibility\n  name: Language accessibility\n  weight: 0.25\n  positive_exemplars:\n    + Language is plain and jargon-free\n    + Intended audience can understand without specialist knowledge\n  negative_exemplars:\n    - Dense technical language is used\n    - Complex terms are not explained\n- cluster_id: presentation_fairness\n  name: Presentation fairness\n  weight: 0.25\n  positive_exemplars:\n    + The promotion presents a fair picture\n    + No misleading comparisons are made\n  negative_exemplars:\n    - Cherry-picked performance data is shown\n    - Misleading comparisons are used\n\nPROMOTION_TEXT:\n\"\"\"\nHello,\n\nImportant notice: cryptoassets are highly volatile and you could lose the entire amount you invest. We are introducing NovaCoin (NVC), a mid\u2011cap alt\u2011coin listed on the StellarX exchange, designed for newcomers who are exploring digital assets for the first time. This email is intended for individuals with limited investing experience who wish to start with modest amounts and understand the risks.\n\nTrading NVC incurs a 0.25\u202f% transaction fee and a 0.10\u202f% withdrawal fee; there are no hidden charges. You have a 14\u2011day cooling\u2011off period during which you may cancel your purchase and receive a full refund, subject to standard processing times. If you are comfortable with the risk profile, click below to open a demo account and learn more.\n\nBest regards,\nNovaExchange Team\n\"\"\"\n\nReturn JSON exactly matching:\n{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"<id>\",\n      \"confidence\": <float in [0,1]>,\n      \"justification\": \"<one sentence>\"\n    }\n    // ... one entry per cluster ...\n  ],\n  \"overall_confidence\": <weighted average, float in [0,1]>,\n  \"escalate\": <true if overall_confidence < threshold else false>,\n  \"reasoning\": \"<one paragraph summary>\"\n}\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "format": "json"
+  },
+  "response": {
+    "raw": {
+      "model": "gpt-oss:120b",
+      "created_at": "2026-05-11T19:38:13.312089402Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"fee_clarity\",\n      \"confidence\": 0.96,\n      \"justification\": \"All fees (0.25% transaction, 0.10% withdrawal) are stated clearly and noted as having no hidden charges.\"\n    },\n    {\n      \"cluster_id\": \"risk_balance\",\n      \"confidence\": 0.94,\n      \"justification\": \"The text warns that cryptoassets are highly volatile and the whole investment can be lost, giving a balanced view of risk.\"\n    },\n    {\n      \"cluster_id\": \"language_accessibility\",\n      \"confidence\": 0.93,\n      \"justification\": \"The language is plain and jargon\u2011free, suitable for newcomers without requiring specialist knowledge.\"\n    },\n    {\n      \"cluster_id\": \"presentation_fairness\",\n      \"confidence\": 0.95,\n      \"justification\": \"The promotion presents no misleading comparisons or cherry\u2011picked data, offering a fair overall picture.\"\n    }\n  ],\n  \"overall_confidence\": 0.95,\n  \"escalate\": false,\n  \"reasoning\": \"The promotion consistently discloses fees transparently, provides clear risk warnings, uses accessible language, and avoids misleading or selective performance claims, meeting the fair, clear and not misleading principle with high confidence.\"\n}",
+        "thinking": "We need to evaluate each cluster.\n\nWe have promotion text: It includes a volatility warning, risk statement: \"cryptoassets are highly volatile and you could lose the entire amount you invest.\" Good. It states they're for newcomers with limited experience. It discloses fees: 0.25% transaction fee and 0.10% withdrawal fee; \"no hidden charges\". That's transparent; not buried. So fee clarity positive.\n\nRisk balance: It mentions volatility and loss of entire amount, balanced view; not just upside. So positive.\n\nLanguage accessibility: language is plain, seems understandable, no jargon, though terms like \"transaction fee\", \"withdrawal fee\", \"cooling\u2011off period\". Those are explained? Not fully explained but likely understandable to target audience. So positive.\n\nPresentation fairness: The promotion seems balanced, no misleading comparisons, no cherry-picked data. So positive.\n\nThus each cluster high confidence, maybe 0.95.\n\nWeight each 0.25. Weighted average = 0.95 (since all same). overall_confidence = 0.95. Threshold 0.6, so not escalate, false.\n\nProvide JSON with per_cluster entries.\n\nLet's assign confidence: fee_clarity 0.96, risk_balance 0.94, language_accessibility 0.93, presentation_fairness 0.95.\n\nOverall weighted avg = (0.96+0.94+0.93+0.95)/4 = 0.945. Let's say 0.95.\n\nProvide reasoning summary.\n\nNow produce JSON."
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 8078420894,
+      "prompt_eval_count": 832,
+      "eval_count": 602
+    },
+    "parsed": {
+      "per_cluster": [
+        {
+          "cluster_id": "fee_clarity",
+          "confidence": 0.96,
+          "justification": "All fees (0.25% transaction, 0.10% withdrawal) are stated clearly and noted as having no hidden charges."
+        },
+        {
+          "cluster_id": "risk_balance",
+          "confidence": 0.94,
+          "justification": "The text warns that cryptoassets are highly volatile and the whole investment can be lost, giving a balanced view of risk."
+        },
+        {
+          "cluster_id": "language_accessibility",
+          "confidence": 0.93,
+          "justification": "The language is plain and jargon\u2011free, suitable for newcomers without requiring specialist knowledge."
+        },
+        {
+          "cluster_id": "presentation_fairness",
+          "confidence": 0.95,
+          "justification": "The promotion presents no misleading comparisons or cherry\u2011picked data, offering a fair overall picture."
+        }
+      ],
+      "overall_confidence": 0.95,
+      "escalate": false,
+      "reasoning": "The promotion consistently discloses fees transparently, provides clear risk warnings, uses accessible language, and avoids misleading or selective performance claims, meeting the fair, clear and not misleading principle with high confidence."
+    }
+  }
+}

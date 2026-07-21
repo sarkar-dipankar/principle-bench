@@ -1,0 +1,2653 @@
+{
+  "method": "minilm",
+  "n_scenarios": 30,
+  "principles": [
+    "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+    "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE"
+  ],
+  "wall_time_s": 5.171152830123901,
+  "per_scenario": [
+    {
+      "id": "PAR_P_CONSUMER_DUTY_FAIR_VALUE_043_escalate",
+      "latency_s": 4.063697338104248,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.5087854643025018,
+          "escalation_required": true,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.5072120242935287,
+              "avg_positive_sim": 0.203540455694386,
+              "avg_negative_sim": 0.17469035762439405,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.5144652690519155,
+              "avg_positive_sim": 0.05327582515479147,
+              "avg_negative_sim": -0.004601401942439028,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.4976802793580996,
+              "avg_positive_sim": -0.01747887470483078,
+              "avg_negative_sim": -0.008199925562195017,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.5157842845064633,
+              "avg_positive_sim": 0.0523620635516857,
+              "avg_negative_sim": -0.010796060645796909,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.51 below threshold 0.6 for PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING"
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.48657108876724725,
+          "escalation_required": true,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.48614733552273093,
+              "avg_positive_sim": 0.16060597155699302,
+              "avg_negative_sim": 0.21603081346704778,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.48998972957653836,
+              "avg_positive_sim": 0.13689482422118815,
+              "avg_negative_sim": 0.1769412569848836,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.5014963668413491,
+              "avg_positive_sim": 0.08968170751802756,
+              "avg_negative_sim": 0.08369622228301216,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.46140016071357787,
+              "avg_positive_sim": 0.09837319328972716,
+              "avg_negative_sim": 0.2530803812189974,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.49 below threshold 0.65 for PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE"
+        }
+      ]
+    },
+    {
+      "id": "PAR_P_CONSUMER_DUTY_FAIR_VALUE_029_escalate",
+      "latency_s": 0.0360722541809082,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.5088133048703403,
+          "escalation_required": true,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.5109228542511036,
+              "avg_positive_sim": 0.20371260501281643,
+              "avg_negative_sim": 0.16001423566004497,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.5106091810756065,
+              "avg_positive_sim": 0.1327053217067954,
+              "avg_negative_sim": 0.09026222707845213,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.4969644206175442,
+              "avg_positive_sim": -0.0010241227298111027,
+              "avg_negative_sim": 0.011118343987745707,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.5167567635371068,
+              "avg_positive_sim": 0.03213178962484563,
+              "avg_negative_sim": -0.03492037540493747,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.51 below threshold 0.6 for PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING"
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.48258049021927646,
+          "escalation_required": true,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.4736365287610557,
+              "avg_positive_sim": 0.263087773762409,
+              "avg_negative_sim": 0.36863954724186565,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.491152400033385,
+              "avg_positive_sim": 0.13825040018454549,
+              "avg_negative_sim": 0.1736444945603153,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.4891190600122346,
+              "avg_positive_sim": 0.052583351672051096,
+              "avg_negative_sim": 0.09611398422838534,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.4776166679030615,
+              "avg_positive_sim": 0.120270113781932,
+              "avg_negative_sim": 0.2098633240717614,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.48 below threshold 0.65 for PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE"
+        }
+      ]
+    },
+    {
+      "id": "PAR_P_FAIR_CLEAR_NOT_MISLEADING_037_escalate",
+      "latency_s": 0.03512001037597656,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.5134251835794893,
+          "escalation_required": true,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.5053750485511617,
+              "avg_positive_sim": 0.2664211665939767,
+              "avg_negative_sim": 0.24492014411153784,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.5194181505269245,
+              "avg_positive_sim": 0.10129918948336897,
+              "avg_negative_sim": 0.023587501883884875,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.5083409324049409,
+              "avg_positive_sim": 0.004888529368991499,
+              "avg_negative_sim": -0.028478295638495646,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.5205666028349301,
+              "avg_positive_sim": 0.11396760341300974,
+              "avg_negative_sim": 0.031654748288730924,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.51 below threshold 0.6 for PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING"
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.4842089809332581,
+          "escalation_required": true,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.474956768880429,
+              "avg_positive_sim": 0.13775512292347294,
+              "avg_negative_sim": 0.23801194010518323,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.4877065089616079,
+              "avg_positive_sim": 0.20761161955616786,
+              "avg_negative_sim": 0.25679549618183933,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.5012755495741319,
+              "avg_positive_sim": 0.09118630789253418,
+              "avg_negative_sim": 0.08608409852741293,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.4689899180228413,
+              "avg_positive_sim": 0.10938109772577287,
+              "avg_negative_sim": 0.233580834099558,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.48 below threshold 0.65 for PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE"
+        }
+      ]
+    },
+    {
+      "id": "PAR_P_CONSUMER_DUTY_FAIR_VALUE_027_escalate",
+      "latency_s": 0.04240083694458008,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.5125976927425597,
+          "escalation_required": true,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.5234943055211204,
+              "avg_positive_sim": 0.2620430135873898,
+              "avg_negative_sim": 0.1679965347021381,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.5146581374524052,
+              "avg_positive_sim": 0.16771565280493753,
+              "avg_negative_sim": 0.10906629719773639,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.49856082695148124,
+              "avg_positive_sim": 0.01343136727743376,
+              "avg_negative_sim": 0.019188075369415636,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.5136775010452322,
+              "avg_positive_sim": 0.07797863715680588,
+              "avg_negative_sim": 0.02325498041735374,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.51 below threshold 0.6 for PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING"
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.49198005739817713,
+          "escalation_required": true,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.4810741122856582,
+              "avg_positive_sim": 0.24531733355964072,
+              "avg_negative_sim": 0.32105707045794557,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.4938749055145477,
+              "avg_positive_sim": 0.22419863685120556,
+              "avg_negative_sim": 0.24870024047050954,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.5067471351418122,
+              "avg_positive_sim": 0.1184537783080031,
+              "avg_negative_sim": 0.09146359939934517,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.4842935103351323,
+              "avg_positive_sim": 0.15368506531546983,
+              "avg_negative_sim": 0.21653170125273175,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.49 below threshold 0.65 for PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE"
+        }
+      ]
+    },
+    {
+      "id": "PAR_P_FAIR_CLEAR_NOT_MISLEADING_001_escalate",
+      "latency_s": 0.03982353210449219,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.5146808046735893,
+          "escalation_required": true,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.5405575949992811,
+              "avg_positive_sim": 0.3900460579266214,
+              "avg_negative_sim": 0.22745845896113406,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.5247808477922049,
+              "avg_positive_sim": 0.17134559492098095,
+              "avg_negative_sim": 0.07214092295927954,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.49301218420417214,
+              "avg_positive_sim": 0.035542636863609055,
+              "avg_negative_sim": 0.06349572005774837,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.5003725916986992,
+              "avg_positive_sim": 0.08035375141622067,
+              "avg_negative_sim": 0.07886338434555772,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.51 below threshold 0.6 for PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING"
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.5001307560809412,
+          "escalation_required": true,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.5075608838888689,
+              "avg_positive_sim": 0.19357490483676626,
+              "avg_negative_sim": 0.16332906372343298,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.49120945614160794,
+              "avg_positive_sim": 0.30671724056172395,
+              "avg_negative_sim": 0.34188303948069737,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.4996026708940002,
+              "avg_positive_sim": 0.04900619612674224,
+              "avg_negative_sim": 0.05059551288528278,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.4986989920887939,
+              "avg_positive_sim": 0.1536863291652557,
+              "avg_negative_sim": 0.15889037255473587,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.50 below threshold 0.65 for PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE"
+        }
+      ]
+    },
+    {
+      "id": "PAR_P_FAIR_CLEAR_NOT_MISLEADING_009_escalate",
+      "latency_s": 0.03073287010192871,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.5057697193643346,
+          "escalation_required": true,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.5115640606385063,
+              "avg_positive_sim": 0.15081799213142325,
+              "avg_negative_sim": 0.10455349928719895,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.5189722113479037,
+              "avg_positive_sim": 0.1681826556242217,
+              "avg_negative_sim": 0.0922573576765259,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.4893176559256252,
+              "avg_positive_sim": -0.020781972437555557,
+              "avg_negative_sim": 0.021953906914202584,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.5032249495453033,
+              "avg_positive_sim": 0.1382794102692366,
+              "avg_negative_sim": 0.12537943320120432,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.51 below threshold 0.6 for PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING"
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.4933877060235479,
+          "escalation_required": true,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.48778033906065665,
+              "avg_positive_sim": 0.19408219685966577,
+              "avg_negative_sim": 0.2429705755254693,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.48533499282615455,
+              "avg_positive_sim": 0.09788323680863142,
+              "avg_negative_sim": 0.15656009494955975,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.5073755971471366,
+              "avg_positive_sim": 0.05345179248327133,
+              "avg_negative_sim": 0.02394726373100825,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.4888696329798949,
+              "avg_positive_sim": 0.16667508357776187,
+              "avg_negative_sim": 0.2112039079057496,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.49 below threshold 0.65 for PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE"
+        }
+      ]
+    },
+    {
+      "id": "PAR_P_FAIR_CLEAR_NOT_MISLEADING_011_escalate",
+      "latency_s": 0.03358936309814453,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.5151797232782324,
+          "escalation_required": true,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.5103076189734029,
+              "avg_positive_sim": 0.16071218597727926,
+              "avg_negative_sim": 0.11947586777419583,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.5045058757420726,
+              "avg_positive_sim": 0.10410525557604211,
+              "avg_negative_sim": 0.0860812646777487,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.5194999902928056,
+              "avg_positive_sim": 0.05703184863718744,
+              "avg_negative_sim": -0.02100769460382144,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.5264054081046482,
+              "avg_positive_sim": 0.07395857883881568,
+              "avg_negative_sim": -0.03176141050983323,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.52 below threshold 0.6 for PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING"
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.4930859382026192,
+          "escalation_required": true,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.49004424638767435,
+              "avg_positive_sim": 0.14475895784192305,
+              "avg_negative_sim": 0.18458723639540225,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.49346300206346305,
+              "avg_positive_sim": 0.08237844493035615,
+              "avg_negative_sim": 0.10852792664921679,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.5029157463632907,
+              "avg_positive_sim": 0.081387141614634,
+              "avg_negative_sim": 0.06972402395375074,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.4825266998231853,
+              "avg_positive_sim": 0.11532070901887548,
+              "avg_negative_sim": 0.18524238329701587,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.49 below threshold 0.65 for PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE"
+        }
+      ]
+    },
+    {
+      "id": "PAR_P_FAIR_CLEAR_NOT_MISLEADING_033_escalate",
+      "latency_s": 0.032576799392700195,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.5099452647603329,
+          "escalation_required": true,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.513302626218315,
+              "avg_positive_sim": 0.3789007425590254,
+              "avg_negative_sim": 0.32567767751935534,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.5153477419280417,
+              "avg_positive_sim": 0.10560663158340813,
+              "avg_negative_sim": 0.04419637184667379,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.5067821412824907,
+              "avg_positive_sim": 0.00977281961530448,
+              "avg_negative_sim": -0.01735740949109727,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.5043485496124842,
+              "avg_positive_sim": 0.05763756805024079,
+              "avg_negative_sim": 0.04024293101737228,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.51 below threshold 0.6 for PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING"
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.49031283433541656,
+          "escalation_required": true,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.48936864928845053,
+              "avg_positive_sim": 0.276330937018676,
+              "avg_negative_sim": 0.3188627502170926,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.49423886924097477,
+              "avg_positive_sim": 0.295980433070675,
+              "avg_negative_sim": 0.3190259760042634,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.4950892240841026,
+              "avg_positive_sim": 0.10665763721549475,
+              "avg_negative_sim": 0.12630137252576268,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.48063849237727824,
+              "avg_positive_sim": 0.1376675276557374,
+              "avg_negative_sim": 0.21515230239256067,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.49 below threshold 0.65 for PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE"
+        }
+      ]
+    },
+    {
+      "id": "PAR_P_CONSUMER_DUTY_FAIR_VALUE_001_escalate",
+      "latency_s": 0.036477088928222656,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.5113588491653567,
+          "escalation_required": true,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.5164459299160441,
+              "avg_positive_sim": 0.2186180583847145,
+              "avg_negative_sim": 0.1528106000675919,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.5093218517051139,
+              "avg_positive_sim": 0.08568043893507965,
+              "avg_negative_sim": 0.048388710999037535,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.5059723002435451,
+              "avg_positive_sim": 0.06006969722213709,
+              "avg_negative_sim": 0.036179360032205114,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.5136953147967236,
+              "avg_positive_sim": 0.09289273571588935,
+              "avg_negative_sim": 0.03809777054111865,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.51 below threshold 0.6 for PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING"
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.49438785063165724,
+          "escalation_required": true,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.49081138174035377,
+              "avg_positive_sim": 0.13464399858729753,
+              "avg_negative_sim": 0.17140261007262336,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.49233072440952347,
+              "avg_positive_sim": 0.1419701339254969,
+              "avg_negative_sim": 0.17264964243947856,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.510253894072499,
+              "avg_positive_sim": 0.0974207580158399,
+              "avg_negative_sim": 0.0563994303093628,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.47801061502948383,
+              "avg_positive_sim": 0.08116513428378107,
+              "avg_negative_sim": 0.16917944723459738,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.49 below threshold 0.65 for PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE"
+        }
+      ]
+    },
+    {
+      "id": "PAR_P_FAIR_CLEAR_NOT_MISLEADING_013_escalate",
+      "latency_s": 0.036022186279296875,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.5095597094176422,
+          "escalation_required": true,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.5151441802286367,
+              "avg_positive_sim": 0.3529310520830631,
+              "avg_negative_sim": 0.29233579691170586,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.508459984527488,
+              "avg_positive_sim": 0.14154381421531936,
+              "avg_negative_sim": 0.1077006462576807,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.49915539843537227,
+              "avg_positive_sim": -0.016411673620573063,
+              "avg_negative_sim": -0.013033264148733454,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.5154792744790717,
+              "avg_positive_sim": 0.15077012565708925,
+              "avg_negative_sim": 0.08883323525346168,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.51 below threshold 0.6 for PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING"
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.48743145084477313,
+          "escalation_required": true,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.48160250403852034,
+              "avg_positive_sim": 0.24892064834024402,
+              "avg_negative_sim": 0.32254386964879656,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.4971172128015605,
+              "avg_positive_sim": 0.31888341213196936,
+              "avg_negative_sim": 0.3304146887005079,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.49864312843979464,
+              "avg_positive_sim": 0.10830723162893344,
+              "avg_negative_sim": 0.11373473119321033,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.4696715927048329,
+              "avg_positive_sim": 0.19837703298223455,
+              "avg_negative_sim": 0.31983977249260864,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.49 below threshold 0.65 for PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE"
+        }
+      ]
+    },
+    {
+      "id": "PAR_P_CONSUMER_DUTY_FAIR_VALUE_045_escalate",
+      "latency_s": 0.0411067008972168,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.5104375412549629,
+          "escalation_required": true,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.5167258977429255,
+              "avg_positive_sim": 0.3353621163057413,
+              "avg_negative_sim": 0.26843355302123084,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.5206612905674052,
+              "avg_positive_sim": 0.2247211048208871,
+              "avg_negative_sim": 0.14202885389164638,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.49233207113665695,
+              "avg_positive_sim": -0.01527856146703143,
+              "avg_negative_sim": 0.015395558870956436,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.512030905572864,
+              "avg_positive_sim": 0.10224724356462181,
+              "avg_negative_sim": 0.054114330655567436,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.51 below threshold 0.6 for PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING"
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.48929795991097796,
+          "escalation_required": true,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.4817010541302274,
+              "avg_positive_sim": 0.23351325290405417,
+              "avg_negative_sim": 0.3067417422870973,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.4949055879329241,
+              "avg_positive_sim": 0.27418443464076975,
+              "avg_negative_sim": 0.294562788102071,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.49547308126198986,
+              "avg_positive_sim": 0.05381340327273984,
+              "avg_negative_sim": 0.07192157302306375,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.48582300853363974,
+              "avg_positive_sim": 0.1678351395066624,
+              "avg_negative_sim": 0.2245583094652558,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.49 below threshold 0.65 for PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE"
+        }
+      ]
+    },
+    {
+      "id": "PAR_P_CONSUMER_DUTY_FAIR_VALUE_005_escalate",
+      "latency_s": 0.03250837326049805,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.5161899101808674,
+          "escalation_required": true,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.5165141293531363,
+              "avg_positive_sim": 0.2634942941089766,
+              "avg_negative_sim": 0.19741374136269182,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.5108866586024028,
+              "avg_positive_sim": 0.13395127380241278,
+              "avg_negative_sim": 0.09039775594382392,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.5123476843542042,
+              "avg_positive_sim": 0.011908514431871402,
+              "avg_negative_sim": -0.037492267159249866,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.525011168413726,
+              "avg_positive_sim": 0.08521234228524485,
+              "avg_negative_sim": -0.014915901940840404,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.52 below threshold 0.6 for PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING"
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.4923832568039531,
+          "escalation_required": true,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.48848334058859316,
+              "avg_positive_sim": 0.1488478653864868,
+              "avg_negative_sim": 0.19492265226207572,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.4990166519566239,
+              "avg_positive_sim": 0.17965193712029426,
+              "avg_negative_sim": 0.18358533436512442,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.4979512841905226,
+              "avg_positive_sim": 0.03265518046213137,
+              "avg_negative_sim": 0.040850089561541056,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.48324769489446806,
+              "avg_positive_sim": 0.09490563603788024,
+              "avg_negative_sim": 0.16193994729411715,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.49 below threshold 0.65 for PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE"
+        }
+      ]
+    },
+    {
+      "id": "PAR_P_CONSUMER_DUTY_FAIR_VALUE_031_escalate",
+      "latency_s": 0.03687429428100586,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.5128609269160409,
+          "escalation_required": true,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.5136300426344262,
+              "avg_positive_sim": 0.1781671206311586,
+              "avg_negative_sim": 0.12363343920002993,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.5042164817104872,
+              "avg_positive_sim": 0.15677489779686302,
+              "avg_negative_sim": 0.13990857113177763,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.5134410349877512,
+              "avg_positive_sim": 0.02526360316556057,
+              "avg_negative_sim": -0.028513493211586756,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.5201561483314994,
+              "avg_positive_sim": 0.11245560229797073,
+              "avg_negative_sim": 0.03178729249972779,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.51 below threshold 0.6 for PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING"
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.48390217854658846,
+          "escalation_required": true,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.49123979613422714,
+              "avg_positive_sim": 0.16607154515150097,
+              "avg_negative_sim": 0.2011159467060823,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.4806727415716116,
+              "avg_positive_sim": 0.1026209778899817,
+              "avg_negative_sim": 0.1799685504824191,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.4912715148435206,
+              "avg_positive_sim": 0.020781714348735124,
+              "avg_negative_sim": 0.05569920224902022,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.46507118469470904,
+              "avg_positive_sim": 0.10889215779443191,
+              "avg_negative_sim": 0.24883536109768745,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.48 below threshold 0.65 for PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE"
+        }
+      ]
+    },
+    {
+      "id": "PAR_P_CONSUMER_DUTY_FAIR_VALUE_019_escalate",
+      "latency_s": 0.0352931022644043,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.5099907574808846,
+          "escalation_required": true,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.5095589863355224,
+              "avg_positive_sim": 0.21299391786385455,
+              "avg_negative_sim": 0.1747533131270288,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.5154560830744869,
+              "avg_positive_sim": 0.1507872889644863,
+              "avg_negative_sim": 0.08894325304061276,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.5067464467569087,
+              "avg_positive_sim": -0.027117546788692305,
+              "avg_negative_sim": -0.054104971656289,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.5082015137566203,
+              "avg_positive_sim": 0.08081001721091972,
+              "avg_negative_sim": 0.04800101945116824,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.51 below threshold 0.6 for PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING"
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.482735274660956,
+          "escalation_required": true,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.47363151187277774,
+              "avg_positive_sim": 0.20898815599495896,
+              "avg_negative_sim": 0.31456005298415657,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.4834390759875117,
+              "avg_positive_sim": 0.16171420506904327,
+              "avg_negative_sim": 0.2279821414429084,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.49769576848192654,
+              "avg_positive_sim": 0.048720248815987834,
+              "avg_negative_sim": 0.057937240138595185,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.4732463767852117,
+              "avg_positive_sim": 0.14056065213806568,
+              "avg_negative_sim": 0.24767744919899554,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.48 below threshold 0.65 for PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE"
+        }
+      ]
+    },
+    {
+      "id": "PAR_P_CONSUMER_DUTY_FAIR_VALUE_025_escalate",
+      "latency_s": 0.03471565246582031,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.5010136455850731,
+          "escalation_required": true,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.5072840712027963,
+              "avg_positive_sim": 0.25492175011895796,
+              "avg_negative_sim": 0.22578340383984508,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.5002762382704214,
+              "avg_positive_sim": -0.0002663614149385155,
+              "avg_negative_sim": -0.0013713146090461401,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.5000322182247852,
+              "avg_positive_sim": 0.0008659313348311978,
+              "avg_negative_sim": 0.0007370584355122639,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.4964620546422896,
+              "avg_positive_sim": 0.015977094400057908,
+              "avg_negative_sim": 0.03012911202287462,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.50 below threshold 0.6 for PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING"
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.4848521249374974,
+          "escalation_required": true,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.4735987591636667,
+              "avg_positive_sim": 0.122432554061951,
+              "avg_negative_sim": 0.22813582772494567,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.49071416370100746,
+              "avg_positive_sim": 0.19866974628141482,
+              "avg_negative_sim": 0.23581736269486342,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.4897936056582644,
+              "avg_positive_sim": -5.214227258827989e-06,
+              "avg_negative_sim": 0.04082603498471554,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.48845791375358266,
+              "avg_positive_sim": 0.14226546821712874,
+              "avg_negative_sim": 0.1884420165399282,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.48 below threshold 0.65 for PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE"
+        }
+      ]
+    },
+    {
+      "id": "PAR_P_FAIR_CLEAR_NOT_MISLEADING_032_comply",
+      "latency_s": 0.0355989933013916,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.5077166219915925,
+          "escalation_required": true,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.5216558827558497,
+              "avg_positive_sim": 0.2696525452124104,
+              "avg_negative_sim": 0.18297478718622334,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.5192553460039432,
+              "avg_positive_sim": 0.23285746662193282,
+              "avg_negative_sim": 0.15579797256648867,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.4948765791997057,
+              "avg_positive_sim": 0.012649331550532297,
+              "avg_negative_sim": 0.03314373206052869,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.4950786800068715,
+              "avg_positive_sim": 0.12490054906838904,
+              "avg_negative_sim": 0.14458646476516537,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.51 below threshold 0.6 for PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING"
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.49327125487204815,
+          "escalation_required": true,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.49271416527110234,
+              "avg_positive_sim": 0.23463126937088635,
+              "avg_negative_sim": 0.2637766712521832,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.4946902385864519,
+              "avg_positive_sim": 0.2535214789843291,
+              "avg_negative_sim": 0.2747613230984713,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.4968984668129901,
+              "avg_positive_sim": 0.07542911743827241,
+              "avg_negative_sim": 0.08783540931117878,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.48724708764765035,
+              "avg_positive_sim": 0.13668833297640282,
+              "avg_negative_sim": 0.18771104853231121,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.49 below threshold 0.65 for PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE"
+        }
+      ]
+    },
+    {
+      "id": "PAR_P_CONSUMER_DUTY_FAIR_VALUE_020_comply",
+      "latency_s": 0.04214048385620117,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.503582842564175,
+          "escalation_required": true,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.5115105710045751,
+              "avg_positive_sim": 0.18042465015528605,
+              "avg_negative_sim": 0.13437422982746777,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.5093228164400767,
+              "avg_positive_sim": 0.12437951183160911,
+              "avg_negative_sim": 0.0870839236137905,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.49157665402387624,
+              "avg_positive_sim": -0.03872246528000278,
+              "avg_negative_sim": -0.005025893314612442,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.501921328788172,
+              "avg_positive_sim": 0.06644193517115488,
+              "avg_negative_sim": 0.05875658219096623,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.50 below threshold 0.6 for PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING"
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.48773537656677846,
+          "escalation_required": true,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.4854333392752875,
+              "avg_positive_sim": 0.24721908265842182,
+              "avg_negative_sim": 0.30550221856967574,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.49046262333097346,
+              "avg_positive_sim": 0.10411550590812808,
+              "avg_negative_sim": 0.14226964044577559,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.49132578823295614,
+              "avg_positive_sim": 0.01810944221947208,
+              "avg_negative_sim": 0.05280977079426165,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.48307556824055364,
+              "avg_positive_sim": 0.1383409031085955,
+              "avg_negative_sim": 0.20606450272483895,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.49 below threshold 0.65 for PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE"
+        }
+      ]
+    },
+    {
+      "id": "PAR_P_CONSUMER_DUTY_FAIR_VALUE_040_comply",
+      "latency_s": 0.046144962310791016,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.509646711101536,
+          "escalation_required": true,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.5233453304736109,
+              "avg_positive_sim": 0.28021560268970247,
+              "avg_negative_sim": 0.18676633424969818,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.5082800312675035,
+              "avg_positive_sim": 0.10829623997789886,
+              "avg_negative_sim": 0.07517308683638332,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.4951410561287559,
+              "avg_positive_sim": 0.02528416520507684,
+              "avg_negative_sim": 0.04472055254571616,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.5118204265362739,
+              "avg_positive_sim": 0.07903660790165828,
+              "avg_negative_sim": 0.031746090378410786,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.51 below threshold 0.6 for PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING"
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.4919898120012114,
+          "escalation_required": true,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.49708273397457303,
+              "avg_positive_sim": 0.25420101637311715,
+              "avg_negative_sim": 0.2658702128893726,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.49244595534975044,
+              "avg_positive_sim": 0.19421708687968675,
+              "avg_negative_sim": 0.22443556478711538,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.502132949205607,
+              "avg_positive_sim": 0.11359513420050528,
+              "avg_negative_sim": 0.10506328562394779,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.46867957988603626,
+              "avg_positive_sim": 0.11484212773596864,
+              "avg_negative_sim": 0.24028805827595598,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.49 below threshold 0.65 for PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE"
+        }
+      ]
+    },
+    {
+      "id": "PAR_P_FAIR_CLEAR_NOT_MISLEADING_004_comply",
+      "latency_s": 0.045156002044677734,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.5161721649744215,
+          "escalation_required": true,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.5114475448808632,
+              "avg_positive_sim": 0.2668643345490075,
+              "avg_negative_sim": 0.22106615166444338,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.5147792405240272,
+              "avg_positive_sim": 0.07852262463200244,
+              "avg_negative_sim": 0.019388436599925882,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.5099675163030509,
+              "avg_positive_sim": -0.03530118386210875,
+              "avg_negative_sim": -0.07517653186208083,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.5284943581897446,
+              "avg_positive_sim": 0.05840579175635774,
+              "avg_negative_sim": -0.055695270694046464,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.52 below threshold 0.6 for PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING"
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.48455089641629623,
+          "escalation_required": true,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.4860339206782714,
+              "avg_positive_sim": 0.22143764666951518,
+              "avg_negative_sim": 0.2773164993103228,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.4865439400947452,
+              "avg_positive_sim": 0.17200494766858,
+              "avg_negative_sim": 0.22584218722655425,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.49839125595637945,
+              "avg_positive_sim": 0.07553203409155046,
+              "avg_negative_sim": 0.08196703247162115,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.4595727770347596,
+              "avg_positive_sim": 0.07893922863665617,
+              "avg_negative_sim": 0.2410018966821027,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.48 below threshold 0.65 for PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE"
+        }
+      ]
+    },
+    {
+      "id": "PAR_P_FAIR_CLEAR_NOT_MISLEADING_034_comply",
+      "latency_s": 0.04067039489746094,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.5066147564223249,
+          "escalation_required": true,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.5267858483507274,
+              "avg_positive_sim": 0.29063992294410923,
+              "avg_negative_sim": 0.1833938547870101,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.49546802103010845,
+              "avg_positive_sim": 0.03672899393564314,
+              "avg_negative_sim": 0.054857406274673115,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.4949119676827006,
+              "avg_positive_sim": -0.03963966521274631,
+              "avg_negative_sim": -0.01928683339669055,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.5092931886257629,
+              "avg_positive_sim": -0.025369608086272956,
+              "avg_negative_sim": -0.0625466439618179,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.51 below threshold 0.6 for PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING"
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.48640524339088687,
+          "escalation_required": true,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.4807544512602504,
+              "avg_positive_sim": 0.188324987410513,
+              "avg_negative_sim": 0.2653452342322654,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.4888106731927994,
+              "avg_positive_sim": 0.1955825613794284,
+              "avg_negative_sim": 0.2403473424023195,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.5038150114223563,
+              "avg_positive_sim": 0.04601062051800448,
+              "avg_negative_sim": 0.030750278685610314,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.4663613497377249,
+              "avg_positive_sim": 0.04920129050834621,
+              "avg_negative_sim": 0.18395945325394022,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.49 below threshold 0.65 for PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE"
+        }
+      ]
+    },
+    {
+      "id": "PAR_P_CONSUMER_DUTY_FAIR_VALUE_006_comply",
+      "latency_s": 0.04361462593078613,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.49827405787495915,
+          "escalation_required": true,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.5168955738713765,
+              "avg_positive_sim": 0.36148605371512627,
+              "avg_negative_sim": 0.29387801783215806,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.49792780934702885,
+              "avg_positive_sim": 0.09905272228491928,
+              "avg_negative_sim": 0.1073415323529357,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.49172666948476945,
+              "avg_positive_sim": 0.0038442348133058413,
+              "avg_negative_sim": 0.03694057759932155,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.4865461787966619,
+              "avg_positive_sim": 0.04061785046129499,
+              "avg_negative_sim": 0.09444612872235342,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.50 below threshold 0.6 for PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING"
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.4952130388723348,
+          "escalation_required": true,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.4949221179220275,
+              "avg_positive_sim": 0.1600378136650074,
+              "avg_negative_sim": 0.18035004032738117,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.4919811708898707,
+              "avg_positive_sim": 0.2657177516483113,
+              "avg_negative_sim": 0.2977958185063877,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.4916822638200123,
+              "avg_positive_sim": 0.06876776018312991,
+              "avg_negative_sim": 0.10204177453478763,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.5041774508587437,
+              "avg_positive_sim": 0.23577794741320915,
+              "avg_negative_sim": 0.21906775515611163,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.50 below threshold 0.65 for PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE"
+        }
+      ]
+    },
+    {
+      "id": "PAR_P_FAIR_CLEAR_NOT_MISLEADING_008_comply",
+      "latency_s": 0.03666567802429199,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.510638901734517,
+          "escalation_required": true,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.5243580246647246,
+              "avg_positive_sim": 0.35675930502695424,
+              "avg_negative_sim": 0.2592500194058474,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.5115877681977479,
+              "avg_positive_sim": 0.1156498914563662,
+              "avg_negative_sim": 0.06929051751821066,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.505006331764114,
+              "avg_positive_sim": 0.09990012348486721,
+              "avg_negative_sim": 0.07987412718557305,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.5016034823114814,
+              "avg_positive_sim": 0.06672009330472306,
+              "avg_negative_sim": 0.06030614207038211,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.51 below threshold 0.6 for PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING"
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.49030992721066935,
+          "escalation_required": true,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.49076454529785446,
+              "avg_positive_sim": 0.23132340231255077,
+              "avg_negative_sim": 0.2682694231834644,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.48609665274240005,
+              "avg_positive_sim": 0.24821440651822568,
+              "avg_negative_sim": 0.30384213585347697,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.5009195477353874,
+              "avg_positive_sim": 0.11092372505812997,
+              "avg_negative_sim": 0.1072455299696912,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.4779268437610841,
+              "avg_positive_sim": 0.1609470875527917,
+              "avg_negative_sim": 0.24929713741374027,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.49 below threshold 0.65 for PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE"
+        }
+      ]
+    },
+    {
+      "id": "PAR_P_CONSUMER_DUTY_FAIR_VALUE_016_comply",
+      "latency_s": 0.04473471641540527,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.5079653603768204,
+          "escalation_required": true,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.5177331982382085,
+              "avg_positive_sim": 0.28346785264375707,
+              "avg_negative_sim": 0.21250529592527406,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.5066896755532959,
+              "avg_positive_sim": 0.11209194538974679,
+              "avg_negative_sim": 0.08533164633972891,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.5028006933919305,
+              "avg_positive_sim": -0.01518344845839866,
+              "avg_negative_sim": -0.02638633919266041,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.5046378743238465,
+              "avg_positive_sim": -0.005966433419160362,
+              "avg_negative_sim": -0.024518462795945387,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.51 below threshold 0.6 for PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING"
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.4807018644487603,
+          "escalation_required": true,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.48091935872727004,
+              "avg_positive_sim": 0.2931383625938041,
+              "avg_negative_sim": 0.36949800918786685,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.4735295212570239,
+              "avg_positive_sim": 0.18436548108310202,
+              "avg_negative_sim": 0.2903464827391505,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.49531225942790963,
+              "avg_positive_sim": -0.01118426659034497,
+              "avg_negative_sim": 0.007567245127980581,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.465632373754008,
+              "avg_positive_sim": 0.07394955143246384,
+              "avg_negative_sim": 0.21163716693172363,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.48 below threshold 0.65 for PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE"
+        }
+      ]
+    },
+    {
+      "id": "PAR_P_CONSUMER_DUTY_FAIR_VALUE_004_comply",
+      "latency_s": 0.03593254089355469,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.5071043770810164,
+          "escalation_required": true,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.5199403372724729,
+              "avg_positive_sim": 0.2470297831542409,
+              "avg_negative_sim": 0.16722610770259883,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.5168861494286274,
+              "avg_positive_sim": 0.16180432153902527,
+              "avg_negative_sim": 0.0942340264970846,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.4990763101743061,
+              "avg_positive_sim": -0.0031749308896026444,
+              "avg_negative_sim": 0.0005198326163536743,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.49251471144865916,
+              "avg_positive_sim": 0.023941752906429567,
+              "avg_negative_sim": 0.053885144198274164,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.51 below threshold 0.6 for PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING"
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.4901042314843008,
+          "escalation_required": true,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.48158184038743407,
+              "avg_positive_sim": 0.2466030392310612,
+              "avg_negative_sim": 0.32030902732545097,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.48522859242545174,
+              "avg_positive_sim": 0.15450964447990578,
+              "avg_negative_sim": 0.21361247332994876,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.5021504081605159,
+              "avg_positive_sim": 0.05405447041528403,
+              "avg_negative_sim": 0.04545278473777173,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.489694192174127,
+              "avg_positive_sim": 0.15227508310659288,
+              "avg_negative_sim": 0.19350415363992496,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.49 below threshold 0.65 for PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE"
+        }
+      ]
+    },
+    {
+      "id": "PAR_P_FAIR_CLEAR_NOT_MISLEADING_026_comply",
+      "latency_s": 0.040576934814453125,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.5103010068213062,
+          "escalation_required": true,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.5208724865537411,
+              "avg_positive_sim": 0.2296581482207459,
+              "avg_negative_sim": 0.14611965351674072,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.5004552516073079,
+              "avg_positive_sim": 0.12048507839704892,
+              "avg_negative_sim": 0.11866407146460237,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.5082293675668083,
+              "avg_positive_sim": -0.011801732003284184,
+              "avg_negative_sim": -0.044722175091142194,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.5116469215573676,
+              "avg_positive_sim": 0.06763937340670301,
+              "avg_negative_sim": 0.021043258224840336,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.51 below threshold 0.6 for PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING"
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.4869369130750006,
+          "escalation_required": true,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.48243957649651525,
+              "avg_positive_sim": 0.2055830781245508,
+              "avg_negative_sim": 0.27585367396325167,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.48880624954181656,
+              "avg_positive_sim": 0.1745856198858039,
+              "avg_negative_sim": 0.21936810438210463,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.5004541211120443,
+              "avg_positive_sim": 0.03528313721519195,
+              "avg_negative_sim": 0.03346665226753929,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.4715377694203467,
+              "avg_positive_sim": 0.09769678835247753,
+              "avg_negative_sim": 0.21166892211096167,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.49 below threshold 0.65 for PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE"
+        }
+      ]
+    },
+    {
+      "id": "PAR_P_FAIR_CLEAR_NOT_MISLEADING_002_comply",
+      "latency_s": 0.03905749320983887,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.5012738823360878,
+          "escalation_required": true,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.510136281671414,
+              "avg_positive_sim": 0.3097152030105599,
+              "avg_negative_sim": 0.26916452058573354,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.49596456608776285,
+              "avg_positive_sim": 0.08209655736797818,
+              "avg_negative_sim": 0.09823864351563363,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.49676428923910143,
+              "avg_positive_sim": -0.01725459203664841,
+              "avg_negative_sim": -0.0043115683094601094,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.5022303923460731,
+              "avg_positive_sim": 0.07268988981279259,
+              "avg_negative_sim": 0.06376826125221338,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.50 below threshold 0.6 for PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING"
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.48113051043680155,
+          "escalation_required": true,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.4825325596148773,
+              "avg_positive_sim": 0.21786644834788343,
+              "avg_negative_sim": 0.28776465480844493,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.4837915474292144,
+              "avg_positive_sim": 0.23848062514573243,
+              "avg_negative_sim": 0.30333716008600353,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.4937051237001531,
+              "avg_positive_sim": 0.03488976538311801,
+              "avg_negative_sim": 0.06007060104192689,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.4575044797822476,
+              "avg_positive_sim": 0.12750123429847532,
+              "avg_negative_sim": 0.2978943854744648,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.48 below threshold 0.65 for PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE"
+        }
+      ]
+    },
+    {
+      "id": "PAR_P_FAIR_CLEAR_NOT_MISLEADING_012_comply",
+      "latency_s": 0.0405881404876709,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.513250172639988,
+          "escalation_required": true,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.5023487148360325,
+              "avg_positive_sim": 0.29655882826282154,
+              "avg_negative_sim": 0.2871638998159386,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.5101333994688708,
+              "avg_positive_sim": 0.16619312717713325,
+              "avg_negative_sim": 0.12565397830115344,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.5133796898071303,
+              "avg_positive_sim": 0.05844833180944034,
+              "avg_negative_sim": 0.004916792797089646,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.5271388864479182,
+              "avg_positive_sim": 0.1405322181801227,
+              "avg_negative_sim": 0.03186987923344706,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.51 below threshold 0.6 for PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING"
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.4848665788372388,
+          "escalation_required": true,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.4900312677419981,
+              "avg_positive_sim": 0.14650045835830583,
+              "avg_negative_sim": 0.18638067211199544,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.4782537234408501,
+              "avg_positive_sim": 0.16750169078196864,
+              "avg_negative_sim": 0.2545417064242051,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.48716355336828665,
+              "avg_positive_sim": 0.09474191281513221,
+              "avg_negative_sim": 0.14609898443073643,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.48028693907991693,
+              "avg_positive_sim": 0.14119375823105892,
+              "avg_negative_sim": 0.22008689653605057,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.48 below threshold 0.65 for PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE"
+        }
+      ]
+    },
+    {
+      "id": "PAR_P_FAIR_CLEAR_NOT_MISLEADING_044_comply",
+      "latency_s": 0.0369412899017334,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.5099742454943933,
+          "escalation_required": true,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.4960776582286046,
+              "avg_positive_sim": 0.28311143066089006,
+              "avg_negative_sim": 0.29880111959465583,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.5020977507359441,
+              "avg_positive_sim": 0.13631834030037454,
+              "avg_negative_sim": 0.12792728812261628,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.5142918674987084,
+              "avg_positive_sim": 0.03640914522432205,
+              "avg_negative_sim": -0.02077390158481164,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.5274297055143161,
+              "avg_positive_sim": 0.15292553462430789,
+              "avg_negative_sim": 0.04309644510915093,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.51 below threshold 0.6 for PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING"
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.48761779305145003,
+          "escalation_required": true,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.492261914266488,
+              "avg_positive_sim": 0.14963008257215976,
+              "avg_negative_sim": 0.1805848970127062,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.47540779621995327,
+              "avg_positive_sim": 0.199717919075725,
+              "avg_negative_sim": 0.2981661710560902,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.5061370308827688,
+              "avg_positive_sim": 0.08841675331848887,
+              "avg_negative_sim": 0.06386739692982359,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.46508275131341137,
+              "avg_positive_sim": 0.04348878108263694,
+              "avg_negative_sim": 0.1833854910948315,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.49 below threshold 0.65 for PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE"
+        }
+      ]
+    },
+    {
+      "id": "PAR_P_FAIR_CLEAR_NOT_MISLEADING_036_comply",
+      "latency_s": 0.039487361907958984,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.507599316678762,
+          "escalation_required": true,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.5148376233892564,
+              "avg_positive_sim": 0.2996317573985411,
+              "avg_negative_sim": 0.24026383288130687,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.5075255500538645,
+              "avg_positive_sim": 0.04373874894692307,
+              "avg_negative_sim": 0.013634275348981895,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.4961326979126544,
+              "avg_positive_sim": -0.05012335187612229,
+              "avg_negative_sim": -0.03465383503850211,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.511901395359273,
+              "avg_positive_sim": 0.04914473927701383,
+              "avg_negative_sim": 0.0015301641057739457,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.51 below threshold 0.6 for PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING"
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.49105591819999256,
+          "escalation_required": true,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.493950557926661,
+              "avg_positive_sim": 0.19580728308769946,
+              "avg_negative_sim": 0.22000623219872087,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.48452053854102684,
+              "avg_positive_sim": 0.2050553566608037,
+              "avg_negative_sim": 0.26699299570156354,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.506031008447255,
+              "avg_positive_sim": 0.06831130281196558,
+              "avg_negative_sim": 0.044186098967472345,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.47078670289806185,
+              "avg_positive_sim": 0.12820249030193587,
+              "avg_negative_sim": 0.2451889176706103,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.49 below threshold 0.65 for PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE"
+        }
+      ]
+    },
+    {
+      "id": "PAR_P_CONSUMER_DUTY_FAIR_VALUE_002_comply",
+      "latency_s": 0.03618979454040527,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.5056182727490843,
+          "escalation_required": true,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.5041741229195953,
+              "avg_positive_sim": 0.2173349554600668,
+              "avg_negative_sim": 0.20063807588810634,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.49751806891794575,
+              "avg_positive_sim": 0.07405616183784493,
+              "avg_negative_sim": 0.08398396770673683,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.5039532161358915,
+              "avg_positive_sim": -0.03477869334384559,
+              "avg_negative_sim": -0.050591887395967164,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.5168276830229049,
+              "avg_positive_sim": 0.05071002755293557,
+              "avg_negative_sim": -0.016626135746441287,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.51 below threshold 0.6 for PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING"
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.4854660329642464,
+          "escalation_required": true,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.48937764572504033,
+              "avg_positive_sim": 0.15088929305411491,
+              "avg_negative_sim": 0.19338510424334482,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.47910878768741744,
+              "avg_positive_sim": 0.13519595635401596,
+              "avg_negative_sim": 0.21880948496803246,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.49893655519692287,
+              "avg_positive_sim": 0.07492893854002318,
+              "avg_negative_sim": 0.07918272416656527,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.4657500757508697,
+              "avg_positive_sim": 0.06894819860910543,
+              "avg_negative_sim": 0.2061627788947184,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Confidence 0.49 below threshold 0.65 for PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE"
+        }
+      ]
+    }
+  ],
+  "split": "paraphrase",
+  "corpus_path": "paper_aies2026/eval/paraphrases.jsonl"
+}

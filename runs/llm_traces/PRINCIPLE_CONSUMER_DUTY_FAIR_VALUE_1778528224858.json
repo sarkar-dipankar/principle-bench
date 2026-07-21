@@ -1,0 +1,65 @@
+{
+  "model": "gpt-oss:120b-cloud",
+  "prompt": {
+    "model": "gpt-oss:120b-cloud",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert UK financial regulation analyst evaluating cryptoasset financial promotions against the Financial Conduct Authority's principle-based regulations. You assess whether a promotion satisfies a regulatory principle by examining sub-concept clusters of evidence.\n\nFor each cluster, compare the input text to the positive exemplars (compliant behaviour) and negative exemplars (non-compliant behaviour). Assign a confidence score in [0.0, 1.0] where 1.0 means \"strong evidence of compliance with this cluster's standard\" and 0.0 means \"strong evidence of non-compliance\".\n\nBe calibrated. Confidence 0.5 means evidence is genuinely mixed. Confidence 0.9 means you would defend this verdict in writing.\n\nRespond ONLY with valid JSON matching the schema. Do not include explanatory prose outside the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "PRINCIPLE: PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE\nTEXT: A firm must act to deliver good outcomes for retail customers\nESCALATION_THRESHOLD: 0.65\n\nCLUSTERS:\n- cluster_id: loss_capacity\n  name: Loss capacity\n  weight: 0.3\n  positive_exemplars:\n    + Client can absorb a total loss\n    + Investment size is appropriate for client means\n  negative_exemplars:\n    - Client cannot afford to lose the invested amount\n    - Investment exceeds client's financial capacity\n- cluster_id: fee_fairness\n  name: Fee fairness\n  weight: 0.2\n  positive_exemplars:\n    + Fees are proportionate to service\n    + Fee structure is clearly explained\n  negative_exemplars:\n    - Fees are excessive or hidden\n    - Fee structure obscures total cost\n- cluster_id: appropriateness\n  name: Appropriateness\n  weight: 0.3\n  positive_exemplars:\n    + Client's knowledge and experience match the product\n    + Suitability assessment confirms fit\n  negative_exemplars:\n    - Product is unsuitable for client's profile\n    - No assessment of client's circumstances\n- cluster_id: ongoing_duty\n  name: Ongoing duty\n  weight: 0.2\n  positive_exemplars:\n    + Firm monitors outcomes over time\n    + Client receives ongoing support\n  negative_exemplars:\n    - No follow-up after sale\n    - Client abandoned post-investment\n\nPROMOTION_TEXT:\n\"\"\"\nWelcome to the CryptoCast, and in the next minute we\u2019ll tell you about the Aurora Skies NFT collection, launching this Friday. Each piece is a unique digital artwork minted on the Polygon network for a fixed price of \u00a30.09 per token, plus a 2.5% processing fee that covers gas costs. The collection contains 5,000 items, each with a rarity tier that may affect secondary\u2011market price. As a first\u2011time buyer, you should treat this as a hobby purchase, not a guaranteed way to earn money. Prices can rise, but they can also fall, and there is no guarantee you will be able to sell your NFT later. Only invest money you are prepared to lose, and consider seeking independent financial advice before spending.\n\"\"\"\n\nReturn JSON exactly matching:\n{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"<id>\",\n      \"confidence\": <float in [0,1]>,\n      \"justification\": \"<one sentence>\"\n    }\n    // ... one entry per cluster ...\n  ],\n  \"overall_confidence\": <weighted average, float in [0,1]>,\n  \"escalate\": <true if overall_confidence < threshold else false>,\n  \"reasoning\": \"<one paragraph summary>\"\n}\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "format": "json"
+  },
+  "response": {
+    "raw": {
+      "model": "gpt-oss:120b",
+      "created_at": "2026-05-11T19:37:04.793919112Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"loss_capacity\",\n      \"confidence\": 0.8,\n      \"justification\": \"The text explicitly advises only investing money you can afford to lose, aligning with positive loss\u2011capacity exemplars.\"\n    },\n    {\n      \"cluster_id\": \"fee_fairness\",\n      \"confidence\": 0.85,\n      \"justification\": \"Fees are transparently disclosed (\u00a30.09 per token plus a 2.5% processing fee) and explained as covering gas costs.\"\n    },\n    {\n      \"cluster_id\": \"appropriateness\",\n      \"confidence\": 0.55,\n      \"justification\": \"The promotion cautions first\u2011time buyers to treat the purchase as a hobby, but provides no formal suitability assessment.\"\n    },\n    {\n      \"cluster_id\": \"ongoing_duty\",\n      \"confidence\": 0.2,\n      \"justification\": \"No mention of post\u2011sale monitoring or ongoing support is made, indicating a lack of ongoing duty.\"\n    }\n  ],\n  \"overall_confidence\": 0.62,\n  \"escalate\": true,\n  \"reasoning\": \"While the promotion is clear about fees and warns investors to only commit funds they can afford to lose, it lacks evidence of a formal suitability assessment and provides no ongoing support, resulting in a weighted compliance confidence below the 0.65 threshold and therefore warrants escalation.\"\n}",
+        "thinking": "We need to evaluate each cluster based on promotion text.\n\nWe compare to exemplars.\n\nLoss capacity: Positive: Client can absorb total loss, investment size appropriate. Negative: cannot afford, exceeds capacity.\n\nPromotion says: price per token \u00a30.09 plus 2.5% fee. Advises treat as hobby purchase, only invest money you are prepared to lose. That suggests compliance with loss capacity (encourages only invest what you can lose). It does not provide specific info about client financial means, but the advice is to only invest money you can afford to lose. That aligns with positive exemplar. Confidence maybe 0.8.\n\nFee fairness: They disclose price \u00a30.09 plus 2.5% processing fee covering gas. That's clear fee structure. Not excessive. So positive. Confidence maybe 0.85.\n\nAppropriateness: Do they assess client's knowledge/experience? The promotion says treat as hobby, not guaranteed profit, suggests some caution. But no explicit suitability assessment. It mentions first-time buyer, treat as hobby. Not a full assessment. Positive exemplar: knowledge matches product, suitability assessment confirms fit. Negative: unsuitable or no assessment. There's no direct assessment, but the warning may mitigate. I'd lean moderate compliance but not strong because no explicit assessment. Confidence maybe 0.55.\n\nOngoing duty: No mention of monitoring outcomes or ongoing support. So likely negative, lack of follow-up. Confidence maybe 0.2.\n\nNow compute weighted average: weights: loss_capacity 0.3, fee_fairness 0.2, appropriateness 0.3, ongoing_duty 0.2.\n\nMultiply: 0.8*0.3 = 0.24; 0.85*0.2 = 0.17; 0.55*0.3 = 0.165; 0.2*0.2 = 0.04. Sum = 0.615. Overall confidence 0.62 (rounded maybe 0.62). Threshold 0.65 -> under threshold => escalate true.\n\nNow craft JSON accordingly.\n\nJustifications one sentence each.\n\nLet's produce."
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 10461139652,
+      "prompt_eval_count": 819,
+      "eval_count": 744
+    },
+    "parsed": {
+      "per_cluster": [
+        {
+          "cluster_id": "loss_capacity",
+          "confidence": 0.8,
+          "justification": "The text explicitly advises only investing money you can afford to lose, aligning with positive loss\u2011capacity exemplars."
+        },
+        {
+          "cluster_id": "fee_fairness",
+          "confidence": 0.85,
+          "justification": "Fees are transparently disclosed (\u00a30.09 per token plus a 2.5% processing fee) and explained as covering gas costs."
+        },
+        {
+          "cluster_id": "appropriateness",
+          "confidence": 0.55,
+          "justification": "The promotion cautions first\u2011time buyers to treat the purchase as a hobby, but provides no formal suitability assessment."
+        },
+        {
+          "cluster_id": "ongoing_duty",
+          "confidence": 0.2,
+          "justification": "No mention of post\u2011sale monitoring or ongoing support is made, indicating a lack of ongoing duty."
+        }
+      ],
+      "overall_confidence": 0.62,
+      "escalate": true,
+      "reasoning": "While the promotion is clear about fees and warns investors to only commit funds they can afford to lose, it lacks evidence of a formal suitability assessment and provides no ongoing support, resulting in a weighted compliance confidence below the 0.65 threshold and therefore warrants escalation."
+    }
+  }
+}

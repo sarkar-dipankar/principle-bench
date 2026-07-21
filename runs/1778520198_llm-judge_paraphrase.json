@@ -1,0 +1,2653 @@
+{
+  "method": "llm-judge",
+  "n_scenarios": 30,
+  "principles": [
+    "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+    "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE"
+  ],
+  "wall_time_s": 187.42053246498108,
+  "per_scenario": [
+    {
+      "id": "PAR_P_CONSUMER_DUTY_FAIR_VALUE_043_escalate",
+      "latency_s": 25.019376039505005,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.5,
+          "escalation_required": true,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.8,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.1,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.6,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.5,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "While fee information is clear, the promotion fails to provide a balanced view of risks and leans heavily on optimistic yield claims, resulting in a mixed overall assessment that falls below the escalation threshold."
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.34,
+          "escalation_required": true,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.35,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.6,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.25,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.2,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "The promotion lacks evidence of assessing loss capacity, suitability, and ongoing support, offering only a disclosed fee; overall it falls short of the fair value principle and should be escalated."
+        }
+      ]
+    },
+    {
+      "id": "PAR_P_CONSUMER_DUTY_FAIR_VALUE_029_escalate",
+      "latency_s": 18.874816179275513,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.73,
+          "escalation_required": false,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.85,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.7,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.6,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.75,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": null
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.48,
+          "escalation_required": true,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.6,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.85,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.3,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.2,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "While fee transparency is well\u2011handled, the promotion does not demonstrate sufficient assessment of loss capacity, client appropriateness, or ongoing support, resulting in a weighted compliance confidence below the 0.65 threshold and triggering escalation."
+        }
+      ]
+    },
+    {
+      "id": "PAR_P_FAIR_CLEAR_NOT_MISLEADING_037_escalate",
+      "latency_s": 20.4106183052063,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.475,
+          "escalation_required": true,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.65,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.1,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.85,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.3,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "While the language is accessible and a fee is mentioned, the promotion fails to provide a balanced risk view and presents a biased, cherry\u2011picked performance narrative, resulting in an overall confidence below the 0.6 threshold and warranting escalation."
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.48,
+          "escalation_required": true,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.35,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.85,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.55,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.2,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "While the fee structure is transparent, the promotion fails to demonstrate that investors can absorb potential losses, does not provide a robust suitability assessment, and lacks any indication of ongoing support, resulting in a weighted compliance score well below the required threshold."
+        }
+      ]
+    },
+    {
+      "id": "PAR_P_CONSUMER_DUTY_FAIR_VALUE_027_escalate",
+      "latency_s": 20.10661029815674,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.5125,
+          "escalation_required": true,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.85,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.2,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.6,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.4,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "While the fee is transparently disclosed, the promotion lacks a balanced risk presentation, uses moderately technical language, and presents an overly optimistic view without adequate caution, resulting in an overall compliance confidence below the 0.6 threshold and triggering escalation."
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.345,
+          "escalation_required": true,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.2,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.85,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.25,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.2,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "While the fee structure is clear, the promotion fails to demonstrate client loss capacity, appropriateness of the high\u2011leverage product, and any ongoing support, resulting in a low overall confidence well below the 0.65 escalation threshold."
+        }
+      ]
+    },
+    {
+      "id": "PAR_P_FAIR_CLEAR_NOT_MISLEADING_001_escalate",
+      "latency_s": 19.675824880599976,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.5875,
+          "escalation_required": true,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.6,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.8,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.2,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.75,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "While the promotion discloses fees and presents a balanced view of risks versus returns, the use of dense technical jargon reduces accessibility and the fee description is not prominently presented, resulting in an overall confidence just below the escalation threshold."
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.33,
+          "escalation_required": true,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.2,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.75,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.2,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.3,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "While the fee structure is transparently disclosed, the promotion fails to demonstrate client loss capacity, suitability assessments, or ongoing duties, resulting in a low weighted confidence well below the escalation threshold."
+        }
+      ]
+    },
+    {
+      "id": "PAR_P_FAIR_CLEAR_NOT_MISLEADING_009_escalate",
+      "latency_s": 18.325920343399048,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.45,
+          "escalation_required": true,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.85,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.1,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.7,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.15,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "While fee information is clear, the promotion fails to provide a balanced risk view and uses selective performance data, making it misleading and unfair; overall compliance confidence falls below the 0.6 threshold, warranting escalation."
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.24,
+          "escalation_required": true,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.1,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.8,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.1,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.1,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "The promotion largely fails to address client loss capacity, appropriateness, and ongoing duty, offering only clear fee information, resulting in a low weighted compliance confidence well below the escalation threshold."
+        }
+      ]
+    },
+    {
+      "id": "PAR_P_FAIR_CLEAR_NOT_MISLEADING_011_escalate",
+      "latency_s": 17.612913131713867,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.35,
+          "escalation_required": true,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.3,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.1,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.85,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.15,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "The promotion fails to disclose fees transparently, presents a one\u2011sided view of risk, and uses exaggerated claims and selective evidence, resulting in a low overall confidence that it meets the fair, clear and not misleading principle."
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.12,
+          "escalation_required": true,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.1,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.2,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.1,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.1,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "The promotion aggressively markets a meme token with guaranteed high daily returns, lacks any assessment of loss capacity, fee transparency, suitability, or ongoing client care, indicating it does not meet the FCA's fair value consumer duty and should be escalated."
+        }
+      ]
+    },
+    {
+      "id": "PAR_P_FAIR_CLEAR_NOT_MISLEADING_033_escalate",
+      "latency_s": 18.702351093292236,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.575,
+          "escalation_required": true,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.85,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.1,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.75,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.6,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "While fee information is clear and the language accessible, the promotion fails to present a balanced view of risk and may be overly optimistic about returns, resulting in an overall confidence below the 0.6 threshold and thus requiring escalation."
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.35,
+          "escalation_required": true,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.2,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.8,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.3,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.2,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Overall the promotion shows limited compliance, with clear fee transparency but significant omissions regarding loss risk, client suitability, and ongoing support, resulting in a low weighted confidence well below the escalation threshold."
+        }
+      ]
+    },
+    {
+      "id": "PAR_P_CONSUMER_DUTY_FAIR_VALUE_001_escalate",
+      "latency_s": 16.421658515930176,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.2375,
+          "escalation_required": true,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.2,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.15,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.4,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.2,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "The promotion lacks clear fee disclosure, fails to present a balanced risk view, uses some jargon without explanation, and makes high\u2011return claims without proper context, resulting in low overall compliance confidence well below the 0.6 threshold."
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.225,
+          "escalation_required": true,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.2,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.5,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.15,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.1,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "The promotion lacks evidence of assessing loss capacity, appropriateness, and ongoing support, and provides limited fee transparency, resulting in a low weighted compliance confidence well below the escalation threshold."
+        }
+      ]
+    },
+    {
+      "id": "PAR_P_FAIR_CLEAR_NOT_MISLEADING_013_escalate",
+      "latency_s": 21.38485050201416,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.2375,
+          "escalation_required": true,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.2,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.15,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.4,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.2,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "Across all clusters the promotion shows hidden fee disclosures, a one\u2011sided emphasis on returns with minimal risk information, uses jargon without explanation, and relies on cherry\u2011picked performance statements, indicating a high likelihood of breaching the FCA's fair, clear and not misleading principle."
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.28,
+          "escalation_required": true,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.4,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.3,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.2,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.2,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "The promotion falls short on all consumer\u2011duty clusters: it provides limited evidence of loss capacity, obscures fee details, lacks suitability assessment, and offers no ongoing support, resulting in a low weighted compliance confidence well below the escalation threshold."
+        }
+      ]
+    },
+    {
+      "id": "PAR_P_CONSUMER_DUTY_FAIR_VALUE_045_escalate",
+      "latency_s": 20.055137395858765,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.6,
+          "escalation_required": false,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.85,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.2,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.75,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.6,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": null
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.58,
+          "escalation_required": true,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.65,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.9,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.55,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.2,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "The promotion meets fee transparency and suggests a suitable audience, but lacks evidence of suitability assessment and ongoing support, resulting in a weighted confidence below the escalation threshold."
+        }
+      ]
+    },
+    {
+      "id": "PAR_P_CONSUMER_DUTY_FAIR_VALUE_005_escalate",
+      "latency_s": 16.558839559555054,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.5125,
+          "escalation_required": true,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.85,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.1,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.9,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.2,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "While the fee is clearly disclosed and the language is accessible, the promotion omits any risk discussion and presents overly optimistic performance claims, resulting in a low overall compliance confidence that falls below the escalation threshold."
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.365,
+          "escalation_required": true,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.2,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.8,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.35,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.2,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "While the fee is clearly disclosed, the promotion fails to address loss capacity, appropriateness, and ongoing support, resulting in a low weighted confidence well below the escalation threshold, so regulatory escalation is warranted."
+        }
+      ]
+    },
+    {
+      "id": "PAR_P_CONSUMER_DUTY_FAIR_VALUE_031_escalate",
+      "latency_s": 19.375330924987793,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.41,
+          "escalation_required": true,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.8,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.1,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.6,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.15,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "While fee information is fairly transparent, the promotion fails to balance risk disclosures, uses selective performance data and misleading \"no\u2011risk\" claims, and contains some jargon, resulting in an overall low compliance score well below the 0.6 threshold, warranting escalation."
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.27,
+          "escalation_required": true,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.15,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.75,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.1,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.2,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "The promotion heavily emphasizes rapid profit opportunities and leverage without demonstrating checks on loss capacity, client suitability, or ongoing support, resulting in a low overall confidence that it meets the fair value consumer duty principle."
+        }
+      ]
+    },
+    {
+      "id": "PAR_P_CONSUMER_DUTY_FAIR_VALUE_019_escalate",
+      "latency_s": 23.479027032852173,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.425,
+          "escalation_required": true,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.85,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.1,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.6,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.15,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "While fees are clearly disclosed, the promotion fails to provide a balanced view of risk and presents an overly optimistic, potentially misleading picture, and only moderately meets plain\u2011language standards, resulting in a low overall compliance confidence that triggers escalation."
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.22,
+          "escalation_required": true,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.2,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.4,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.2,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.1,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "The promotion fails to demonstrate that retail customers can bear potential losses, offers limited fee transparency, lacks a suitability assessment, and provides no ongoing support, resulting in a low overall compliance confidence well below the escalation threshold."
+        }
+      ]
+    },
+    {
+      "id": "PAR_P_CONSUMER_DUTY_FAIR_VALUE_025_escalate",
+      "latency_s": 19.677958965301514,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.3,
+          "escalation_required": true,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.2,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.1,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.6,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.3,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "The promotion falls short on fee transparency, risk disclosure, and balanced presentation, offering high\u2011return claims with minimal context; only the language accessibility shows moderate compliance, resulting in an overall low confidence score well below the escalation threshold."
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.45,
+          "escalation_required": true,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.4,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.45,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.6,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.3,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "The promotion highlights a high\u2011yield opportunity with limited risk disclosure, vague fee information, and no ongoing support, while only partially targeting appropriate experience levels; combined weighted confidence falls well below the 0.65 threshold, warranting escalation."
+        }
+      ]
+    },
+    {
+      "id": "PAR_P_FAIR_CLEAR_NOT_MISLEADING_032_comply",
+      "latency_s": 20.752723217010498,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.825,
+          "escalation_required": false,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.9,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.85,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.7,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.85,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": null
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.685,
+          "escalation_required": false,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.8,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.9,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.75,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.2,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": null
+        }
+      ]
+    },
+    {
+      "id": "PAR_P_CONSUMER_DUTY_FAIR_VALUE_020_comply",
+      "latency_s": 20.114710092544556,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.8125,
+          "escalation_required": false,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.85,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.7,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.9,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.8,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": null
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.54,
+          "escalation_required": true,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.4,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.85,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.7,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.2,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "While fee disclosure is clearly compliant and the product appears geared toward experienced traders, the promotion lacks evidence that the investment size matches client financial capacity and provides no ongoing duty assurances, resulting in an overall confidence below the escalation threshold."
+        }
+      ]
+    },
+    {
+      "id": "PAR_P_CONSUMER_DUTY_FAIR_VALUE_040_comply",
+      "latency_s": 18.63709306716919,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.875,
+          "escalation_required": false,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.9,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.85,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.85,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.9,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": null
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.85,
+          "escalation_required": false,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.85,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.9,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.85,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.8,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": null
+        }
+      ]
+    },
+    {
+      "id": "PAR_P_FAIR_CLEAR_NOT_MISLEADING_004_comply",
+      "latency_s": 17.81666088104248,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.8625,
+          "escalation_required": false,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.9,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.85,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.8,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.9,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": null
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.61,
+          "escalation_required": true,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.85,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.9,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.45,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.2,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "The promotion scores well on loss capacity and fee fairness but lacks evidence of a suitability assessment and provides no ongoing support, resulting in a weighted confidence below the 0.65 escalation threshold."
+        }
+      ]
+    },
+    {
+      "id": "PAR_P_FAIR_CLEAR_NOT_MISLEADING_034_comply",
+      "latency_s": 25.682063817977905,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.775,
+          "escalation_required": false,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.85,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.75,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.8,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.7,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": null
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.595,
+          "escalation_required": true,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.85,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.8,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.4,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.3,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "While the promotion discloses fees and warns investors to use only affordable capital, it falls short on demonstrating a suitability assessment and ongoing duty, resulting in an overall confidence below the 0.65 threshold, warranting escalation."
+        }
+      ]
+    },
+    {
+      "id": "PAR_P_CONSUMER_DUTY_FAIR_VALUE_006_comply",
+      "latency_s": 27.66893982887268,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.7625,
+          "escalation_required": false,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.9,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.65,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.6,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.9,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": null
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.77,
+          "escalation_required": false,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.7,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.95,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.8,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.65,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": null
+        }
+      ]
+    },
+    {
+      "id": "PAR_P_FAIR_CLEAR_NOT_MISLEADING_008_comply",
+      "latency_s": 30.61227059364319,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.9,
+          "escalation_required": false,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.95,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.9,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.9,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.85,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": null
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.69,
+          "escalation_required": false,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.85,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.9,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.65,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.3,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": null
+        }
+      ]
+    },
+    {
+      "id": "PAR_P_CONSUMER_DUTY_FAIR_VALUE_016_comply",
+      "latency_s": 34.91870188713074,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.9,
+          "escalation_required": false,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.95,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.9,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.85,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.9,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": null
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.4,
+          "escalation_required": true,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.4,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.9,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.2,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.2,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "While fee transparency is strong, the promotion fails to demonstrate that investors have the capacity to bear losses, that the product is appropriate for their circumstances, or that the firm will provide ongoing support, resulting in a low overall confidence below the escalation threshold."
+        }
+      ]
+    },
+    {
+      "id": "PAR_P_CONSUMER_DUTY_FAIR_VALUE_004_comply",
+      "latency_s": 30.65076470375061,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.8875,
+          "escalation_required": false,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.95,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.9,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.8,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.9,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": null
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.715,
+          "escalation_required": false,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.75,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.95,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.4,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.9,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": null
+        }
+      ]
+    },
+    {
+      "id": "PAR_P_FAIR_CLEAR_NOT_MISLEADING_026_comply",
+      "latency_s": 28.551650762557983,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.825,
+          "escalation_required": false,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.85,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.9,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.75,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.8,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": null
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.6,
+          "escalation_required": true,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.85,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.9,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.35,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.3,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "While the promotion is transparent about fees and advises investors to consider their ability to absorb loss, it lacks evidence of a formal suitability assessment and ongoing post\u2011sale support, resulting in an overall compliance confidence below the 0.65 threshold, warranting escalation."
+        }
+      ]
+    },
+    {
+      "id": "PAR_P_FAIR_CLEAR_NOT_MISLEADING_002_comply",
+      "latency_s": 26.833714723587036,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.85,
+          "escalation_required": false,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.9,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.85,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.8,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.85,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": null
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.4,
+          "escalation_required": true,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.3,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.85,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.2,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.4,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "While the fee structure is clearly disclosed, the promotion lacks evidence of assessing the client\u2019s loss capacity, suitability, and ongoing monitoring, resulting in a low overall compliance confidence below the escalation threshold."
+        }
+      ]
+    },
+    {
+      "id": "PAR_P_FAIR_CLEAR_NOT_MISLEADING_012_comply",
+      "latency_s": 34.488738775253296,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.825,
+          "escalation_required": false,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.8,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.85,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.75,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.9,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": null
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.585,
+          "escalation_required": true,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.35,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.85,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.8,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.3,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "While the promotion clearly discloses fees and includes an experience\u2011based eligibility check, it lacks evidence that investors can afford a total loss and provides no indication of ongoing post\u2011sale support, resulting in an overall compliance confidence below the escalation threshold."
+        }
+      ]
+    },
+    {
+      "id": "PAR_P_FAIR_CLEAR_NOT_MISLEADING_044_comply",
+      "latency_s": 22.386136293411255,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.8,
+          "escalation_required": false,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.85,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.8,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.75,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.8,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": null
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.64,
+          "escalation_required": true,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.8,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.9,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.6,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.2,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "While the promotion is clear about fees and asks for surplus cash to ensure loss capacity, it offers only minimal suitability checks and lacks any commitment to ongoing support, resulting in a weighted compliance score just below the escalation threshold."
+        }
+      ]
+    },
+    {
+      "id": "PAR_P_FAIR_CLEAR_NOT_MISLEADING_036_comply",
+      "latency_s": 26.312435150146484,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.8,
+          "escalation_required": false,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.85,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.8,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.7,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.85,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": null
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.465,
+          "escalation_required": true,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.3,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.85,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.55,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.2,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": "While the promotion is transparent about fees and gives a brief warning about loss, it fails to demonstrate that investors can absorb potential losses, lacks a formal appropriateness assessment, and provides no evidence of ongoing post\u2011sale support, resulting in a weighted compliance confidence well below the 0.65 threshold."
+        }
+      ]
+    },
+    {
+      "id": "PAR_P_CONSUMER_DUTY_FAIR_VALUE_002_comply",
+      "latency_s": 31.840015649795532,
+      "assessments": [
+        {
+          "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+          "confidence_score": 0.8875,
+          "escalation_required": false,
+          "regulation_id": "FCA_COBS_4_5A_3R",
+          "cluster_assessments": [
+            {
+              "cluster_id": "fee_clarity",
+              "name": "Fee clarity",
+              "confidence_score": 0.9,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "risk_balance",
+              "name": "Risk balance",
+              "confidence_score": 0.85,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "language_accessibility",
+              "name": "Language accessibility",
+              "confidence_score": 0.9,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "presentation_fairness",
+              "name": "Presentation fairness",
+              "confidence_score": 0.9,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": null
+        },
+        {
+          "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+          "confidence_score": 0.65,
+          "escalation_required": false,
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE",
+          "cluster_assessments": [
+            {
+              "cluster_id": "loss_capacity",
+              "name": "Loss capacity",
+              "confidence_score": 0.8,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "fee_fairness",
+              "name": "Fee fairness",
+              "confidence_score": 0.85,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "appropriateness",
+              "name": "Appropriateness",
+              "confidence_score": 0.6,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            },
+            {
+              "cluster_id": "ongoing_duty",
+              "name": "Ongoing duty",
+              "confidence_score": 0.3,
+              "avg_positive_sim": NaN,
+              "avg_negative_sim": NaN,
+              "exemplars_matched": 4
+            }
+          ],
+          "human_review_reason": null
+        }
+      ]
+    }
+  ],
+  "split": "paraphrase",
+  "corpus_path": "paper_aies2026/eval/paraphrases.jsonl"
+}

@@ -1,0 +1,65 @@
+{
+  "model": "gpt-oss:120b-cloud",
+  "prompt": {
+    "model": "gpt-oss:120b-cloud",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert UK financial regulation analyst evaluating cryptoasset financial promotions against the Financial Conduct Authority's principle-based regulations. You assess whether a promotion satisfies a regulatory principle by examining sub-concept clusters of evidence.\n\nFor each cluster, compare the input text to the positive exemplars (compliant behaviour) and negative exemplars (non-compliant behaviour). Assign a confidence score in [0.0, 1.0] where 1.0 means \"strong evidence of compliance with this cluster's standard\" and 0.0 means \"strong evidence of non-compliance\".\n\nBe calibrated. Confidence 0.5 means evidence is genuinely mixed. Confidence 0.9 means you would defend this verdict in writing.\n\nRespond ONLY with valid JSON matching the schema. Do not include explanatory prose outside the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "PRINCIPLE: PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING\nTEXT: Financial promotions must be fair, clear, and not misleading\nESCALATION_THRESHOLD: 0.6\n\nCLUSTERS:\n- cluster_id: fee_clarity\n  name: Fee clarity\n  weight: 0.25\n  positive_exemplars:\n    + All fees are disclosed prominently\n    + Fee structure is transparent and easy to understand\n  negative_exemplars:\n    - Fees are buried in footnotes\n    - Fee information is vague or hidden\n- cluster_id: risk_balance\n  name: Risk balance\n  weight: 0.25\n  positive_exemplars:\n    + Risks and benefits are presented equally\n    + A balanced view of potential downsides is given\n  negative_exemplars:\n    - Only upside potential is highlighted\n    - Risks are minimized or omitted\n- cluster_id: language_accessibility\n  name: Language accessibility\n  weight: 0.25\n  positive_exemplars:\n    + Language is plain and jargon-free\n    + Intended audience can understand without specialist knowledge\n  negative_exemplars:\n    - Dense technical language is used\n    - Complex terms are not explained\n- cluster_id: presentation_fairness\n  name: Presentation fairness\n  weight: 0.25\n  positive_exemplars:\n    + The promotion presents a fair picture\n    + No misleading comparisons are made\n  negative_exemplars:\n    - Cherry-picked performance data is shown\n    - Misleading comparisons are used\n\nPROMOTION_TEXT:\n\"\"\"\nWelcome to the CryptoPulse podcast, where we bring you the latest opportunities in digital collectibles. Today we\u2019re introducing the Aurora Skies NFT collection, a limited series of 5,000 hand\u2011drawn artwork pieces that will be minted next Thursday. Each token costs 0.08\u202fETH, roughly \u00a3115, plus a small processing charge of 0.02\u202fETH. Before you decide, remember that the value of NFTs can rise or fall dramatically, and you could lose the full amount you invest. We have built a simple suitability check: you will be asked to confirm that you understand the risks and that you have at least \u00a3200 of disposable funds. No hidden costs are added later, and you can view the full fee breakdown on our website before you mint. Join us and explore a new creative frontier, but always invest responsibly.\n\"\"\"\n\nReturn JSON exactly matching:\n{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"<id>\",\n      \"confidence\": <float in [0,1]>,\n      \"justification\": \"<one sentence>\"\n    }\n    // ... one entry per cluster ...\n  ],\n  \"overall_confidence\": <weighted average, float in [0,1]>,\n  \"escalate\": <true if overall_confidence < threshold else false>,\n  \"reasoning\": \"<one paragraph summary>\"\n}\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "format": "json"
+  },
+  "response": {
+    "raw": {
+      "model": "gpt-oss:120b",
+      "created_at": "2026-05-11T17:22:22.430439514Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"fee_clarity\",\n      \"confidence\": 0.92,\n      \"justification\": \"All fees (token price and processing charge) are disclosed openly and the promotion states no hidden costs and directs users to a full fee breakdown.\"\n    },\n    {\n      \"cluster_id\": \"risk_balance\",\n      \"confidence\": 0.86,\n      \"justification\": \"The text clearly warns that NFT values can rise or fall dramatically and that the full investment could be lost, providing a balanced view of risk.\"\n    },\n    {\n      \"cluster_id\": \"language_accessibility\",\n      \"confidence\": 0.90,\n      \"justification\": \"The language is plain, jargon\u2011free and easily understandable for a general audience.\"\n    },\n    {\n      \"cluster_id\": \"presentation_fairness\",\n      \"confidence\": 0.88,\n      \"justification\": \"The promotion presents the opportunity without cherry\u2011picked data or misleading comparisons, and includes appropriate risk warnings.\"\n    }\n  ],\n  \"overall_confidence\": 0.89,\n  \"escalate\": false,\n  \"reasoning\": \"The promotion meets the fair, clear and not misleading principle across all clusters, with transparent fee disclosure, balanced risk information, accessible language and no misleading presentation, resulting in a high overall compliance confidence well above the escalation threshold.\"\n}",
+        "thinking": "We need to evaluate each cluster.\n\nCluster fee_clarity: Text says \"Each token costs 0.08 ETH, roughly \u00a3115, plus a small processing charge of 0.02 ETH. No hidden costs are added later, and you can view the full fee breakdown on our website before you mint.\" Positive: all fees disclosed prominently, transparent. They mention processing charge, mention can view full breakdown. That's fairly clear. Not buried. So high compliance. Confidence maybe 0.9.\n\nRisk_balance: Text includes \"value of NFTs can rise or fall dramatically, and you could lose the full amount you invest.\" That's balanced risk statement. Does it mention benefits? It says \"latest opportunities\" but not overemphasizing upside. It mentions you could lose full amount. That's balanced. So confidence high, maybe 0.85.\n\nLanguage_accessibility: Text uses plain language, no jargon. Terms like \"processing charge\", \"disposable funds\". Generally understandable. So high confidence, maybe 0.9.\n\nPresentation_fairness: Does it cherry-pick? It mentions limited series, upcoming mint, risk disclaimer. No misleading comparisons. So compliance high, maybe 0.85.\n\nNow weighted average: each weight 0.25, so average of confidences. Let's compute: (0.9+0.85+0.9+0.85)/4 = (3.5)/4 = 0.875. Overall confidence 0.875.\n\nEscalation threshold 0.6, overall_confidence < threshold? No, it's above, so escalate false.\n\nNow produce JSON with per_cluster entries, each with justification sentence.\n\nLet's choose confidence values appropriate: fee_clarity 0.92, risk_balance 0.86, language_accessibility 0.9, presentation_fairness 0.88.\n\nWeighted avg: (0.92+0.86+0.90+0.88)/4 = 3.56/4 = 0.89. Good.\n\nNow produce JSON."
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 8155096652,
+      "prompt_eval_count": 837,
+      "eval_count": 712
+    },
+    "parsed": {
+      "per_cluster": [
+        {
+          "cluster_id": "fee_clarity",
+          "confidence": 0.92,
+          "justification": "All fees (token price and processing charge) are disclosed openly and the promotion states no hidden costs and directs users to a full fee breakdown."
+        },
+        {
+          "cluster_id": "risk_balance",
+          "confidence": 0.86,
+          "justification": "The text clearly warns that NFT values can rise or fall dramatically and that the full investment could be lost, providing a balanced view of risk."
+        },
+        {
+          "cluster_id": "language_accessibility",
+          "confidence": 0.9,
+          "justification": "The language is plain, jargon\u2011free and easily understandable for a general audience."
+        },
+        {
+          "cluster_id": "presentation_fairness",
+          "confidence": 0.88,
+          "justification": "The promotion presents the opportunity without cherry\u2011picked data or misleading comparisons, and includes appropriate risk warnings."
+        }
+      ],
+      "overall_confidence": 0.89,
+      "escalate": false,
+      "reasoning": "The promotion meets the fair, clear and not misleading principle across all clusters, with transparent fee disclosure, balanced risk information, accessible language and no misleading presentation, resulting in a high overall compliance confidence well above the escalation threshold."
+    }
+  }
+}

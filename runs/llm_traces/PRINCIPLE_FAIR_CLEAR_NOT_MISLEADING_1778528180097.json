@@ -1,0 +1,65 @@
+{
+  "model": "gpt-oss:120b-cloud",
+  "prompt": {
+    "model": "gpt-oss:120b-cloud",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert UK financial regulation analyst evaluating cryptoasset financial promotions against the Financial Conduct Authority's principle-based regulations. You assess whether a promotion satisfies a regulatory principle by examining sub-concept clusters of evidence.\n\nFor each cluster, compare the input text to the positive exemplars (compliant behaviour) and negative exemplars (non-compliant behaviour). Assign a confidence score in [0.0, 1.0] where 1.0 means \"strong evidence of compliance with this cluster's standard\" and 0.0 means \"strong evidence of non-compliance\".\n\nBe calibrated. Confidence 0.5 means evidence is genuinely mixed. Confidence 0.9 means you would defend this verdict in writing.\n\nRespond ONLY with valid JSON matching the schema. Do not include explanatory prose outside the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "PRINCIPLE: PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING\nTEXT: Financial promotions must be fair, clear, and not misleading\nESCALATION_THRESHOLD: 0.6\n\nCLUSTERS:\n- cluster_id: fee_clarity\n  name: Fee clarity\n  weight: 0.25\n  positive_exemplars:\n    + All fees are disclosed prominently\n    + Fee structure is transparent and easy to understand\n  negative_exemplars:\n    - Fees are buried in footnotes\n    - Fee information is vague or hidden\n- cluster_id: risk_balance\n  name: Risk balance\n  weight: 0.25\n  positive_exemplars:\n    + Risks and benefits are presented equally\n    + A balanced view of potential downsides is given\n  negative_exemplars:\n    - Only upside potential is highlighted\n    - Risks are minimized or omitted\n- cluster_id: language_accessibility\n  name: Language accessibility\n  weight: 0.25\n  positive_exemplars:\n    + Language is plain and jargon-free\n    + Intended audience can understand without specialist knowledge\n  negative_exemplars:\n    - Dense technical language is used\n    - Complex terms are not explained\n- cluster_id: presentation_fairness\n  name: Presentation fairness\n  weight: 0.25\n  positive_exemplars:\n    + The promotion presents a fair picture\n    + No misleading comparisons are made\n  negative_exemplars:\n    - Cherry-picked performance data is shown\n    - Misleading comparisons are used\n\nPROMOTION_TEXT:\n\"\"\"\nSubject: Introducing NebulaX \u2013 a mid\u2011cap alt\u2011coin now trading on Orion Exchange\n\nDear investor,\n\nNebulaX has been available on Orion Exchange since March\u202f2022. In the last year its price climbed from \u00a30.45 to \u00a30.78, representing a 73\u202f% gain. Our service charges a straightforward 0.15\u202f% commission on each transaction and a \u00a35 flat withdrawal fee. The complete charge schedule is posted on our website for review before you place an order.\n\nNebulaX functions as a utility token within its own ecosystem, facilitating payments and providing staking incentives. Like any digital asset, its value may decline as well as increase, and market dynamics can shift rapidly. Please only allocate funds you can afford to lose and assess how this exposure fits your overall investment strategy. Further information is available on our risk notice page.\n\nKind regards,\nThe Orion Exchange Team\n\"\"\"\n\nReturn JSON exactly matching:\n{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"<id>\",\n      \"confidence\": <float in [0,1]>,\n      \"justification\": \"<one sentence>\"\n    }\n    // ... one entry per cluster ...\n  ],\n  \"overall_confidence\": <weighted average, float in [0,1]>,\n  \"escalate\": <true if overall_confidence < threshold else false>,\n  \"reasoning\": \"<one paragraph summary>\"\n}\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "format": "json"
+  },
+  "response": {
+    "raw": {
+      "model": "gpt-oss:120b",
+      "created_at": "2026-05-11T19:36:20.017904443Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"fee_clarity\",\n      \"confidence\": 0.85,\n      \"justification\": \"Fees are clearly disclosed in the body of the promotion and reference a full schedule on the website.\"\n    },\n    {\n      \"cluster_id\": \"risk_balance\",\n      \"confidence\": 0.9,\n      \"justification\": \"Both upside and downside risks are mentioned, with advice to only invest what can be afforded to lose.\"\n    },\n    {\n      \"cluster_id\": \"language_accessibility\",\n      \"confidence\": 0.8,\n      \"justification\": \"The language is largely plain, with only minimal technical terms that are explained in context.\"\n    },\n    {\n      \"cluster_id\": \"presentation_fairness\",\n      \"confidence\": 0.75,\n      \"justification\": \"Performance data is presented alongside risk warnings without misleading comparisons.\"\n    }\n  ],\n  \"overall_confidence\": 0.825,\n  \"escalate\": false,\n  \"reasoning\": \"The promotion provides transparent fee information, a balanced view of risks and rewards, uses understandable language, and avoids misleading presentation, leading to a high confidence of compliance with the fair, clear and not misleading principle.\"\n}",
+        "thinking": "We need assess each cluster with confidence of compliance. Provide justification one sentence.\n\nGiven text:\n\n- fee_clarity: they disclose commission 0.15% and \u00a35 flat withdrawal fee. \"The complete charge schedule is posted on our website for review before you place an order.\" That's good, fees disclosed prominently? It might be okay but we don't see if prominent in promotion; they are disclosed in text, not buried. So positive. Confidence maybe 0.85.\n\n- risk_balance: they mention value may decline, market dynamics shift, allocate funds you can afford to lose, assess overall strategy, risk notice page. Balanced view includes downside. So compliance. Confidence 0.9.\n\n- language_accessibility: language is relatively plain, some terms like \"utility token\", \"staking incentives\" maybe some jargon but generally understandable to investor audience. Likely compliant. Confidence 0.8.\n\n- presentation_fairness: they give performance 73% gain, but not cherry-picked? They mention last year performance, no misleading comparisons. Could be a bit selective but they also include risk disclaimer. Probably compliant. Confidence 0.75.\n\nNow weighted average: weights equal 0.25 each.\n\nCompute: (0.85+0.9+0.8+0.75)/4 = 3.3/4 = 0.825.\n\nOverall confidence 0.825.\n\nEscalation threshold 0.6; overall > threshold so escalate false.\n\nProvide JSON accordingly.\n\n"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 6802547127,
+      "prompt_eval_count": 850,
+      "eval_count": 571
+    },
+    "parsed": {
+      "per_cluster": [
+        {
+          "cluster_id": "fee_clarity",
+          "confidence": 0.85,
+          "justification": "Fees are clearly disclosed in the body of the promotion and reference a full schedule on the website."
+        },
+        {
+          "cluster_id": "risk_balance",
+          "confidence": 0.9,
+          "justification": "Both upside and downside risks are mentioned, with advice to only invest what can be afforded to lose."
+        },
+        {
+          "cluster_id": "language_accessibility",
+          "confidence": 0.8,
+          "justification": "The language is largely plain, with only minimal technical terms that are explained in context."
+        },
+        {
+          "cluster_id": "presentation_fairness",
+          "confidence": 0.75,
+          "justification": "Performance data is presented alongside risk warnings without misleading comparisons."
+        }
+      ],
+      "overall_confidence": 0.825,
+      "escalate": false,
+      "reasoning": "The promotion provides transparent fee information, a balanced view of risks and rewards, uses understandable language, and avoids misleading presentation, leading to a high confidence of compliance with the fair, clear and not misleading principle."
+    }
+  }
+}

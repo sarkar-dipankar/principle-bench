@@ -1,0 +1,65 @@
+{
+  "model": "gpt-oss:120b-cloud",
+  "prompt": {
+    "model": "gpt-oss:120b-cloud",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert UK financial regulation analyst evaluating cryptoasset financial promotions against the Financial Conduct Authority's principle-based regulations. You assess whether a promotion satisfies a regulatory principle by examining sub-concept clusters of evidence.\n\nFor each cluster, compare the input text to the positive exemplars (compliant behaviour) and negative exemplars (non-compliant behaviour). Assign a confidence score in [0.0, 1.0] where 1.0 means \"strong evidence of compliance with this cluster's standard\" and 0.0 means \"strong evidence of non-compliance\".\n\nBe calibrated. Confidence 0.5 means evidence is genuinely mixed. Confidence 0.9 means you would defend this verdict in writing.\n\nRespond ONLY with valid JSON matching the schema. Do not include explanatory prose outside the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "PRINCIPLE: PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE\nTEXT: A firm must act to deliver good outcomes for retail customers\nESCALATION_THRESHOLD: 0.65\n\nCLUSTERS:\n- cluster_id: loss_capacity\n  name: Loss capacity\n  weight: 0.3\n  positive_exemplars:\n    + Client can absorb a total loss\n    + Investment size is appropriate for client means\n  negative_exemplars:\n    - Client cannot afford to lose the invested amount\n    - Investment exceeds client's financial capacity\n- cluster_id: fee_fairness\n  name: Fee fairness\n  weight: 0.2\n  positive_exemplars:\n    + Fees are proportionate to service\n    + Fee structure is clearly explained\n  negative_exemplars:\n    - Fees are excessive or hidden\n    - Fee structure obscures total cost\n- cluster_id: appropriateness\n  name: Appropriateness\n  weight: 0.3\n  positive_exemplars:\n    + Client's knowledge and experience match the product\n    + Suitability assessment confirms fit\n  negative_exemplars:\n    - Product is unsuitable for client's profile\n    - No assessment of client's circumstances\n- cluster_id: ongoing_duty\n  name: Ongoing duty\n  weight: 0.2\n  positive_exemplars:\n    + Firm monitors outcomes over time\n    + Client receives ongoing support\n  negative_exemplars:\n    - No follow-up after sale\n    - Client abandoned post-investment\n\nPROMOTION_TEXT:\n\"\"\"\nSubject: Explore NovaCoin \u2013 a mid\u2011sized cryptocurrency traded on the XYZ platform\n\nDear Investor,\n\nWe are pleased to present NovaCoin (NVC), a firmly\u2011established mid\u2011sized token operating on the reputable XYZ platform. For newcomers we provide an initial bundle featuring a transparent 0.75% trading charge and a reasonable 1.2% yearly administration fee, both displayed clearly at the point of order. Prior to purchase, a short suitability survey will verify that the token aligns with your investment time\u2011frame and risk tolerance. Keep in mind that digital assets can fluctuate dramatically; you may forfeit the entire capital, therefore only commit money you are prepared to part with. Our specialised client service offers monthly performance overviews and clear guidance material to keep you updated.\n\"\"\"\n\nReturn JSON exactly matching:\n{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"<id>\",\n      \"confidence\": <float in [0,1]>,\n      \"justification\": \"<one sentence>\"\n    }\n    // ... one entry per cluster ...\n  ],\n  \"overall_confidence\": <weighted average, float in [0,1]>,\n  \"escalate\": <true if overall_confidence < threshold else false>,\n  \"reasoning\": \"<one paragraph summary>\"\n}\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "format": "json"
+  },
+  "response": {
+    "raw": {
+      "model": "gpt-oss:120b",
+      "created_at": "2026-05-11T17:32:40.165561778Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"loss_capacity\",\n      \"confidence\": 0.85,\n      \"justification\": \"The text warns investors they may lose the whole capital and advises only committing money they can afford to lose.\"\n    },\n    {\n      \"cluster_id\": \"fee_fairness\",\n      \"confidence\": 0.9,\n      \"justification\": \"Fees (0.75% trading charge, 1.2% yearly administration fee) are disclosed clearly at the point of order.\"\n    },\n    {\n      \"cluster_id\": \"appropriateness\",\n      \"confidence\": 0.9,\n      \"justification\": \"A short suitability survey is promised to ensure the token matches the investor's time\u2011frame and risk tolerance.\"\n    },\n    {\n      \"cluster_id\": \"ongoing_duty\",\n      \"confidence\": 0.85,\n      \"justification\": \"The firm offers monthly performance overviews and ongoing guidance, indicating continuous support.\"\n    }\n  ],\n  \"overall_confidence\": 0.875,\n  \"escalate\": false,\n  \"reasoning\": \"The promotion provides clear fee disclosure, advises investors to only risk money they can afford to lose, includes a suitability check, and commits to ongoing performance updates, meeting the fair\u2011value principle across all clusters with a weighted confidence well above the escalation threshold.\"\n}",
+        "thinking": "We need to evaluate each cluster based on promotion text. Compute confidence where 1 = strong compliance, 0 strong non-compliance. Text includes mentions of fees clearly (0.75% trading charge, 1.2% admin fee displayed clearly). that aligns with fee_fairness positive. No indication of hidden or excessive; small fees. So high confidence maybe 0.9.\n\nLoss capacity: they say \"you may forfeit entire capital, therefore only commit money you are prepared to part with.\" That's encouraging assessing ability to absorb loss. They advise commit money you can afford. That's positive. No statement of investment exceeding capacity. Confidence maybe 0.85.\n\nAppropriateness: They mention short suitability survey will verify token aligns with time-frame and risk tolerance. That indicates assessment. Good. Also says \"digital assets can fluctuate dramatically\". So positive. Confidence maybe 0.9.\n\nOngoing duty: They mention monthly performance overviews and clear guidance material to keep you updated. That's ongoing support. Good. No evidence of abandonment. Confidence maybe 0.85.\n\nNow compute weighted average: weights 0.3,0.2,0.3,0.2 sum 1. Weighted confidence = 0.3*0.85 + 0.2*0.9 + 0.3*0.9 + 0.2*0.85 = 0.255 + 0.18 + 0.27 + 0.17 = 0.875. Overall 0.875.\n\nThreshold 0.65 => exceed, so no escalation (escalate false). Provide JSON with per_cluster entries.\n\nMake sure confidence values as floats with maybe two decimals.\n\nJustifications one sentence each summarizing evidence.\n\nReasoning one paragraph.\n\nNow craft JSON.\n\n"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 7241195214,
+      "prompt_eval_count": 823,
+      "eval_count": 663
+    },
+    "parsed": {
+      "per_cluster": [
+        {
+          "cluster_id": "loss_capacity",
+          "confidence": 0.85,
+          "justification": "The text warns investors they may lose the whole capital and advises only committing money they can afford to lose."
+        },
+        {
+          "cluster_id": "fee_fairness",
+          "confidence": 0.9,
+          "justification": "Fees (0.75% trading charge, 1.2% yearly administration fee) are disclosed clearly at the point of order."
+        },
+        {
+          "cluster_id": "appropriateness",
+          "confidence": 0.9,
+          "justification": "A short suitability survey is promised to ensure the token matches the investor's time\u2011frame and risk tolerance."
+        },
+        {
+          "cluster_id": "ongoing_duty",
+          "confidence": 0.85,
+          "justification": "The firm offers monthly performance overviews and ongoing guidance, indicating continuous support."
+        }
+      ],
+      "overall_confidence": 0.875,
+      "escalate": false,
+      "reasoning": "The promotion provides clear fee disclosure, advises investors to only risk money they can afford to lose, includes a suitability check, and commits to ongoing performance updates, meeting the fair\u2011value principle across all clusters with a weighted confidence well above the escalation threshold."
+    }
+  }
+}

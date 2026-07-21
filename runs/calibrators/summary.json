@@ -1,0 +1,122 @@
+[
+  {
+    "method": "keyword",
+    "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+    "a": 2.8226863922597727,
+    "b": -1.7495665406080267,
+    "dev_n": 10,
+    "ece_before": 0.1278269305904773,
+    "ece_after": 0.0948241147543163,
+    "path": "paper_aies2026/runs/calibrators/platt_keyword_PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING.json"
+  },
+  {
+    "method": "keyword",
+    "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+    "a": 32.200476051763324,
+    "b": -15.562501136990207,
+    "dev_n": 10,
+    "ece_before": 0.23923367482506985,
+    "ece_after": 0.24635338929723244,
+    "path": "paper_aies2026/runs/calibrators/platt_keyword_PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE.json"
+  },
+  {
+    "method": "minilm",
+    "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+    "a": -773.4397586020069,
+    "b": 379.56444761778243,
+    "dev_n": 10,
+    "ece_before": 0.009705760076702541,
+    "ece_after": 0.1987033001411101,
+    "path": "paper_aies2026/runs/calibrators/platt_minilm_PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING.json"
+  },
+  {
+    "method": "minilm",
+    "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+    "a": 163.02396919457755,
+    "b": -83.2771139144378,
+    "dev_n": 10,
+    "ece_before": 0.08916093905895217,
+    "ece_after": 0.17413974730970228,
+    "path": "paper_aies2026/runs/calibrators/platt_minilm_PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE.json"
+  },
+  {
+    "method": "bge",
+    "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+    "a": -547.2454624987128,
+    "b": 276.0755333198237,
+    "dev_n": 10,
+    "ece_before": 0.2056252477997797,
+    "ece_after": 0.2610903451900215,
+    "path": "paper_aies2026/runs/calibrators/platt_bge_PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING.json"
+  },
+  {
+    "method": "bge",
+    "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+    "a": -57.7076533358009,
+    "b": 28.895461367846654,
+    "dev_n": 10,
+    "ece_before": 0.10200732078027797,
+    "ece_after": 0.10344550546526973,
+    "path": "paper_aies2026/runs/calibrators/platt_bge_PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE.json"
+  },
+  {
+    "method": "ollama-embed",
+    "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+    "a": -3354.585294077421,
+    "b": 1654.8208395473994,
+    "dev_n": 10,
+    "ece_before": 0.007723823256102436,
+    "ece_after": 0.00031330499609760754,
+    "path": "paper_aies2026/runs/calibrators/platt_ollama-embed_PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING.json"
+  },
+  {
+    "method": "ollama-embed",
+    "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+    "a": -889.0336726935479,
+    "b": 443.37088773541996,
+    "dev_n": 10,
+    "ece_before": 0.30288488268585384,
+    "ece_after": 0.25421252409091294,
+    "path": "paper_aies2026/runs/calibrators/platt_ollama-embed_PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE.json"
+  },
+  {
+    "method": "llm-judge",
+    "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+    "a": 979.7457361835684,
+    "b": -195.98862094636436,
+    "dev_n": 10,
+    "ece_before": 0.31375000000000003,
+    "ece_after": 1.1588051113342601e-05,
+    "path": "paper_aies2026/runs/calibrators/platt_llm-judge_PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING.json"
+  },
+  {
+    "method": "llm-judge",
+    "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+    "a": 960.4040057678299,
+    "b": -417.772084677063,
+    "dev_n": 9,
+    "ece_before": 0.23333333333333328,
+    "ece_after": 1.4989240094465117e-05,
+    "path": "paper_aies2026/runs/calibrators/platt_llm-judge_PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE.json"
+  },
+  {
+    "method": "cascade",
+    "principle_id": "PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING",
+    "a": 187.94692201783127,
+    "b": -47.33031313942043,
+    "dev_n": 9,
+    "ece_before": 0.29722222222222217,
+    "ece_after": 2.409510392320513e-07,
+    "path": "paper_aies2026/runs/calibrators/platt_cascade_PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING.json"
+  },
+  {
+    "method": "cascade",
+    "principle_id": "PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE",
+    "a": 128.3053057897774,
+    "b": -58.02505128947278,
+    "dev_n": 9,
+    "ece_before": 0.2872222222222222,
+    "ece_after": 1.209079019126591e-07,
+    "path": "paper_aies2026/runs/calibrators/platt_cascade_PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE.json"
+  }
+]

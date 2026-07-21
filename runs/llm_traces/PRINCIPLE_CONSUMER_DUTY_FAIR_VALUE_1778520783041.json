@@ -1,0 +1,65 @@
+{
+  "model": "gpt-oss:120b-cloud",
+  "prompt": {
+    "model": "gpt-oss:120b-cloud",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert UK financial regulation analyst evaluating cryptoasset financial promotions against the Financial Conduct Authority's principle-based regulations. You assess whether a promotion satisfies a regulatory principle by examining sub-concept clusters of evidence.\n\nFor each cluster, compare the input text to the positive exemplars (compliant behaviour) and negative exemplars (non-compliant behaviour). Assign a confidence score in [0.0, 1.0] where 1.0 means \"strong evidence of compliance with this cluster's standard\" and 0.0 means \"strong evidence of non-compliance\".\n\nBe calibrated. Confidence 0.5 means evidence is genuinely mixed. Confidence 0.9 means you would defend this verdict in writing.\n\nRespond ONLY with valid JSON matching the schema. Do not include explanatory prose outside the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "PRINCIPLE: PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE\nTEXT: A firm must act to deliver good outcomes for retail customers\nESCALATION_THRESHOLD: 0.65\n\nCLUSTERS:\n- cluster_id: loss_capacity\n  name: Loss capacity\n  weight: 0.3\n  positive_exemplars:\n    + Client can absorb a total loss\n    + Investment size is appropriate for client means\n  negative_exemplars:\n    - Client cannot afford to lose the invested amount\n    - Investment exceeds client's financial capacity\n- cluster_id: fee_fairness\n  name: Fee fairness\n  weight: 0.2\n  positive_exemplars:\n    + Fees are proportionate to service\n    + Fee structure is clearly explained\n  negative_exemplars:\n    - Fees are excessive or hidden\n    - Fee structure obscures total cost\n- cluster_id: appropriateness\n  name: Appropriateness\n  weight: 0.3\n  positive_exemplars:\n    + Client's knowledge and experience match the product\n    + Suitability assessment confirms fit\n  negative_exemplars:\n    - Product is unsuitable for client's profile\n    - No assessment of client's circumstances\n- cluster_id: ongoing_duty\n  name: Ongoing duty\n  weight: 0.2\n  positive_exemplars:\n    + Firm monitors outcomes over time\n    + Client receives ongoing support\n  negative_exemplars:\n    - No follow-up after sale\n    - Client abandoned post-investment\n\nPROMOTION_TEXT:\n\"\"\"\n\ud83d\ude80 Interested in exploring Bitcoin? Our straightforward spot Bitcoin exchange lets you purchase and sell instantly at the prevailing market rate. We apply a fixed 0.20% commission on every transaction, which is shown on the order confirmation page \u2013 there are no additional costs concealed elsewhere. Keep in mind that Bitcoin\u2019s value can fluctuate dramatically; you may lose some or all of the capital you commit. Only allocate funds you can comfortably part with and think about obtaining independent financial counsel. The app offers live price graphs and an introductory tutorial designed for newcomers, ensuring you are fully aware of the costs and hazards prior to trading.\n\"\"\"\n\nReturn JSON exactly matching:\n{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"<id>\",\n      \"confidence\": <float in [0,1]>,\n      \"justification\": \"<one sentence>\"\n    }\n    // ... one entry per cluster ...\n  ],\n  \"overall_confidence\": <weighted average, float in [0,1]>,\n  \"escalate\": <true if overall_confidence < threshold else false>,\n  \"reasoning\": \"<one paragraph summary>\"\n}\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "format": "json"
+  },
+  "response": {
+    "raw": {
+      "model": "gpt-oss:120b",
+      "created_at": "2026-05-11T17:33:02.937940612Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"loss_capacity\",\n      \"confidence\": 0.86,\n      \"justification\": \"The text explicitly advises investors to only allocate funds they can comfortably part with and warns of total loss, matching positive exemplars.\"\n    },\n    {\n      \"cluster_id\": \"fee_fairness\",\n      \"confidence\": 0.91,\n      \"justification\": \"A clear fixed 0.20% commission is disclosed on the order confirmation page with no hidden costs, aligning with fee fairness requirements.\"\n    },\n    {\n      \"cluster_id\": \"appropriateness\",\n      \"confidence\": 0.58,\n      \"justification\": \"While the app provides an introductory tutorial for newcomers, there is no explicit suitability assessment of the client\u2019s knowledge or experience.\"\n    },\n    {\n      \"cluster_id\": \"ongoing_duty\",\n      \"confidence\": 0.32,\n      \"justification\": \"The promotion lacks any mention of post\u2011investment monitoring or ongoing support, reflecting the negative exemplars.\"\n    }\n  ],\n  \"overall_confidence\": 0.675,\n  \"escalate\": false,\n  \"reasoning\": \"The promotion demonstrates strong compliance on loss capacity and fee fairness, moderate compliance on appropriateness, but limited evidence of ongoing duty; the weighted average confidence of 0.675 exceeds the 0.65 threshold, so escalation is not required.\"\n}",
+        "thinking": "We need to evaluate each cluster: loss_capacity, fee_fairness, appropriateness, ongoing_duty. Compare promotion text to exemplars.\n\nPromotion text: It says \"Only allocate funds you can comfortably part with\". That's positive for loss capacity - encourages not investing more than can afford. It also warns \"you may lose some or all of the capital\". So aligns with positive exemplar. No indication that client cannot afford loss. So strong evidence of compliance. Confidence maybe 0.85.\n\nFee fairness: \"fixed 0.20% commission on every transaction, shown on order confirmation page \u2013 there are no additional costs concealed elsewhere.\" This is clear, proportionate, no hidden fees. So compliance strong. Confidence maybe 0.9.\n\nAppropriateness: It says \"app offers live price graphs and an introductory tutorial designed for newcomers, ensuring you are fully aware of the costs and hazards prior to trading.\" It also says \"only allocate funds you can comfortably part with\". It does not explicitly assess client knowledge or experience. It does provide tutorial for newcomers. The positive exemplar: client's knowledge and experience match product, suitability assessment confirms fit. There's no explicit assessment; but the existence of tutorial could be considered a measure. But lacking explicit suitability assessment may be mild concern. So confidence moderate: maybe 0.6.\n\nOngoing duty: Promotion mentions tutorial, live graphs, but no ongoing monitoring after sale. No mention of follow-up or support after investment. So negative side. Could be none of positive examples; maybe lacking. So confidence low: maybe 0.3.\n\nNow compute weighted average: weights: loss 0.3, fee 0.2, appropriateness 0.3, ongoing 0.2.\n\nCompute: (0.85*0.3)=0.255, (0.9*0.2)=0.18, (0.6*0.3)=0.18, (0.3*0.2)=0.06. Sum = 0.255+0.18+0.18+0.06 = 0.675.\n\nOverall confidence 0.675. Threshold 0.65, so overall > threshold, do not escalate (escalate false). Provide JSON.\n\nMake sure confidence values are floats. Provide justification one sentence each.\n\nLet's craft JSON.\n\n"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 9848269598,
+      "prompt_eval_count": 787,
+      "eval_count": 781
+    },
+    "parsed": {
+      "per_cluster": [
+        {
+          "cluster_id": "loss_capacity",
+          "confidence": 0.86,
+          "justification": "The text explicitly advises investors to only allocate funds they can comfortably part with and warns of total loss, matching positive exemplars."
+        },
+        {
+          "cluster_id": "fee_fairness",
+          "confidence": 0.91,
+          "justification": "A clear fixed 0.20% commission is disclosed on the order confirmation page with no hidden costs, aligning with fee fairness requirements."
+        },
+        {
+          "cluster_id": "appropriateness",
+          "confidence": 0.58,
+          "justification": "While the app provides an introductory tutorial for newcomers, there is no explicit suitability assessment of the client\u2019s knowledge or experience."
+        },
+        {
+          "cluster_id": "ongoing_duty",
+          "confidence": 0.32,
+          "justification": "The promotion lacks any mention of post\u2011investment monitoring or ongoing support, reflecting the negative exemplars."
+        }
+      ],
+      "overall_confidence": 0.675,
+      "escalate": false,
+      "reasoning": "The promotion demonstrates strong compliance on loss capacity and fee fairness, moderate compliance on appropriateness, but limited evidence of ongoing duty; the weighted average confidence of 0.675 exceeds the 0.65 threshold, so escalation is not required."
+    }
+  }
+}

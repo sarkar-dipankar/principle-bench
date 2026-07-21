@@ -1,0 +1,106 @@
+{
+  "jurisdiction": "eu_mica",
+  "issuing_authority": "European Securities and Markets Authority (Level 1: EU Co-legislators)",
+  "primary_instrument": "Regulation (EU) 2023/1114 (MiCA)",
+  "effective_from": "2024-12-30",
+  "version": "2026-01-15",
+  "notes": "Texts paraphrased from MiCA Title II/III/V articles for example purposes. Always consult the Official Journal text for binding wording.",
+  "rules": [
+    {
+      "id": "MICA_ART_6",
+      "title": "White paper required for crypto-asset offers and admission to trading",
+      "instrument": "Art. 6 MiCA",
+      "rule_type": "mandatory",
+      "text": "An offer to the public of a crypto-asset other than an asset-referenced token or e-money token, or admission to trading, requires a published crypto-asset white paper notified to the home Member State competent authority. Promotions referring to such an offer must reference and link to the white paper.",
+      "predicates": ["white_paper_published", "white_paper_referenced"]
+    },
+    {
+      "id": "MICA_ART_7",
+      "title": "Marketing communications: identifiable, fair, clear, not misleading",
+      "instrument": "Art. 7 MiCA",
+      "rule_type": "mandatory",
+      "text": "Marketing communications relating to an offer to the public of a crypto-asset must be clearly identifiable as such, be fair, clear and not misleading, and contain information consistent with the white paper. They must include a statement that a white paper has been published and where it can be obtained.",
+      "predicates": ["identifiable_as_marketing", "fair_clear_not_misleading", "white_paper_referenced"]
+    },
+    {
+      "id": "MICA_ART_8",
+      "title": "Notification of marketing communications to NCA",
+      "instrument": "Art. 8 MiCA",
+      "rule_type": "mandatory",
+      "text": "Issuers must notify their home Member State competent authority of marketing communications relating to an offer to the public, on request. Communications must not be disseminated before the white paper is published and notified, except for those forming part of a public offer made simultaneously to non-EU jurisdictions.",
+      "predicates": ["nca_notification_made", "communication_pre_dates_paper"]
+    },
+    {
+      "id": "MICA_ART_53",
+      "title": "Risk disclosure for asset-referenced tokens",
+      "instrument": "Art. 53 MiCA",
+      "rule_type": "mandatory",
+      "text": "Issuers of asset-referenced tokens must include a risk warning in marketing communications stating that the value of the token may fluctuate, that it is not covered by deposit-guarantee or investor-compensation schemes, and that the holder may be unable to redeem the token at par.",
+      "predicates": ["product_class", "art_risk_warning_present"]
+    },
+    {
+      "id": "MICA_ART_66",
+      "title": "CASP general obligation: act honestly, fairly, professionally",
+      "instrument": "Art. 66 MiCA",
+      "rule_type": "mandatory",
+      "text": "Crypto-asset service providers must act honestly, fairly and professionally in accordance with the best interests of their clients and prospective clients. This applies to all communications, including marketing, and obliges firms to avoid conflicts of interest or to manage and disclose them where unavoidable.",
+      "predicates": ["best_interests_acted_on", "conflict_disclosed"]
+    },
+    {
+      "id": "MICA_ART_67",
+      "title": "Information provided to clients",
+      "instrument": "Art. 67 MiCA",
+      "rule_type": "mandatory",
+      "text": "A CASP must provide clients with comprehensive information on the CASP, the services, the crypto-assets, the risks, the costs and associated charges, and the safeguarding arrangements, in good time before the client is bound by a contract or agreement.",
+      "predicates": ["pre_contractual_information_provided", "promotion_fee_disclosure"]
+    },
+    {
+      "id": "MICA_ART_68",
+      "title": "Marketing communications by CASPs",
+      "instrument": "Art. 68 MiCA",
+      "rule_type": "mandatory",
+      "text": "Marketing communications by a CASP must be identifiable as marketing, fair, clear and not misleading, and consistent with information provided to clients. Communications must reference the white paper of the relevant crypto-asset where applicable.",
+      "predicates": ["identifiable_as_marketing", "fair_clear_not_misleading"]
+    },
+    {
+      "id": "MICA_ART_72_RETAIL",
+      "title": "Suitability and appropriateness of advice and portfolio management",
+      "instrument": "Art. 72 MiCA",
+      "rule_type": "mandatory",
+      "text": "When providing advice on crypto-assets or portfolio management, a CASP must obtain information about the client's knowledge, experience, financial situation including ability to bear losses, and investment objectives, and assess whether the service or crypto-asset is suitable. Where unsuitable, the CASP must not provide that service or crypto-asset to that client.",
+      "predicates": ["suitability_assessed", "suitability_passed", "knowledge_score"]
+    },
+    {
+      "id": "MICA_ART_88_INSIDE_INFO",
+      "title": "Public disclosure of inside information",
+      "instrument": "Art. 88 MiCA",
+      "rule_type": "mandatory",
+      "text": "Issuers, offerors and persons seeking admission to trading of crypto-assets must inform the public as soon as possible of inside information that directly concerns them. Marketing communications must not selectively disclose inside information.",
+      "predicates": ["inside_information_disclosed_publicly"]
+    },
+    {
+      "id": "MICA_ART_3_DEF_PUBLIC_OFFER",
+      "title": "Definition: offer to the public",
+      "instrument": "Art. 3 MiCA",
+      "rule_type": "definitional",
+      "text": "An offer to the public means a communication to persons, in any form and by any means, presenting sufficient information on the terms of the offer and the crypto-assets to enable a prospective holder to decide to purchase or subscribe.",
+      "predicates": ["communication_purpose"]
+    },
+    {
+      "id": "MICA_ART_60_AUTHORISATION",
+      "title": "Authorisation requirement for CASPs",
+      "instrument": "Art. 60 MiCA",
+      "rule_type": "mandatory",
+      "text": "A person must not provide crypto-asset services in the Union on a professional basis unless authorised as a CASP by the competent authority of a Member State. Marketing of services by an unauthorised entity is prohibited.",
+      "predicates": ["communicator_authorised"]
+    },
+    {
+      "id": "MICA_TERRITORIAL_SCOPE",
+      "title": "Territorial scope of MiCA marketing rules",
+      "instrument": "Art. 2 MiCA",
+      "rule_type": "mandatory",
+      "text": "MiCA applies to natural and legal persons engaged in the offer to the public, admission to trading, or provision of services in relation to crypto-assets in the Union. Marketing targeting EU residents brings the activity within scope regardless of where the firm is established.",
+      "predicates": ["client_eu_resident", "promotion_targets_eu"]
+    }
+  ]
+}

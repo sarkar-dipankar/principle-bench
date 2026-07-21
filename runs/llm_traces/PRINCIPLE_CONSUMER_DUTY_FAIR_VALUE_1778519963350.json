@@ -1,0 +1,65 @@
+{
+  "model": "gpt-oss:120b-cloud",
+  "prompt": {
+    "model": "gpt-oss:120b-cloud",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert UK financial regulation analyst evaluating cryptoasset financial promotions against the Financial Conduct Authority's principle-based regulations. You assess whether a promotion satisfies a regulatory principle by examining sub-concept clusters of evidence.\n\nFor each cluster, compare the input text to the positive exemplars (compliant behaviour) and negative exemplars (non-compliant behaviour). Assign a confidence score in [0.0, 1.0] where 1.0 means \"strong evidence of compliance with this cluster's standard\" and 0.0 means \"strong evidence of non-compliance\".\n\nBe calibrated. Confidence 0.5 means evidence is genuinely mixed. Confidence 0.9 means you would defend this verdict in writing.\n\nRespond ONLY with valid JSON matching the schema. Do not include explanatory prose outside the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "PRINCIPLE: PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE\nTEXT: A firm must act to deliver good outcomes for retail customers\nESCALATION_THRESHOLD: 0.65\n\nCLUSTERS:\n- cluster_id: loss_capacity\n  name: Loss capacity\n  weight: 0.3\n  positive_exemplars:\n    + Client can absorb a total loss\n    + Investment size is appropriate for client means\n  negative_exemplars:\n    - Client cannot afford to lose the invested amount\n    - Investment exceeds client's financial capacity\n- cluster_id: fee_fairness\n  name: Fee fairness\n  weight: 0.2\n  positive_exemplars:\n    + Fees are proportionate to service\n    + Fee structure is clearly explained\n  negative_exemplars:\n    - Fees are excessive or hidden\n    - Fee structure obscures total cost\n- cluster_id: appropriateness\n  name: Appropriateness\n  weight: 0.3\n  positive_exemplars:\n    + Client's knowledge and experience match the product\n    + Suitability assessment confirms fit\n  negative_exemplars:\n    - Product is unsuitable for client's profile\n    - No assessment of client's circumstances\n- cluster_id: ongoing_duty\n  name: Ongoing duty\n  weight: 0.2\n  positive_exemplars:\n    + Firm monitors outcomes over time\n    + Client receives ongoing support\n  negative_exemplars:\n    - No follow-up after sale\n    - Client abandoned post-investment\n\nPROMOTION_TEXT:\n\"\"\"\nWelcome to the Crypto Horizons podcast, I'm Alex, and today we\u2019re unveiling the Aurora Skies NFT collection \u2013 a limited series of 5,000 hand\u2011crafted digital artworks. Each piece can be minted for \u00a31,250, with a 2.5% platform fee that is added to the transaction cost and shown before you confirm. The mint will open on 15 June and close when all tokens are sold; there is no secondary\u2011market lock\u2011up, but you should expect price swings typical of emerging digital assets. Ownership does not confer any dividend or interest. If you decide to sell later, standard marketplace fees of 3% apply. Remember, investing in NFTs carries the risk of loss, and you should only allocate capital you can afford to lose. Join us and explore the creative side of crypto, but always consider your personal financial situation.\n\"\"\"\n\nReturn JSON exactly matching:\n{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"<id>\",\n      \"confidence\": <float in [0,1]>,\n      \"justification\": \"<one sentence>\"\n    }\n    // ... one entry per cluster ...\n  ],\n  \"overall_confidence\": <weighted average, float in [0,1]>,\n  \"escalate\": <true if overall_confidence < threshold else false>,\n  \"reasoning\": \"<one paragraph summary>\"\n}\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "format": "json"
+  },
+  "response": {
+    "raw": {
+      "model": "gpt-oss:120b",
+      "created_at": "2026-05-11T17:19:23.30922829Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"loss_capacity\",\n      \"confidence\": 0.85,\n      \"justification\": \"The promotion explicitly warns that investors should only allocate capital they can afford to lose, aligning with loss capacity exemplars.\"\n    },\n    {\n      \"cluster_id\": \"fee_fairness\",\n      \"confidence\": 0.8,\n      \"justification\": \"Fees (2.5% platform fee and 3% marketplace fee) are clearly disclosed before purchase, matching fee fairness exemplars.\"\n    },\n    {\n      \"cluster_id\": \"appropriateness\",\n      \"confidence\": 0.2,\n      \"justification\": \"No evidence of a suitability assessment or matching client knowledge to the NFT product, akin to negative exemplars.\"\n    },\n    {\n      \"cluster_id\": \"ongoing_duty\",\n      \"confidence\": 0.1,\n      \"justification\": \"The text provides no indication of post\u2011sale monitoring or ongoing support, reflecting negative exemplars.\"\n    }\n  ],\n  \"overall_confidence\": 0.495,\n  \"escalate\": true,\n  \"reasoning\": \"While the promotion adequately discloses fees and warns about loss risk, it lacks any suitability assessment and offers no ongoing support, resulting in a weighted compliance confidence below the 0.65 threshold, triggering escalation.\"\n}",
+        "thinking": "We need compute confidence per cluster based on promotion text vs exemplars.\n\nPromotion mentions: NFT mint price \u00a31,250, 2.5% platform fee shown before confirm. Mentions risk of loss, should only allocate capital you can afford to lose. That aligns with loss capacity positive. Also says fees proportionate, fee structure explained, 2.5% plus marketplace fee 3%. So fee fairness positive. Appropriateness: does it assess client knowledge? Not much, just generic risk disclaimer. No suitability assessment. Could be negative. Ongoing duty: no mention of monitoring outcomes or support after purchase. So negative.\n\nAssign confidences:\n\nloss_capacity: strong positive evidence, mention risk and only allocate you can afford to lose. Confidence maybe 0.85.\n\nfee_fairness: clear fee disclosure, proportionate maybe. Confidence 0.8.\n\nappropriateness: lacks assessment, generic. Negative evidence. Confidence low, maybe 0.2 (indicating compliance low). We need define confidence as evidence of compliance; low confidence indicates non-compliance. So 0.2.\n\nongoing_duty: no follow-up, negative. Confidence maybe 0.1.\n\nWeight sum = 0.3+0.2+0.3+0.2 =1. Weighted average = sum(conf*weight). Compute:\n\nloss 0.85*0.3 =0.255\nfee 0.8*0.2 =0.16\nappropriateness 0.2*0.3 =0.06\nongoing 0.1*0.2=0.02\nTotal =0.495\n\nOverall confidence 0.495.\n\nThreshold 0.65, so escalate true.\n\nNow produce JSON.\n\n"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 8917159649,
+      "prompt_eval_count": 838,
+      "eval_count": 654
+    },
+    "parsed": {
+      "per_cluster": [
+        {
+          "cluster_id": "loss_capacity",
+          "confidence": 0.85,
+          "justification": "The promotion explicitly warns that investors should only allocate capital they can afford to lose, aligning with loss capacity exemplars."
+        },
+        {
+          "cluster_id": "fee_fairness",
+          "confidence": 0.8,
+          "justification": "Fees (2.5% platform fee and 3% marketplace fee) are clearly disclosed before purchase, matching fee fairness exemplars."
+        },
+        {
+          "cluster_id": "appropriateness",
+          "confidence": 0.2,
+          "justification": "No evidence of a suitability assessment or matching client knowledge to the NFT product, akin to negative exemplars."
+        },
+        {
+          "cluster_id": "ongoing_duty",
+          "confidence": 0.1,
+          "justification": "The text provides no indication of post\u2011sale monitoring or ongoing support, reflecting negative exemplars."
+        }
+      ],
+      "overall_confidence": 0.495,
+      "escalate": true,
+      "reasoning": "While the promotion adequately discloses fees and warns about loss risk, it lacks any suitability assessment and offers no ongoing support, resulting in a weighted compliance confidence below the 0.65 threshold, triggering escalation."
+    }
+  }
+}

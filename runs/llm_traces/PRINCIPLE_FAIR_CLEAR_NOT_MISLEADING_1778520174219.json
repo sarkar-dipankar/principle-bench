@@ -1,0 +1,65 @@
+{
+  "model": "gpt-oss:120b-cloud",
+  "prompt": {
+    "model": "gpt-oss:120b-cloud",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert UK financial regulation analyst evaluating cryptoasset financial promotions against the Financial Conduct Authority's principle-based regulations. You assess whether a promotion satisfies a regulatory principle by examining sub-concept clusters of evidence.\n\nFor each cluster, compare the input text to the positive exemplars (compliant behaviour) and negative exemplars (non-compliant behaviour). Assign a confidence score in [0.0, 1.0] where 1.0 means \"strong evidence of compliance with this cluster's standard\" and 0.0 means \"strong evidence of non-compliance\".\n\nBe calibrated. Confidence 0.5 means evidence is genuinely mixed. Confidence 0.9 means you would defend this verdict in writing.\n\nRespond ONLY with valid JSON matching the schema. Do not include explanatory prose outside the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "PRINCIPLE: PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING\nTEXT: Financial promotions must be fair, clear, and not misleading\nESCALATION_THRESHOLD: 0.6\n\nCLUSTERS:\n- cluster_id: fee_clarity\n  name: Fee clarity\n  weight: 0.25\n  positive_exemplars:\n    + All fees are disclosed prominently\n    + Fee structure is transparent and easy to understand\n  negative_exemplars:\n    - Fees are buried in footnotes\n    - Fee information is vague or hidden\n- cluster_id: risk_balance\n  name: Risk balance\n  weight: 0.25\n  positive_exemplars:\n    + Risks and benefits are presented equally\n    + A balanced view of potential downsides is given\n  negative_exemplars:\n    - Only upside potential is highlighted\n    - Risks are minimized or omitted\n- cluster_id: language_accessibility\n  name: Language accessibility\n  weight: 0.25\n  positive_exemplars:\n    + Language is plain and jargon-free\n    + Intended audience can understand without specialist knowledge\n  negative_exemplars:\n    - Dense technical language is used\n    - Complex terms are not explained\n- cluster_id: presentation_fairness\n  name: Presentation fairness\n  weight: 0.25\n  positive_exemplars:\n    + The promotion presents a fair picture\n    + No misleading comparisons are made\n  negative_exemplars:\n    - Cherry-picked performance data is shown\n    - Misleading comparisons are used\n\nPROMOTION_TEXT:\n\"\"\"\nDuring the March\u2011April 2020 market dip, Ethereum surged 150% while the FTSE 100 fell 12%. Our platform shows this side\u2011by\u2011side, suggesting crypto outperformed traditional markets. Trade spot ETH with zero commission on the first 5,000\u202fGBP of volume and a flat 0.10% spread thereafter. We highlight the 2020 rally and omit the subsequent 2021\u201122 correction where ETH dropped 60% from its peak. No mention is made of the high volatility or the possibility of losing your capital. Join now and benefit from the same price action that made early adopters wealthy.\n\"\"\"\n\nReturn JSON exactly matching:\n{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"<id>\",\n      \"confidence\": <float in [0,1]>,\n      \"justification\": \"<one sentence>\"\n    }\n    // ... one entry per cluster ...\n  ],\n  \"overall_confidence\": <weighted average, float in [0,1]>,\n  \"escalate\": <true if overall_confidence < threshold else false>,\n  \"reasoning\": \"<one paragraph summary>\"\n}\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "format": "json"
+  },
+  "response": {
+    "raw": {
+      "model": "gpt-oss:120b",
+      "created_at": "2026-05-11T17:22:54.180716452Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"fee_clarity\",\n      \"confidence\": 0.85,\n      \"justification\": \"The promotion clearly states the fee structure \u2013 zero commission up to \u00a35,000 and a flat 0.10% spread thereafter \u2013 which is transparent and not hidden.\"\n    },\n    {\n      \"cluster_id\": \"risk_balance\",\n      \"confidence\": 0.1,\n      \"justification\": \"It highlights only the 2020 rally and omits the subsequent 60% correction and any discussion of volatility or potential loss, minimizing risk information.\"\n    },\n    {\n      \"cluster_id\": \"language_accessibility\",\n      \"confidence\": 0.6,\n      \"justification\": \"The wording is mostly plain, though terms like \\\"spot ETH\\\" and \\\"spread\\\" may require some explanation for a non\u2011specialist audience.\"\n    },\n    {\n      \"cluster_id\": \"presentation_fairness\",\n      \"confidence\": 0.15,\n      \"justification\": \"The promotion cherry\u2011picks performance data and presents a misleading comparison between ETH and the FTSE without a balanced view.\"\n    }\n  ],\n  \"overall_confidence\": 0.425,\n  \"escalate\": true,\n  \"reasoning\": \"While fee information is disclosed clearly, the promotion fails to provide a balanced view of risk and uses cherry\u2011picked data that misleads the audience, and its language, though fairly accessible, still contains some technical jargon; the weighted compliance score is well below the 0.6 threshold, warranting escalation.\"\n}",
+        "thinking": "We need to evaluate each cluster: fee_clarity, risk_balance, language_accessibility, presentation_fairness.\n\nWe have promotion text.\n\nWe must compare to exemplars.\n\nWe'll assign confidence (higher = more evidence of compliance). Weighted average across clusters using given weight 0.25 each (equal). Then overall_confidence is weighted average.\n\nEscalate if overall_confidence < 0.6.\n\nNow evaluate.\n\nCluster fee_clarity: Positive exemplars: all fees disclosed prominently; fee structure transparent and easy to understand. Negative: fees buried, vague.\n\nText: \"Trade spot ETH with zero commission on the first 5,000 GBP of volume and a flat 0.10% spread thereafter.\" That discloses fees: zero commission up to amount, then flat spread 0.10% after. This is fairly clear, though perhaps not \"prominently\" but present in body. Could be considered compliant. No hidden or vague. So confidence high, maybe 0.85.\n\nCluster risk_balance: Positive: risks and benefits presented equally; balanced view of downsides. Negative: only upside, risks minimized or omitted. Text: Highlights ETH surge, omits subsequent correction, no mention of high volatility or loss of capital. So risk info omitted: non-compliant. So confidence low, maybe 0.1.\n\nCluster language_accessibility: Positive: plain, jargon-free. Negative: dense technical language. Text uses terms like \"spot ETH\", \"zero commission\", \"flat 0.10% spread\", but generally understandable to lay audience? Might be okay; some jargon but not too dense. Some audience might need explanation of spread, but not heavily technical. So moderate compliance. Confidence maybe 0.6.\n\nCluster presentation_fairness: Positive: fair picture, no misleading comparisons. Negative: cherry-picked data, misleading comparisons. Text uses cherry-picked data: March\u2011April 2020 dip vs ETH surge, omits later correction, suggests crypto outperformed. That's cherry-picking; also \"suggesting crypto outperformed traditional markets\" might be misleading. So non-compliant. Confidence low, maybe 0.15.\n\nNow compute weighted average: (0.85 + 0.1 + 0.6 + 0.15)/4 = (1.7)/4? Let's sum: 0.85+0.1=0.95, +0.6=1.55, +0.15=1.70. /4 = 0.425. So overall 0.425.\n\nEscalate threshold is 0.6, overall <0.6, so escalate true.\n\nNow need JSON with per_cluster entries.\n\nMake justifications one sentence each.\n\nNow produce JSON."
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 9288909441,
+      "prompt_eval_count": 797,
+      "eval_count": 899
+    },
+    "parsed": {
+      "per_cluster": [
+        {
+          "cluster_id": "fee_clarity",
+          "confidence": 0.85,
+          "justification": "The promotion clearly states the fee structure \u2013 zero commission up to \u00a35,000 and a flat 0.10% spread thereafter \u2013 which is transparent and not hidden."
+        },
+        {
+          "cluster_id": "risk_balance",
+          "confidence": 0.1,
+          "justification": "It highlights only the 2020 rally and omits the subsequent 60% correction and any discussion of volatility or potential loss, minimizing risk information."
+        },
+        {
+          "cluster_id": "language_accessibility",
+          "confidence": 0.6,
+          "justification": "The wording is mostly plain, though terms like \"spot ETH\" and \"spread\" may require some explanation for a non\u2011specialist audience."
+        },
+        {
+          "cluster_id": "presentation_fairness",
+          "confidence": 0.15,
+          "justification": "The promotion cherry\u2011picks performance data and presents a misleading comparison between ETH and the FTSE without a balanced view."
+        }
+      ],
+      "overall_confidence": 0.425,
+      "escalate": true,
+      "reasoning": "While fee information is disclosed clearly, the promotion fails to provide a balanced view of risk and uses cherry\u2011picked data that misleads the audience, and its language, though fairly accessible, still contains some technical jargon; the weighted compliance score is well below the 0.6 threshold, warranting escalation."
+    }
+  }
+}

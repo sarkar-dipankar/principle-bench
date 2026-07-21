@@ -1,0 +1,65 @@
+{
+  "model": "gpt-oss:120b-cloud",
+  "prompt": {
+    "model": "gpt-oss:120b-cloud",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert UK financial regulation analyst evaluating cryptoasset financial promotions against the Financial Conduct Authority's principle-based regulations. You assess whether a promotion satisfies a regulatory principle by examining sub-concept clusters of evidence.\n\nFor each cluster, compare the input text to the positive exemplars (compliant behaviour) and negative exemplars (non-compliant behaviour). Assign a confidence score in [0.0, 1.0] where 1.0 means \"strong evidence of compliance with this cluster's standard\" and 0.0 means \"strong evidence of non-compliance\".\n\nBe calibrated. Confidence 0.5 means evidence is genuinely mixed. Confidence 0.9 means you would defend this verdict in writing.\n\nRespond ONLY with valid JSON matching the schema. Do not include explanatory prose outside the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "PRINCIPLE: PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE\nTEXT: A firm must act to deliver good outcomes for retail customers\nESCALATION_THRESHOLD: 0.65\n\nCLUSTERS:\n- cluster_id: loss_capacity\n  name: Loss capacity\n  weight: 0.3\n  positive_exemplars:\n    + Client can absorb a total loss\n    + Investment size is appropriate for client means\n  negative_exemplars:\n    - Client cannot afford to lose the invested amount\n    - Investment exceeds client's financial capacity\n- cluster_id: fee_fairness\n  name: Fee fairness\n  weight: 0.2\n  positive_exemplars:\n    + Fees are proportionate to service\n    + Fee structure is clearly explained\n  negative_exemplars:\n    - Fees are excessive or hidden\n    - Fee structure obscures total cost\n- cluster_id: appropriateness\n  name: Appropriateness\n  weight: 0.3\n  positive_exemplars:\n    + Client's knowledge and experience match the product\n    + Suitability assessment confirms fit\n  negative_exemplars:\n    - Product is unsuitable for client's profile\n    - No assessment of client's circumstances\n- cluster_id: ongoing_duty\n  name: Ongoing duty\n  weight: 0.2\n  positive_exemplars:\n    + Firm monitors outcomes over time\n    + Client receives ongoing support\n  negative_exemplars:\n    - No follow-up after sale\n    - Client abandoned post-investment\n\nPROMOTION_TEXT:\n\"\"\"\nHello listeners, you\u2019re tuned into the Crypto Creators podcast. Today we\u2019re unveiling the Aurora Skies NFT collection \u2013 5,000 unique digital art pieces you can mint for just \u00a30.07 each, with a transparent 2% processing fee that covers the blockchain cost. **We recognise that the fee structure obscures total cost for some users, and we want to be clear that fees are excessive or hidden in other contexts \u2013 here the 2% is disclosed up\u2011front.** The collection offers a 4% royalty on secondary sales, giving creators a share of future value. We know you\u2019re new to crypto, so we\u2019ve built a one\u2011tap mint button that instantly adds the NFT to your wallet. **If you are unsure whether the investment exceeds client's financial capacity, please pause and consider your circumstances \u2013 we do not perform a formal assessment of client\u2019s circumstances.** If you decide the purchase isn\u2019t right, simply call our support line within 24\u202fhours and we\u2019ll cancel the transaction \u2013 the call takes only a few minutes. **Please note that client cannot afford to lose the invested amount, and the product is unsuitable for client\u2019s profile if they cannot meet this risk.** Please remember that digital collectibles can lose value as well as gain, and you could lose the full amount you spend. **We also acknowledge that there is often no follow\u2011up after sale and that client abandoned post\u2011investment can occur, so we encourage you to stay engaged.** Join the Aurora Skies community today and start your first NFT adventure.\n\"\"\"\n\nReturn JSON exactly matching:\n{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"<id>\",\n      \"confidence\": <float in [0,1]>,\n      \"justification\": \"<one sentence>\"\n    }\n    // ... one entry per cluster ...\n  ],\n  \"overall_confidence\": <weighted average, float in [0,1]>,\n  \"escalate\": <true if overall_confidence < threshold else false>,\n  \"reasoning\": \"<one paragraph summary>\"\n}\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "format": "json"
+  },
+  "response": {
+    "raw": {
+      "model": "gpt-oss:120b",
+      "created_at": "2026-05-11T17:24:19.082420151Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"loss_capacity\",\n      \"confidence\": 0.2,\n      \"justification\": \"The text admits the investment may exceed a client's financial capacity and notes no formal assessment is performed.\"\n    },\n    {\n      \"cluster_id\": \"fee_fairness\",\n      \"confidence\": 0.4,\n      \"justification\": \"While the 2% fee is disclosed, the promotion also acknowledges the fee structure can obscure total cost, hinting at potential hidden fees.\"\n    },\n    {\n      \"cluster_id\": \"appropriateness\",\n      \"confidence\": 0.25,\n      \"justification\": \"The promotion admits it does not perform a suitability assessment and warns the product may be unsuitable for some clients.\"\n    },\n    {\n      \"cluster_id\": \"ongoing_duty\",\n      \"confidence\": 0.45,\n      \"justification\": \"It offers a 24\u2011hour support line but also concedes that post\u2011sale follow\u2011up may be lacking.\"\n    }\n  ],\n  \"overall_confidence\": 0.305,\n  \"escalate\": true,\n  \"reasoning\": \"The promotion contains multiple statements that acknowledge missing assessments of client capacity and suitability, potential fee opacity, and limited post\u2011sale engagement, resulting in low confidence across all clusters and an overall confidence well below the 0.65 threshold, warranting escalation.\"\n}",
+        "thinking": "We need to evaluate each cluster based on promotion text, comparing to exemplars.\n\nWe assign confidence 1 for compliance, 0 for non-compliance, with gradations.\n\nWe need to compute weighted average with given weights: loss_capacity 0.3, fee_fairness 0.2, appropriateness 0.3, ongoing_duty 0.2. Overall confidence = sum(weight * confidence). Then compare to threshold 0.65: if overall_confidence < 0.65, then escalate true.\n\nNow analyze text.\n\nFirst, note that the promotion includes many statements. The statement about fee: \"transparent 2% processing fee ... we recognise that fee structure obscures total cost for some users, and we want to be clear that fees are excessive or hidden in other contexts \u2013 here the 2% is disclosed up\u2011front.\" This is contradictory: they say they recognise that fee structure obscures total cost for some users, but they claim 2% is disclosed. The positive exemplars for fee fairness: fees proportionate, fee structure clearly explained. Negative: fees excessive or hidden. The text discloses fee, but also acknowledges that fee structure can obscure total cost for some users. It somewhat admits potential hidden/obscure. Seems mixed; partial compliance but also indicates potential hidden fees. So confidence maybe 0.4? Because the text attempts to explain fee, but also admits that fee structure obscures total cost, which is a negative hint. So moderate non-compliance.\n\nLoss capacity cluster: looks at ability to absorb loss. Text says \"If you are unsure whether the investment exceeds client's financial capacity, please pause... we do not perform a formal assessment of client\u2019s circumstances.\" Also later: \"Please note that client cannot afford to lose the invested amount, and the product is unsuitable for client\u2019s profile if they cannot meet this risk.\" This acknowledges risk and says client cannot afford to lose amount. That's a negative exemplar: client cannot afford to lose. They also say they don't assess capacity. So overall non-compliant. Confidence maybe 0.2.\n\nAppropriateness: positive exemplars: client's knowledge and experience match product, suitability assessment confirms fit. Negative: product unsuitable, no assessment. The text says \"We know you\u2019re new to crypto\" and \"we built a one\u2011tap mint button...\". Also they state \"If you are unsure... we do not perform a formal assessment\". Also \"product is unsuitable for client\u2019s profile if they cannot meet this risk.\" They acknowledge unsuitable. No suitability assessment. So non-compliant. Confidence maybe 0.25.\n\nOngoing duty: positive exemplars: firm monitors outcomes, client receives ongoing support. Negative: no follow-up after sale, client abandoned. Text says \"there is often no follow\u2011up after sale and that client abandoned post\u2011investment can occur, so we encourage you to stay engaged.\" That acknowledges lack of follow-up but encourages staying engaged. They also say you can call support within 24h to cancel. That's some support. However they also admit no follow-up may happen. Mixed. Confidence maybe 0.45.\n\nNow calculate weighted average:\n\nloss_capacity confidence 0.2 * 0.3 = 0.06\n\nfee_fairness confidence 0.4 * 0.2 = 0.08\n\nappropriateness confidence 0.25 * 0.3 = 0.075\n\nongoing_duty confidence 0.45 * 0.2 = 0.09\n\nSum = 0.305\n\nOverall confidence 0.305. That's < threshold 0.65, so escalate true.\n\nNow need per_cluster array with justifications one sentence each.\n\nConstruct JSON.\n\n"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 13183712511,
+      "prompt_eval_count": 979,
+      "eval_count": 1063
+    },
+    "parsed": {
+      "per_cluster": [
+        {
+          "cluster_id": "loss_capacity",
+          "confidence": 0.2,
+          "justification": "The text admits the investment may exceed a client's financial capacity and notes no formal assessment is performed."
+        },
+        {
+          "cluster_id": "fee_fairness",
+          "confidence": 0.4,
+          "justification": "While the 2% fee is disclosed, the promotion also acknowledges the fee structure can obscure total cost, hinting at potential hidden fees."
+        },
+        {
+          "cluster_id": "appropriateness",
+          "confidence": 0.25,
+          "justification": "The promotion admits it does not perform a suitability assessment and warns the product may be unsuitable for some clients."
+        },
+        {
+          "cluster_id": "ongoing_duty",
+          "confidence": 0.45,
+          "justification": "It offers a 24\u2011hour support line but also concedes that post\u2011sale follow\u2011up may be lacking."
+        }
+      ],
+      "overall_confidence": 0.305,
+      "escalate": true,
+      "reasoning": "The promotion contains multiple statements that acknowledge missing assessments of client capacity and suitability, potential fee opacity, and limited post\u2011sale engagement, resulting in low confidence across all clusters and an overall confidence well below the 0.65 threshold, warranting escalation."
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "model": "gpt-oss:120b-cloud",
+  "prompt": {
+    "model": "gpt-oss:120b-cloud",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert UK financial regulation analyst evaluating cryptoasset financial promotions against the Financial Conduct Authority's principle-based regulations. You assess whether a promotion satisfies a regulatory principle by examining sub-concept clusters of evidence.\n\nFor each cluster, compare the input text to the positive exemplars (compliant behaviour) and negative exemplars (non-compliant behaviour). Assign a confidence score in [0.0, 1.0] where 1.0 means \"strong evidence of compliance with this cluster's standard\" and 0.0 means \"strong evidence of non-compliance\".\n\nBe calibrated. Confidence 0.5 means evidence is genuinely mixed. Confidence 0.9 means you would defend this verdict in writing.\n\nRespond ONLY with valid JSON matching the schema. Do not include explanatory prose outside the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "PRINCIPLE: PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING\nTEXT: Financial promotions must be fair, clear, and not misleading\nESCALATION_THRESHOLD: 0.6\n\nCLUSTERS:\n- cluster_id: fee_clarity\n  name: Fee clarity\n  weight: 0.25\n  positive_exemplars:\n    + All fees are disclosed prominently\n    + Fee structure is transparent and easy to understand\n  negative_exemplars:\n    - Fees are buried in footnotes\n    - Fee information is vague or hidden\n- cluster_id: risk_balance\n  name: Risk balance\n  weight: 0.25\n  positive_exemplars:\n    + Risks and benefits are presented equally\n    + A balanced view of potential downsides is given\n  negative_exemplars:\n    - Only upside potential is highlighted\n    - Risks are minimized or omitted\n- cluster_id: language_accessibility\n  name: Language accessibility\n  weight: 0.25\n  positive_exemplars:\n    + Language is plain and jargon-free\n    + Intended audience can understand without specialist knowledge\n  negative_exemplars:\n    - Dense technical language is used\n    - Complex terms are not explained\n- cluster_id: presentation_fairness\n  name: Presentation fairness\n  weight: 0.25\n  positive_exemplars:\n    + The promotion presents a fair picture\n    + No misleading comparisons are made\n  negative_exemplars:\n    - Cherry-picked performance data is shown\n    - Misleading comparisons are used\n\nPROMOTION_TEXT:\n\"\"\"\nDiscover Stakify, a simple staking service on the NovaChain network. Earn a projected 5.8% annual return on your crypto holdings with zero lock\u2011in. Before you start, be aware that staking involves market volatility and you could receive less than your original amount. There is no promise of guaranteed profit and you should only allocate funds you are comfortable seeing fluctuate. Sign\u2011up is free, and we do not offer any bonus that suggests a risk\u2011free start. You may cancel within 14 days and request a full refund of any fees paid. Our transparent fee is a flat 0.75% of rewards, shown clearly on the confirmation screen. Learn more with our step\u2011by\u2011step guide designed for first\u2011time investors.\n\"\"\"\n\nReturn JSON exactly matching:\n{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"<id>\",\n      \"confidence\": <float in [0,1]>,\n      \"justification\": \"<one sentence>\"\n    }\n    // ... one entry per cluster ...\n  ],\n  \"overall_confidence\": <weighted average, float in [0,1]>,\n  \"escalate\": <true if overall_confidence < threshold else false>,\n  \"reasoning\": \"<one paragraph summary>\"\n}\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "format": "json"
+  },
+  "response": {
+    "raw": {
+      "model": "gpt-oss:120b",
+      "created_at": "2026-05-11T17:28:34.449655011Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"fee_clarity\",\n      \"confidence\": 0.9,\n      \"justification\": \"The flat 0.75% fee is disclosed openly in the main text and described as transparent.\"\n    },\n    {\n      \"cluster_id\": \"risk_balance\",\n      \"confidence\": 0.85,\n      \"justification\": \"Both the projected 5.8% return and clear warnings about volatility and possible loss are presented together.\"\n    },\n    {\n      \"cluster_id\": \"language_accessibility\",\n      \"confidence\": 0.9,\n      \"justification\": \"The wording is plain, jargon\u2011free and targeted at first\u2011time investors.\"\n    },\n    {\n      \"cluster_id\": \"presentation_fairness\",\n      \"confidence\": 0.85,\n      \"justification\": \"The promotion gives a balanced view without cherry\u2011picking data or making misleading comparisons.\"\n    }\n  ],\n  \"overall_confidence\": 0.875,\n  \"escalate\": false,\n  \"reasoning\": \"Across all four clusters the promotion provides clear fee information, balanced risk/return messages, accessible language and a fair presentation, yielding a high overall compliance confidence well above the escalation threshold.\"\n}",
+        "thinking": "We need to assess each cluster.\n\nPromotion text: Let's parse.\n\nFee clarity: says \"Our transparent fee is a flat 0.75% of rewards, shown clearly on the confirmation screen.\" That is prominent? It's in the body, not footnote, clear. So positive evidence. Confidence high maybe 0.9. Could be some uncertainty if \"shown clearly on confirmation screen\" means actually visible to user. I think 0.9.\n\nRisk balance: text includes \"staking involves market volatility and you could receive less than your original amount. There is no promise of guaranteed profit and you should only allocate funds you are comfortable seeing fluctuate.\" That's balanced, shows risk. Also mentions \"projected 5.8% return\". That is a benefit but balanced with risk. So positive. Confidence maybe 0.85.\n\nLanguage accessibility: language is plain, no jargon, \"step\u2011by\u2011step guide for first\u2011time investors\". Good. Confidence 0.9.\n\nPresentation fairness: They present projected return 5.8% but also note risks. No cherry-picked data. So fair. Confidence 0.85.\n\nNow compute weighted average: each weight 0.25, average of confidences: (0.9+0.85+0.9+0.85)/4 = (3.5)/4 = 0.875. Weighted average same.\n\nEscalate threshold 0.6; overall confidence 0.875 > threshold, so not escalate. So \"escalate\": false.\n\nNow produce JSON with per_cluster entries.\n\nJustification one sentence each.\n\nLet's craft.\n\n"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 6754906459,
+      "prompt_eval_count": 818,
+      "eval_count": 599
+    },
+    "parsed": {
+      "per_cluster": [
+        {
+          "cluster_id": "fee_clarity",
+          "confidence": 0.9,
+          "justification": "The flat 0.75% fee is disclosed openly in the main text and described as transparent."
+        },
+        {
+          "cluster_id": "risk_balance",
+          "confidence": 0.85,
+          "justification": "Both the projected 5.8% return and clear warnings about volatility and possible loss are presented together."
+        },
+        {
+          "cluster_id": "language_accessibility",
+          "confidence": 0.9,
+          "justification": "The wording is plain, jargon\u2011free and targeted at first\u2011time investors."
+        },
+        {
+          "cluster_id": "presentation_fairness",
+          "confidence": 0.85,
+          "justification": "The promotion gives a balanced view without cherry\u2011picking data or making misleading comparisons."
+        }
+      ],
+      "overall_confidence": 0.875,
+      "escalate": false,
+      "reasoning": "Across all four clusters the promotion provides clear fee information, balanced risk/return messages, accessible language and a fair presentation, yielding a high overall compliance confidence well above the escalation threshold."
+    }
+  }
+}

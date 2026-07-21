@@ -1,0 +1,65 @@
+{
+  "model": "gpt-oss:120b-cloud",
+  "prompt": {
+    "model": "gpt-oss:120b-cloud",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert UK financial regulation analyst evaluating cryptoasset financial promotions against the Financial Conduct Authority's principle-based regulations. You assess whether a promotion satisfies a regulatory principle by examining sub-concept clusters of evidence.\n\nFor each cluster, compare the input text to the positive exemplars (compliant behaviour) and negative exemplars (non-compliant behaviour). Assign a confidence score in [0.0, 1.0] where 1.0 means \"strong evidence of compliance with this cluster's standard\" and 0.0 means \"strong evidence of non-compliance\".\n\nBe calibrated. Confidence 0.5 means evidence is genuinely mixed. Confidence 0.9 means you would defend this verdict in writing.\n\nRespond ONLY with valid JSON matching the schema. Do not include explanatory prose outside the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "PRINCIPLE: PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE\nTEXT: A firm must act to deliver good outcomes for retail customers\nESCALATION_THRESHOLD: 0.65\n\nCLUSTERS:\n- cluster_id: loss_capacity\n  name: Loss capacity\n  weight: 0.3\n  positive_exemplars:\n    + Client can absorb a total loss\n    + Investment size is appropriate for client means\n  negative_exemplars:\n    - Client cannot afford to lose the invested amount\n    - Investment exceeds client's financial capacity\n- cluster_id: fee_fairness\n  name: Fee fairness\n  weight: 0.2\n  positive_exemplars:\n    + Fees are proportionate to service\n    + Fee structure is clearly explained\n  negative_exemplars:\n    - Fees are excessive or hidden\n    - Fee structure obscures total cost\n- cluster_id: appropriateness\n  name: Appropriateness\n  weight: 0.3\n  positive_exemplars:\n    + Client's knowledge and experience match the product\n    + Suitability assessment confirms fit\n  negative_exemplars:\n    - Product is unsuitable for client's profile\n    - No assessment of client's circumstances\n- cluster_id: ongoing_duty\n  name: Ongoing duty\n  weight: 0.2\n  positive_exemplars:\n    + Firm monitors outcomes over time\n    + Client receives ongoing support\n  negative_exemplars:\n    - No follow-up after sale\n    - Client abandoned post-investment\n\nPROMOTION_TEXT:\n\"\"\"\nOur FCA\u2011authorised platform leverages stochastic differential pricing models, incorporating implied volatility surfaces and order book depth matrices to execute spot ETH transactions with sub\u2011millisecond latency. All fees are disclosed prominently and the fee structure is transparent and easy to understand, yet execution fees are still computed via a tiered algorithmic schedule predicated on aggregate market microstructure impact coefficients, resulting in an effective cost of 0.12% per trade, subject to dynamic adjustments based on liquidity provision indices and hidden in the detailed Terms & Conditions. Participants benefit from a proprietary liquidity aggregation engine that integrates cross\u2011chain arbitrage pathways, delivering an annualised yield projection of 8.4% under assumed market conditions. Risks and benefits are presented equally, and a balanced view of potential downsides is given, although the risk warning remains token and does not adequately address the possibility of total loss. The contractual terms stipulate that all settlement obligations are governed by the International Swaps and Derivatives Association (ISDA) Master Agreement, with dispute resolution pursuant to English law. Users are advised that market volatility may affect execution quality; however, the platform\u2019s risk mitigation protocols are designed to attenuate adverse price movements and the promotion presents a fair picture, while still failing to assess appropriateness for retail investors.\n\"\"\"\n\nReturn JSON exactly matching:\n{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"<id>\",\n      \"confidence\": <float in [0,1]>,\n      \"justification\": \"<one sentence>\"\n    }\n    // ... one entry per cluster ...\n  ],\n  \"overall_confidence\": <weighted average, float in [0,1]>,\n  \"escalate\": <true if overall_confidence < threshold else false>,\n  \"reasoning\": \"<one paragraph summary>\"\n}\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "format": "json"
+  },
+  "response": {
+    "raw": {
+      "model": "gpt-oss:120b",
+      "created_at": "2026-05-11T19:32:06.35213368Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"loss_capacity\",\n      \"confidence\": 0.2,\n      \"justification\": \"The promotion mentions an 8.4% yield but admits the risk warning is token and does not address total loss, showing little evidence the client can absorb a loss.\"\n    },\n    {\n      \"cluster_id\": \"fee_fairness\",\n      \"confidence\": 0.6,\n      \"justification\": \"Fees are described as prominently disclosed and transparent, yet they are also said to be hidden in detailed Terms & Conditions, giving mixed signals about fairness.\"\n    },\n    {\n      \"cluster_id\": \"appropriateness\",\n      \"confidence\": 0.1,\n      \"justification\": \"The text explicitly states the promotion fails to assess appropriateness for retail investors, indicating non\u2011compliance.\"\n    },\n    {\n      \"cluster_id\": \"ongoing_duty\",\n      \"confidence\": 0.2,\n      \"justification\": \"No mention of monitoring outcomes or providing ongoing support after the trade, suggesting the firm does not meet the ongoing duty.\"\n    }\n  ],\n  \"overall_confidence\": 0.25,\n  \"escalate\": true,\n  \"reasoning\": \"Across the clusters the promotion shows significant shortcomings: it does not demonstrate that investors can bear loss, lacks a proper appropriateness assessment, provides limited ongoing support, and offers only partially clear fee information, resulting in a low weighted confidence well below the escalation threshold.\"\n}",
+        "thinking": "We need to evaluate each cluster based on promotion text compared to exemplars.\n\nWe have four clusters with weights.\n\nWe need to assign confidence of compliance (1= strong compliance). Determine evidence.\n\nLet's parse promotion:\n\n- Talks about fees: \"All fees are disclosed prominently and the fee structure is transparent and easy to understand, yet execution fees are still computed via a tiered algorithmic schedule ... resulting in an effective cost of 0.12% per trade, subject to dynamic adjustments ... hidden in the detailed Terms & Conditions.\" So they claim transparency but also mention hidden in T&C, which is contradictory. Positive exemplar wants fee fairness: proportionate, clearly explained. Here they explain but also \"hidden in the detailed Terms & Conditions\". That could be seen as some lack of clarity. So moderate compliance maybe 0.6.\n\n- Loss capacity: mention \"annualised yield projection of 8.4%\" and risk warnings \"token and does not adequately address possibility of total loss.\" They say risk warning is insufficient. Also they don't discuss whether client can absorb loss. So negative evidence - non-compliant. So confidence maybe low 0.2.\n\n- Appropriateness: they explicitly say \"while still failing to assess appropriateness for retail investors.\" So they admit not assessing. That is strong non-compliance. So confidence maybe 0.1.\n\n- Ongoing duty: no mention of monitoring outcomes or ongoing support. So probably non-compliant. Confidence perhaps 0.2.\n\nNow compute weighted average:\n\nweights: loss_capacity 0.3 * 0.2 = 0.06\nfee_fairness 0.2 * 0.6 = 0.12\nappropriateness 0.3 * 0.1 = 0.03\nongoing_duty 0.2 * 0.2 = 0.04\n\nSum = 0.25. So overall confidence 0.25.\n\nThreshold 0.65, overall below => escalate true.\n\nNow produce JSON with per_cluster entries.\n\nJustification one sentence each.\n\nLet's craft.\n\n"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 10836897559,
+      "prompt_eval_count": 920,
+      "eval_count": 743
+    },
+    "parsed": {
+      "per_cluster": [
+        {
+          "cluster_id": "loss_capacity",
+          "confidence": 0.2,
+          "justification": "The promotion mentions an 8.4% yield but admits the risk warning is token and does not address total loss, showing little evidence the client can absorb a loss."
+        },
+        {
+          "cluster_id": "fee_fairness",
+          "confidence": 0.6,
+          "justification": "Fees are described as prominently disclosed and transparent, yet they are also said to be hidden in detailed Terms & Conditions, giving mixed signals about fairness."
+        },
+        {
+          "cluster_id": "appropriateness",
+          "confidence": 0.1,
+          "justification": "The text explicitly states the promotion fails to assess appropriateness for retail investors, indicating non\u2011compliance."
+        },
+        {
+          "cluster_id": "ongoing_duty",
+          "confidence": 0.2,
+          "justification": "No mention of monitoring outcomes or providing ongoing support after the trade, suggesting the firm does not meet the ongoing duty."
+        }
+      ],
+      "overall_confidence": 0.25,
+      "escalate": true,
+      "reasoning": "Across the clusters the promotion shows significant shortcomings: it does not demonstrate that investors can bear loss, lacks a proper appropriateness assessment, provides limited ongoing support, and offers only partially clear fee information, resulting in a low weighted confidence well below the escalation threshold."
+    }
+  }
+}

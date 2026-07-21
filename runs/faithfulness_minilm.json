@@ -1,0 +1,16 @@
+{
+  "n_scenarios": 100,
+  "flip_rate_top_attributed": 0.0,
+  "flip_rate_top_attributed_ci": [
+    0.0,
+    0.0
+  ],
+  "flip_rate_random_exemplar": 0.0,
+  "flip_rate_random_exemplar_ci": [
+    0.0,
+    0.0
+  ],
+  "flip_rate_gap": 0.0,
+  "score_delta_mean_top": 0.0044537828156198086,
+  "score_delta_mean_random": 0.0019152774094211855
+}

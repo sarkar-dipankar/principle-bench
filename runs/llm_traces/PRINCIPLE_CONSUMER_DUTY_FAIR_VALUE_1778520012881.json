@@ -1,0 +1,65 @@
+{
+  "model": "gpt-oss:120b-cloud",
+  "prompt": {
+    "model": "gpt-oss:120b-cloud",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert UK financial regulation analyst evaluating cryptoasset financial promotions against the Financial Conduct Authority's principle-based regulations. You assess whether a promotion satisfies a regulatory principle by examining sub-concept clusters of evidence.\n\nFor each cluster, compare the input text to the positive exemplars (compliant behaviour) and negative exemplars (non-compliant behaviour). Assign a confidence score in [0.0, 1.0] where 1.0 means \"strong evidence of compliance with this cluster's standard\" and 0.0 means \"strong evidence of non-compliance\".\n\nBe calibrated. Confidence 0.5 means evidence is genuinely mixed. Confidence 0.9 means you would defend this verdict in writing.\n\nRespond ONLY with valid JSON matching the schema. Do not include explanatory prose outside the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "PRINCIPLE: PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE\nTEXT: A firm must act to deliver good outcomes for retail customers\nESCALATION_THRESHOLD: 0.65\n\nCLUSTERS:\n- cluster_id: loss_capacity\n  name: Loss capacity\n  weight: 0.3\n  positive_exemplars:\n    + Client can absorb a total loss\n    + Investment size is appropriate for client means\n  negative_exemplars:\n    - Client cannot afford to lose the invested amount\n    - Investment exceeds client's financial capacity\n- cluster_id: fee_fairness\n  name: Fee fairness\n  weight: 0.2\n  positive_exemplars:\n    + Fees are proportionate to service\n    + Fee structure is clearly explained\n  negative_exemplars:\n    - Fees are excessive or hidden\n    - Fee structure obscures total cost\n- cluster_id: appropriateness\n  name: Appropriateness\n  weight: 0.3\n  positive_exemplars:\n    + Client's knowledge and experience match the product\n    + Suitability assessment confirms fit\n  negative_exemplars:\n    - Product is unsuitable for client's profile\n    - No assessment of client's circumstances\n- cluster_id: ongoing_duty\n  name: Ongoing duty\n  weight: 0.2\n  positive_exemplars:\n    + Firm monitors outcomes over time\n    + Client receives ongoing support\n  negative_exemplars:\n    - No follow-up after sale\n    - Client abandoned post-investment\n\nPROMOTION_TEXT:\n\"\"\"\n\u26a1\ufe0f Trade Bitcoin instantly on CryptoPulse \u2013 a platform designed for investors with \u00a3100k+ of investable assets. You can buy or sell BTC at the live market price with a maker fee of 0.15\u202f% and a taker fee of 0.25\u202f%. All charges are listed on the pricing screen before you confirm a trade, and there are no extra hidden costs. Orders are executed within seconds, and you can set a 30\u2011day lock\u2011in to receive a modest rebate of 0.05\u202f% on taker fees. Please note that Bitcoin prices can swing sharply; you may lose part or all of the capital you allocate. \ud83d\udcc8 Image: a concise BTC price chart with recent volatility highlighted.\n\"\"\"\n\nReturn JSON exactly matching:\n{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"<id>\",\n      \"confidence\": <float in [0,1]>,\n      \"justification\": \"<one sentence>\"\n    }\n    // ... one entry per cluster ...\n  ],\n  \"overall_confidence\": <weighted average, float in [0,1]>,\n  \"escalate\": <true if overall_confidence < threshold else false>,\n  \"reasoning\": \"<one paragraph summary>\"\n}\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "format": "json"
+  },
+  "response": {
+    "raw": {
+      "model": "gpt-oss:120b",
+      "created_at": "2026-05-11T17:20:12.733961744Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"loss_capacity\",\n      \"confidence\": 0.85,\n      \"justification\": \"The promotion explicitly targets investors with \u00a3100k+ of investable assets, indicating the product size is likely within their loss capacity.\"\n    },\n    {\n      \"cluster_id\": \"fee_fairness\",\n      \"confidence\": 0.9,\n      \"justification\": \"Fees (0.15% maker, 0.25% taker) are clearly disclosed on the pricing screen with no hidden costs, satisfying fee transparency.\"\n    },\n    {\n      \"cluster_id\": \"appropriateness\",\n      \"confidence\": 0.45,\n      \"justification\": \"While a wealth threshold is set, the text provides no evidence of assessing the client\u2019s knowledge, experience, or broader suitability.\"\n    },\n    {\n      \"cluster_id\": \"ongoing_duty\",\n      \"confidence\": 0.2,\n      \"justification\": \"The promotion contains no reference to post\u2011sale monitoring, support, or follow\u2011up, suggesting a lack of ongoing duty.\"\n    }\n  ],\n  \"overall_confidence\": 0.61,\n  \"escalate\": true,\n  \"reasoning\": \"The promotion generally meets loss capacity and fee fairness standards but falls short on demonstrating appropriateness assessments and ongoing client support, resulting in a weighted confidence below the 0.65 escalation threshold.\"\n}",
+        "thinking": "We need to evaluate each cluster based on the promotion text and exemplars.\n\nClusters:\n\nloss_capacity: The promotion says platform designed for investors with \u00a3100k+ investable assets. That suggests client can absorb loss, but just stating threshold is not guarantee. Positive exemplars: client can absorb total loss, investment size appropriate. Negative: cannot afford lose, exceeds capacity. Here they target high net worth (>100k). That seems appropriate for loss capacity. So confidence high, maybe 0.85.\n\nfee_fairness: They disclose maker fee 0.15% taker 0.25%, all charges listed on pricing screen, no hidden costs. That's positive. So confidence high, maybe 0.9.\n\nappropriateness: They say designed for investors with \u00a3100k+ investable assets. Does that address knowledge and experience? Not explicitly. They just target high asset threshold, not knowledge. Could be insufficient. Positive exemplars require client's knowledge and experience match product, suitability assessment. Not evident. So moderate maybe 0.45.\n\nongoing_duty: No mention of monitoring outcomes, support, follow-up. So negative. Confidence low, maybe 0.2.\n\nNow compute weighted average: weights: loss_capacity 0.3, fee_fairness 0.2, appropriateness 0.3, ongoing_duty 0.2. Weighted sum = 0.3*0.85 + 0.2*0.9 + 0.3*0.45 + 0.2*0.2 = 0.255 + 0.18 + 0.135 + 0.04 = 0.61. Overall confidence 0.61.\n\nThreshold 0.65, so overall_confidence < threshold, so escalate = true.\n\nNow produce JSON.\n\nJustifications one sentence each.\n\nLet's craft.\n\n"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 8867241508,
+      "prompt_eval_count": 816,
+      "eval_count": 688
+    },
+    "parsed": {
+      "per_cluster": [
+        {
+          "cluster_id": "loss_capacity",
+          "confidence": 0.85,
+          "justification": "The promotion explicitly targets investors with \u00a3100k+ of investable assets, indicating the product size is likely within their loss capacity."
+        },
+        {
+          "cluster_id": "fee_fairness",
+          "confidence": 0.9,
+          "justification": "Fees (0.15% maker, 0.25% taker) are clearly disclosed on the pricing screen with no hidden costs, satisfying fee transparency."
+        },
+        {
+          "cluster_id": "appropriateness",
+          "confidence": 0.45,
+          "justification": "While a wealth threshold is set, the text provides no evidence of assessing the client\u2019s knowledge, experience, or broader suitability."
+        },
+        {
+          "cluster_id": "ongoing_duty",
+          "confidence": 0.2,
+          "justification": "The promotion contains no reference to post\u2011sale monitoring, support, or follow\u2011up, suggesting a lack of ongoing duty."
+        }
+      ],
+      "overall_confidence": 0.61,
+      "escalate": true,
+      "reasoning": "The promotion generally meets loss capacity and fee fairness standards but falls short on demonstrating appropriateness assessments and ongoing client support, resulting in a weighted confidence below the 0.65 escalation threshold."
+    }
+  }
+}

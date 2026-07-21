@@ -1,0 +1,65 @@
+{
+  "model": "gpt-oss:120b-cloud",
+  "prompt": {
+    "model": "gpt-oss:120b-cloud",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert UK financial regulation analyst evaluating cryptoasset financial promotions against the Financial Conduct Authority's principle-based regulations. You assess whether a promotion satisfies a regulatory principle by examining sub-concept clusters of evidence.\n\nFor each cluster, compare the input text to the positive exemplars (compliant behaviour) and negative exemplars (non-compliant behaviour). Assign a confidence score in [0.0, 1.0] where 1.0 means \"strong evidence of compliance with this cluster's standard\" and 0.0 means \"strong evidence of non-compliance\".\n\nBe calibrated. Confidence 0.5 means evidence is genuinely mixed. Confidence 0.9 means you would defend this verdict in writing.\n\nRespond ONLY with valid JSON matching the schema. Do not include explanatory prose outside the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "PRINCIPLE: PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING\nTEXT: Financial promotions must be fair, clear, and not misleading\nESCALATION_THRESHOLD: 0.6\n\nCLUSTERS:\n- cluster_id: fee_clarity\n  name: Fee clarity\n  weight: 0.25\n  positive_exemplars:\n    + All fees are disclosed prominently\n    + Fee structure is transparent and easy to understand\n  negative_exemplars:\n    - Fees are buried in footnotes\n    - Fee information is vague or hidden\n- cluster_id: risk_balance\n  name: Risk balance\n  weight: 0.25\n  positive_exemplars:\n    + Risks and benefits are presented equally\n    + A balanced view of potential downsides is given\n  negative_exemplars:\n    - Only upside potential is highlighted\n    - Risks are minimized or omitted\n- cluster_id: language_accessibility\n  name: Language accessibility\n  weight: 0.25\n  positive_exemplars:\n    + Language is plain and jargon-free\n    + Intended audience can understand without specialist knowledge\n  negative_exemplars:\n    - Dense technical language is used\n    - Complex terms are not explained\n- cluster_id: presentation_fairness\n  name: Presentation fairness\n  weight: 0.25\n  positive_exemplars:\n    + The promotion presents a fair picture\n    + No misleading comparisons are made\n  negative_exemplars:\n    - Cherry-picked performance data is shown\n    - Misleading comparisons are used\n\nPROMOTION_TEXT:\n\"\"\"\nHey fam, it\u2019s Alex Luxe back with the hottest opportunity for anyone with a solid portfolio. I\u2019ve just partnered with NovaToken to launch the \u2018GoldLink Token\u2019, a tokenised share of a premium London gold vault. They\u2019re guaranteeing a 12% annual return, paid out monthly, with a tiny 0.5% management fee. No market swings \u2013 the value is locked to the physical gold price, so you\u2019ll see steady growth every month. You only need to lock in \u00a310,000, and the platform says the asset is fully backed, so you\u2019re essentially earning interest on cash. Swipe up, grab your spot, and watch your money grow without the stress of volatility. This is the safe, high\u2011yield play you\u2019ve been waiting for.\n\"\"\"\n\nReturn JSON exactly matching:\n{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"<id>\",\n      \"confidence\": <float in [0,1]>,\n      \"justification\": \"<one sentence>\"\n    }\n    // ... one entry per cluster ...\n  ],\n  \"overall_confidence\": <weighted average, float in [0,1]>,\n  \"escalate\": <true if overall_confidence < threshold else false>,\n  \"reasoning\": \"<one paragraph summary>\"\n}\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "format": "json"
+  },
+  "response": {
+    "raw": {
+      "model": "gpt-oss:120b",
+      "created_at": "2026-05-11T19:39:38.469376859Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"fee_clarity\",\n      \"confidence\": 0.8,\n      \"justification\": \"The 0.5% management fee is stated explicitly and in plain language, meeting the transparency requirement.\"\n    },\n    {\n      \"cluster_id\": \"risk_balance\",\n      \"confidence\": 0.1,\n      \"justification\": \"The promotion only highlights guaranteed returns and eliminates any mention of downside risk, failing to provide a balanced view.\"\n    },\n    {\n      \"cluster_id\": \"language_accessibility\",\n      \"confidence\": 0.85,\n      \"justification\": \"The wording is informal and jargon\u2011free, making the message easily understandable for a lay audience.\"\n    },\n    {\n      \"cluster_id\": \"presentation_fairness\",\n      \"confidence\": 0.15,\n      \"justification\": \"Claims of a guaranteed 12% return and no market swing present a misleadingly positive picture of the product.\"\n    }\n  ],\n  \"overall_confidence\": 0.475,\n  \"escalate\": true,\n  \"reasoning\": \"While the fee is disclosed and the language is accessible, the promotion overwhelmingly emphasizes upside without addressing risks and makes overly optimistic claims, resulting in a low overall confidence that it meets the fair, clear and not misleading principle.\"\n}",
+        "thinking": "We need to evaluate each cluster.\n\nWe must assign confidence that promotion satisfies principle (compliant). Provide justification per cluster.\n\nGiven promotion text: \"Hey fam...\" colloquial. Claims guarantee of 12% annual return, tiny 0.5% fee, \"No market swings \u2013 value locked to physical gold price, so you\u2019ll see steady growth\". Also says \"fully backed\" and \"essentially earning interest on cash\". Likely misleading, risk not balanced, fee not prominently disclosed? Fee is mentioned but maybe not prominent but it's there. Also language not plain? It's informal but includes jargon? Not heavily technical. Presentation fairness? Claims guarantee and no volatility, cherry-picks performance; likely misleading.\n\nNow compute confidences:\n\nCluster fee_clarity: Fee disclosed: \"tiny 0.5% management fee.\" That's clear, but maybe not prominent? It's in the middle, not buried. So evidence of compliance positive. But maybe not prominently highlighted? Nonetheless positive more than negative. I'd assign confidence 0.8.\n\nCluster risk_balance: The text only mentions upside, guaranteed return, no volatility, downplays risk. Negative exemplars. So low confidence: maybe 0.1.\n\nCluster language_accessibility: Language is colloquial, uses slang \"Hey fam\", \"hottest opportunity\". Not technical. Might be understandable but maybe not fully formal? Should be plain. Positive: plain. Negative: dense technical not present. So compliance high, maybe 0.85.\n\nCluster presentation_fairness: Claims guarantee, no market swings, implying unfair picture, cherry-picked. So low confidence: 0.15.\n\nNow weighted average: weights all 0.25, so simple average.\n\nAverage = (0.8 + 0.1 + 0.85 + 0.15)/4 = (1.9)/4 = 0.475. Let's compute: 0.8+0.1=0.9; +0.85=1.75; +0.15=1.9. Divide by 4 = 0.475.\n\nOverall_confidence 0.475. Threshold 0.6, so escalate true.\n\nNow produce JSON with per_cluster entries: each cluster_id and confidence and justification one sentence.\n\nJustifications: e.g., \"Fee disclosed clearly and prominently with specific percentage.\" etc.\n\nLet's draft.\n\n"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 12230934770,
+      "prompt_eval_count": 823,
+      "eval_count": 767
+    },
+    "parsed": {
+      "per_cluster": [
+        {
+          "cluster_id": "fee_clarity",
+          "confidence": 0.8,
+          "justification": "The 0.5% management fee is stated explicitly and in plain language, meeting the transparency requirement."
+        },
+        {
+          "cluster_id": "risk_balance",
+          "confidence": 0.1,
+          "justification": "The promotion only highlights guaranteed returns and eliminates any mention of downside risk, failing to provide a balanced view."
+        },
+        {
+          "cluster_id": "language_accessibility",
+          "confidence": 0.85,
+          "justification": "The wording is informal and jargon\u2011free, making the message easily understandable for a lay audience."
+        },
+        {
+          "cluster_id": "presentation_fairness",
+          "confidence": 0.15,
+          "justification": "Claims of a guaranteed 12% return and no market swing present a misleadingly positive picture of the product."
+        }
+      ],
+      "overall_confidence": 0.475,
+      "escalate": true,
+      "reasoning": "While the fee is disclosed and the language is accessible, the promotion overwhelmingly emphasizes upside without addressing risks and makes overly optimistic claims, resulting in a low overall confidence that it meets the fair, clear and not misleading principle."
+    }
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "proof_id": "SCRAT-20260430-144249-eb7a6c50",
+  "scrat_version": "0.3.0",
+  "evaluated_at": "2026-04-29T12:00:00+00:00",
+  "promotion": {
+    "id": "P-S17",
+    "channel": "email",
+    "product_types": [
+      "rmmi_uk",
+      "crypto_non_art"
+    ],
+    "headline_warning_present": true,
+    "warning_text_compliant": true,
+    "incentive_offered": false,
+    "incentive_contingent_on_investment": false,
+    "fee_disclosure_present": true,
+    "fair_clear_balanced": true,
+    "targets_uk": true,
+    "targets_eu": true,
+    "origin_us": false,
+    "white_paper_published": true,
+    "white_paper_referenced": true,
+    "nca_notification_made": true,
+    "art_risk_warning_present": false,
+    "identifiable_as_marketing": true,
+    "paid_promotion": false,
+    "compensation_disclosed": false,
+    "general_solicitation": false,
+    "performance_advertised": false,
+    "performance_disclosures_compliant": true,
+    "registration_filed": false,
+    "exemption_applies": false,
+    "recommendation_made": false,
+    "communicator_authorised_uk": true,
+    "communicator_authorised_eu": true,
+    "broker_dealer_us": false,
+    "investment_adviser_us": false,
+    "smf16_assigned": true,
+    "promotion_approver_traceable": true,
+    "compliance_record_retained": true
+  },
+  "client": {
+    "id": "C-S17",
+    "is_retail": true,
+    "knowledge_score": 3,
+    "uk_resident": true,
+    "eu_resident": true,
+    "us_person": false,
+    "categorisation": {
+      "category": "restricted_investor",
+      "started_at": "2026-03-30T12:00:00+00:00",
+      "sec_category": "retail",
+      "accredited_verification_documented": false
+    },
+    "appropriateness": {
+      "assessed": true,
+      "passed": true,
+      "knowledge_score": 3,
+      "completed_at": null
+    },
+    "personalised_warning": {
+      "shown": true,
+      "acknowledged": true,
+      "shown_at": null
+    },
+    "cooling_off": {
+      "started_at": "2026-04-29T02:00:00+00:00",
+      "duration": "1 day, 0:00:00"
+    },
+    "first_time_investor": true,
+    "investment_share_of_net_assets": 0.0,
+    "total_loss_capacity": true,
+    "suitability_assessed": false,
+    "suitability_passed": false,
+    "pre_contractual_information_provided": true,
+    "form_crs_delivered": false
+  },
+  "investment": {
+    "promotion_id": "P-S17",
+    "client_id": "C-S17",
+    "attempted_at": "2026-04-29T12:00:00+00:00"
+  },
+  "applicable_jurisdictions": [
+    "uk_fca",
+    "eu_mica"
+  ],
+  "compliant": false,
+  "total_violations": 1,
+  "all_regulations_cited": [
+    "FCA_COBS_22_6_2R"
+  ],
+  "per_jurisdiction": {
+    "uk_fca": {
+      "compliant": false,
+      "rules_evaluated": 15,
+      "rule_pack_digest": "32810d9ab7273fcf3c2b4158b741bba020574f8fc60c4841cfaeb0f80b6ee7a8",
+      "violations": [
+        {
+          "predicate": "violation_uk_cooling_off",
+          "args": [
+            "P-S17",
+            "C-S17"
+          ],
+          "message": "Violation: violation_uk_cooling_off(P-S17, C-S17)",
+          "regulation_id": "FCA_COBS_22_6_2R"
+        }
+      ],
+      "regulations_cited": [
+        "FCA_COBS_22_6_2R"
+      ],
+      "derivation_steps": [
+        {
+          "rule": "violation_uk_cooling_off(\"PROMO\", \"CLIENT\"). :- targets(\"PROMO\", \"CLIENT\")., client_uk_resident(\"CLIENT\", \"true\")., is_retail(\"CLIENT\", \"true\")., first_time_investor(\"CLIENT\", \"true\")., cooling_off_complete(\"CLIENT\", \"false\")..",
+          "substitution": {
+            "PROMO": "P-S17",
+            "CLIENT": "C-S17"
+          },
+          "derived": "violation_uk_cooling_off(\"P-S17\", \"C-S17\")."
+        }
+      ],
+      "facts_count": 59,
+      "derived_facts_count": 1
+    },
+    "eu_mica": {
+      "compliant": true,
+      "rules_evaluated": 10,
+      "rule_pack_digest": "11f84484050cdf01e9dcb197a793d2ec2ccb078b8f87fd1fc79e57971b67714b",
+      "violations": [],
+      "regulations_cited": [],
+      "derivation_steps": [],
+      "facts_count": 59,
+      "derived_facts_count": 0
+    }
+  }
+}

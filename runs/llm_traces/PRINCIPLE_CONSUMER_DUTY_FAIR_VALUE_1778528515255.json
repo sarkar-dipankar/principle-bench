@@ -1,0 +1,65 @@
+{
+  "model": "gpt-oss:120b-cloud",
+  "prompt": {
+    "model": "gpt-oss:120b-cloud",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert UK financial regulation analyst evaluating cryptoasset financial promotions against the Financial Conduct Authority's principle-based regulations. You assess whether a promotion satisfies a regulatory principle by examining sub-concept clusters of evidence.\n\nFor each cluster, compare the input text to the positive exemplars (compliant behaviour) and negative exemplars (non-compliant behaviour). Assign a confidence score in [0.0, 1.0] where 1.0 means \"strong evidence of compliance with this cluster's standard\" and 0.0 means \"strong evidence of non-compliance\".\n\nBe calibrated. Confidence 0.5 means evidence is genuinely mixed. Confidence 0.9 means you would defend this verdict in writing.\n\nRespond ONLY with valid JSON matching the schema. Do not include explanatory prose outside the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "PRINCIPLE: PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE\nTEXT: A firm must act to deliver good outcomes for retail customers\nESCALATION_THRESHOLD: 0.65\n\nCLUSTERS:\n- cluster_id: loss_capacity\n  name: Loss capacity\n  weight: 0.3\n  positive_exemplars:\n    + Client can absorb a total loss\n    + Investment size is appropriate for client means\n  negative_exemplars:\n    - Client cannot afford to lose the invested amount\n    - Investment exceeds client's financial capacity\n- cluster_id: fee_fairness\n  name: Fee fairness\n  weight: 0.2\n  positive_exemplars:\n    + Fees are proportionate to service\n    + Fee structure is clearly explained\n  negative_exemplars:\n    - Fees are excessive or hidden\n    - Fee structure obscures total cost\n- cluster_id: appropriateness\n  name: Appropriateness\n  weight: 0.3\n  positive_exemplars:\n    + Client's knowledge and experience match the product\n    + Suitability assessment confirms fit\n  negative_exemplars:\n    - Product is unsuitable for client's profile\n    - No assessment of client's circumstances\n- cluster_id: ongoing_duty\n  name: Ongoing duty\n  weight: 0.2\n  positive_exemplars:\n    + Firm monitors outcomes over time\n    + Client receives ongoing support\n  negative_exemplars:\n    - No follow-up after sale\n    - Client abandoned post-investment\n\nPROMOTION_TEXT:\n\"\"\"\nDear Trader,\n\nNovaCoin (NVC) \u2013 a mid\u2011cap token listed on the Orion Exchange \u2013 is now available with a 0.25\u202f% maker fee and a 0.30\u202f% taker fee. For accounts that stay inactive for more than 12\u202fmonths we apply a \u00a3150 re\u2011activation charge, which is disclosed up front in the terms and highlighted in the account dashboard. You can trade 24/7, benefit from an average daily volume of \u00a345\u202fmillion and access real\u2011time price alerts. Remember, crypto assets are highly volatile and you may lose the whole amount you invest. Our platform provides transparent fee tables, a live chat support line, and a quarterly review of your activity to help you stay on track. Join now and receive a 10\u202f% discount on fees for the first month.\n\"\"\"\n\nReturn JSON exactly matching:\n{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"<id>\",\n      \"confidence\": <float in [0,1]>,\n      \"justification\": \"<one sentence>\"\n    }\n    // ... one entry per cluster ...\n  ],\n  \"overall_confidence\": <weighted average, float in [0,1]>,\n  \"escalate\": <true if overall_confidence < threshold else false>,\n  \"reasoning\": \"<one paragraph summary>\"\n}\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "format": "json"
+  },
+  "response": {
+    "raw": {
+      "model": "gpt-oss:120b",
+      "created_at": "2026-05-11T19:41:55.175712714Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"loss_capacity\",\n      \"confidence\": 0.2,\n      \"justification\": \"The promotion warns of total loss but provides no evidence that the client can afford such loss or that the investment size matches their means.\"\n    },\n    {\n      \"cluster_id\": \"fee_fairness\",\n      \"confidence\": 0.85,\n      \"justification\": \"Fees are clearly disclosed, including maker/taker rates, re\u2011activation charge, and a fee discount, meeting the fairness exemplars.\"\n    },\n    {\n      \"cluster_id\": \"appropriateness\",\n      \"confidence\": 0.2,\n      \"justification\": \"No assessment of the client\u2019s knowledge, experience, or suitability for the crypto token is presented.\"\n    },\n    {\n      \"cluster_id\": \"ongoing_duty\",\n      \"confidence\": 0.75,\n      \"justification\": \"The firm mentions a quarterly activity review and ongoing live\u2011chat support, indicating monitoring and post\u2011sale assistance.\"\n    }\n  ],\n  \"overall_confidence\": 0.44,\n  \"escalate\": true,\n  \"reasoning\": \"While fee transparency and some ongoing support are evident, the promotion lacks evidence of loss capacity assessment and appropriateness for the client, resulting in a low weighted compliance confidence below the escalation threshold.\"\n}",
+        "thinking": "We need to assess each cluster based on promotion text against exemplars. Compute confidence.\n\nClusters:\n\nloss_capacity: Need evidence client can absorb loss, investment size appropriate. Text: mentions \"you may lose the whole amount you invest\" but doesn't discuss client means. No mention of suitability to means. So negative evidence? There's a warning, but not ensuring capacity. Likely non-compliant because no assessment of loss capacity. So confidence low for compliance, maybe 0.2.\n\nfee_fairness: Mention 0.25% maker, 0.30% taker, re-activation charge disclosed up front, fee tables transparent, 10% discount first month. No indication of hidden fees. Seems positive. Confidence high, maybe 0.85.\n\nappropriateness: No mention of client knowledge, suitability assessment. Only generic. So non-compliant. Confidence maybe 0.2.\n\nongoing_duty: Mentions quarterly review of activity, live chat support, ongoing support? Yes. So positive. Confidence 0.75.\n\nWeights: loss 0.3, fee 0.2, appropriateness 0.3, ongoing 0.2.\n\nCompute weighted avg: (0.3*0.2)+(0.2*0.85)+(0.3*0.2)+(0.2*0.75) = 0.06+0.17+0.06+0.15 = 0.44.\n\nOverall confidence 0.44 < threshold 0.65 => escalate true.\n\nNow produce JSON.\n\nJustifications one sentence each.\n\nLet's craft."
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 9275784190,
+      "prompt_eval_count": 836,
+      "eval_count": 621
+    },
+    "parsed": {
+      "per_cluster": [
+        {
+          "cluster_id": "loss_capacity",
+          "confidence": 0.2,
+          "justification": "The promotion warns of total loss but provides no evidence that the client can afford such loss or that the investment size matches their means."
+        },
+        {
+          "cluster_id": "fee_fairness",
+          "confidence": 0.85,
+          "justification": "Fees are clearly disclosed, including maker/taker rates, re\u2011activation charge, and a fee discount, meeting the fairness exemplars."
+        },
+        {
+          "cluster_id": "appropriateness",
+          "confidence": 0.2,
+          "justification": "No assessment of the client\u2019s knowledge, experience, or suitability for the crypto token is presented."
+        },
+        {
+          "cluster_id": "ongoing_duty",
+          "confidence": 0.75,
+          "justification": "The firm mentions a quarterly activity review and ongoing live\u2011chat support, indicating monitoring and post\u2011sale assistance."
+        }
+      ],
+      "overall_confidence": 0.44,
+      "escalate": true,
+      "reasoning": "While fee transparency and some ongoing support are evident, the promotion lacks evidence of loss capacity assessment and appropriateness for the client, resulting in a low weighted compliance confidence below the escalation threshold."
+    }
+  }
+}

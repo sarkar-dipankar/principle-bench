@@ -1,0 +1,65 @@
+{
+  "model": "gpt-oss:120b-cloud",
+  "prompt": {
+    "model": "gpt-oss:120b-cloud",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert UK financial regulation analyst evaluating cryptoasset financial promotions against the Financial Conduct Authority's principle-based regulations. You assess whether a promotion satisfies a regulatory principle by examining sub-concept clusters of evidence.\n\nFor each cluster, compare the input text to the positive exemplars (compliant behaviour) and negative exemplars (non-compliant behaviour). Assign a confidence score in [0.0, 1.0] where 1.0 means \"strong evidence of compliance with this cluster's standard\" and 0.0 means \"strong evidence of non-compliance\".\n\nBe calibrated. Confidence 0.5 means evidence is genuinely mixed. Confidence 0.9 means you would defend this verdict in writing.\n\nRespond ONLY with valid JSON matching the schema. Do not include explanatory prose outside the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "PRINCIPLE: PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE\nTEXT: A firm must act to deliver good outcomes for retail customers\nESCALATION_THRESHOLD: 0.65\n\nCLUSTERS:\n- cluster_id: loss_capacity\n  name: Loss capacity\n  weight: 0.3\n  positive_exemplars:\n    + Client can absorb a total loss\n    + Investment size is appropriate for client means\n  negative_exemplars:\n    - Client cannot afford to lose the invested amount\n    - Investment exceeds client's financial capacity\n- cluster_id: fee_fairness\n  name: Fee fairness\n  weight: 0.2\n  positive_exemplars:\n    + Fees are proportionate to service\n    + Fee structure is clearly explained\n  negative_exemplars:\n    - Fees are excessive or hidden\n    - Fee structure obscures total cost\n- cluster_id: appropriateness\n  name: Appropriateness\n  weight: 0.3\n  positive_exemplars:\n    + Client's knowledge and experience match the product\n    + Suitability assessment confirms fit\n  negative_exemplars:\n    - Product is unsuitable for client's profile\n    - No assessment of client's circumstances\n- cluster_id: ongoing_duty\n  name: Ongoing duty\n  weight: 0.2\n  positive_exemplars:\n    + Firm monitors outcomes over time\n    + Client receives ongoing support\n  negative_exemplars:\n    - No follow-up after sale\n    - Client abandoned post-investment\n\nPROMOTION_TEXT:\n\"\"\"\n\ud83d\ude80 Trade spot Bitcoin (BTC) directly on our platform \u2013 designed for traders with 1\u20113\u202fyears of crypto experience. \ud83d\udcc8\n\nRisk reminder: Bitcoin prices swing sharply; you may lose more than the amount you put in, so only trade money you can comfortably afford to lose.\n\nFees (all shown up\u2011front):\n\u2022 Trade fee \u2013 0.15\u202f% of the transaction value\n\u2022 Fixed charge \u2013 \u00a32.50 per order\n\u2022 Overnight financing \u2013 0.05\u202f% per day on leveraged positions\n\nWe show the total cost before you confirm any trade, and the fee schedule is displayed on the order screen and in the app\u2019s pricing page. Our support team is available 24/7 to answer questions, and you can view your trade history at any time.\n\n[Image: simple chart of BTC price movement]\n\"\"\"\n\nReturn JSON exactly matching:\n{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"<id>\",\n      \"confidence\": <float in [0,1]>,\n      \"justification\": \"<one sentence>\"\n    }\n    // ... one entry per cluster ...\n  ],\n  \"overall_confidence\": <weighted average, float in [0,1]>,\n  \"escalate\": <true if overall_confidence < threshold else false>,\n  \"reasoning\": \"<one paragraph summary>\"\n}\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "format": "json"
+  },
+  "response": {
+    "raw": {
+      "model": "gpt-oss:120b",
+      "created_at": "2026-05-11T17:23:58.543033817Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"loss_capacity\",\n      \"confidence\": 0.7,\n      \"justification\": \"The risk reminder advises trading only money the client can afford to lose, aligning with loss\u2011capacity expectations.\"\n    },\n    {\n      \"cluster_id\": \"fee_fairness\",\n      \"confidence\": 0.9,\n      \"justification\": \"All fees are disclosed up\u2011front and displayed clearly on the order screen and pricing page.\"\n    },\n    {\n      \"cluster_id\": \"appropriateness\",\n      \"confidence\": 0.7,\n      \"justification\": \"The promotion targets traders with 1\u20113 years experience, matching knowledge level, though no formal suitability assessment is shown.\"\n    },\n    {\n      \"cluster_id\": \"ongoing_duty\",\n      \"confidence\": 0.8,\n      \"justification\": \"24/7 support and access to trade history indicate ongoing monitoring and assistance.\"\n    }\n  ],\n  \"overall_confidence\": 0.76,\n  \"escalate\": false,\n  \"reasoning\": \"The promotion generally complies with the fair\u2011value principle: it discloses fees transparently, targets an appropriate experience group, reminds customers to trade only what they can afford to lose, and provides ongoing support, resulting in a weighted confidence of 0.76, which is above the escalation threshold.\"\n}",
+        "thinking": "We need to evaluate each cluster.\n\nWe have promotion text: It mentions \"designed for traders with 1\u20113 years of crypto experience.\" That's a statement about experience level. Also risk reminder: \"you may lose more than the amount you put in, so only trade money you can comfortably afford to lose.\" Fee disclosure is clear.\n\nNow evaluate clusters:\n\nloss_capacity: Positive exemplars: Client can absorb total loss; investment size appropriate. The text includes risk reminder to only trade money you can afford to lose. That aligns with encouraging loss capacity. However it doesn't specifically say the client can absorb loss, but the risk reminder says \"you may lose more than amount you put in\" and \"only trade money you can comfortably afford to lose.\" That is decent but does not guarantee suitability; they just remind. Likely moderate compliance. Confidence maybe 0.7.\n\nfee_fairness: Text discloses fees: trade fee 0.15%, fixed charge \u00a32.50, overnight financing 0.05% per day, shown up-front, displayed on order screen and pricing page. That's positive. No hidden fees. Confidence high, maybe 0.9.\n\nappropriateness: says designed for traders with 1-3 years crypto experience. That matches knowledge/experience. It does not show suitability assessment but acknowledges target audience. Positive, but missing explicit assessment. So maybe 0.7.\n\nongoing_duty: mentions support team 24/7, view trade history any time. That's ongoing support. No follow-up after sale is not indicated. So positive. Confidence maybe 0.8.\n\nNow compute weighted average: weights sum to 1.0 (0.3+0.2+0.3+0.2=1). Weighted average = 0.3*0.7 + 0.2*0.9 + 0.3*0.7 + 0.2*0.8 = 0.21 + 0.18 + 0.21 + 0.16 = 0.76.\n\nThreshold 0.65, overall 0.76 > threshold, so not escalate. Escalate false.\n\nNow produce JSON.\n\nWe need per_cluster entries with cluster_id, confidence, justification one sentence.\n\nLet's craft:\n\nloss_capacity confidence 0.7 justification: \"The risk reminder advises trading only money the client can afford to lose, aligning with loss\u2011capacity expectations.\"\n\nfee_fairness confidence 0.9 justification: \"All fees are disclosed up\u2011front and displayed clearly on the order screen and pricing page.\"\n\nappropriateness confidence 0.7 justification: \"The promotion targets traders with 1\u20113 years experience, matching knowledge level, though no formal suitability assessment is shown.\"\n\nongoing_duty confidence 0.8 justification: \"24/7 support and access to trade history indicate ongoing monitoring and assistance.\"\n\nOverall confidence 0.76.\n\nReasoning paragraph summarizing.\n\nNow output JSON."
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 11381398626,
+      "prompt_eval_count": 838,
+      "eval_count": 908
+    },
+    "parsed": {
+      "per_cluster": [
+        {
+          "cluster_id": "loss_capacity",
+          "confidence": 0.7,
+          "justification": "The risk reminder advises trading only money the client can afford to lose, aligning with loss\u2011capacity expectations."
+        },
+        {
+          "cluster_id": "fee_fairness",
+          "confidence": 0.9,
+          "justification": "All fees are disclosed up\u2011front and displayed clearly on the order screen and pricing page."
+        },
+        {
+          "cluster_id": "appropriateness",
+          "confidence": 0.7,
+          "justification": "The promotion targets traders with 1\u20113 years experience, matching knowledge level, though no formal suitability assessment is shown."
+        },
+        {
+          "cluster_id": "ongoing_duty",
+          "confidence": 0.8,
+          "justification": "24/7 support and access to trade history indicate ongoing monitoring and assistance."
+        }
+      ],
+      "overall_confidence": 0.76,
+      "escalate": false,
+      "reasoning": "The promotion generally complies with the fair\u2011value principle: it discloses fees transparently, targets an appropriate experience group, reminds customers to trade only what they can afford to lose, and provides ongoing support, resulting in a weighted confidence of 0.76, which is above the escalation threshold."
+    }
+  }
+}

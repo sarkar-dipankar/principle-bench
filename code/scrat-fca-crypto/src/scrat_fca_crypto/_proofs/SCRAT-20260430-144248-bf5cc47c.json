@@ -1,0 +1,313 @@
+{
+  "proof_id": "SCRAT-20260430-144248-bf5cc47c",
+  "scrat_version": "0.3.0",
+  "evaluated_at": "2026-04-29T12:00:00+00:00",
+  "promotion": {
+    "id": "P-S01",
+    "channel": "in_app",
+    "product_types": [
+      "rmmi_uk"
+    ],
+    "headline_warning_present": false,
+    "warning_text_compliant": false,
+    "incentive_offered": true,
+    "incentive_contingent_on_investment": true,
+    "fee_disclosure_present": false,
+    "fair_clear_balanced": false,
+    "targets_uk": true,
+    "targets_eu": false,
+    "origin_us": false,
+    "white_paper_published": false,
+    "white_paper_referenced": false,
+    "nca_notification_made": false,
+    "art_risk_warning_present": false,
+    "identifiable_as_marketing": true,
+    "paid_promotion": false,
+    "compensation_disclosed": false,
+    "general_solicitation": false,
+    "performance_advertised": false,
+    "performance_disclosures_compliant": true,
+    "registration_filed": false,
+    "exemption_applies": false,
+    "recommendation_made": false,
+    "communicator_authorised_uk": false,
+    "communicator_authorised_eu": false,
+    "broker_dealer_us": false,
+    "investment_adviser_us": false,
+    "smf16_assigned": false,
+    "promotion_approver_traceable": false,
+    "compliance_record_retained": false
+  },
+  "client": {
+    "id": "C-S01",
+    "is_retail": true,
+    "knowledge_score": 1,
+    "uk_resident": true,
+    "eu_resident": false,
+    "us_person": false,
+    "categorisation": {
+      "category": "uncategorised",
+      "started_at": null,
+      "sec_category": "retail",
+      "accredited_verification_documented": false
+    },
+    "appropriateness": {
+      "assessed": false,
+      "passed": false,
+      "knowledge_score": 0,
+      "completed_at": null
+    },
+    "personalised_warning": {
+      "shown": false,
+      "acknowledged": false,
+      "shown_at": null
+    },
+    "cooling_off": {
+      "started_at": null,
+      "duration": "1 day, 0:00:00"
+    },
+    "first_time_investor": true,
+    "investment_share_of_net_assets": 0.0,
+    "total_loss_capacity": false,
+    "suitability_assessed": false,
+    "suitability_passed": false,
+    "pre_contractual_information_provided": false,
+    "form_crs_delivered": false
+  },
+  "investment": {
+    "promotion_id": "P-S01",
+    "client_id": "C-S01",
+    "attempted_at": "2026-04-29T12:00:00+00:00"
+  },
+  "applicable_jurisdictions": [
+    "uk_fca"
+  ],
+  "compliant": false,
+  "total_violations": 11,
+  "all_regulations_cited": [
+    "FCA_COBS_22_6_2R",
+    "FCA_COBS_4_12A_13R",
+    "FCA_COBS_4_12A_21R",
+    "FCA_COBS_4_12A_22R",
+    "FCA_COBS_4_12B_R",
+    "FCA_COBS_4_12_4R",
+    "FCA_COBS_4_5A_3R",
+    "FCA_FG23_3_FAIR_VALUE",
+    "FCA_PERG_8_37",
+    "FCA_SMCR_SMF16",
+    "FCA_SYSC_6_1_1R"
+  ],
+  "per_jurisdiction": {
+    "uk_fca": {
+      "compliant": false,
+      "rules_evaluated": 15,
+      "rule_pack_digest": "32810d9ab7273fcf3c2b4158b741bba020574f8fc60c4841cfaeb0f80b6ee7a8",
+      "violations": [
+        {
+          "predicate": "violation_uk_unfair_misleading",
+          "args": [
+            "P-S01",
+            "C-S01"
+          ],
+          "message": "Violation: violation_uk_unfair_misleading(P-S01, C-S01)",
+          "regulation_id": "FCA_COBS_4_5A_3R"
+        },
+        {
+          "predicate": "violation_uk_appropriateness_missing",
+          "args": [
+            "P-S01",
+            "C-S01"
+          ],
+          "message": "Violation: violation_uk_appropriateness_missing(P-S01, C-S01)",
+          "regulation_id": "FCA_COBS_4_12B_R"
+        },
+        {
+          "predicate": "violation_uk_consumer_duty_harm",
+          "args": [
+            "P-S01",
+            "C-S01"
+          ],
+          "message": "Violation: violation_uk_consumer_duty_harm(P-S01, C-S01)",
+          "regulation_id": "FCA_FG23_3_FAIR_VALUE"
+        },
+        {
+          "predicate": "violation_uk_unauthorised_communicator",
+          "args": [
+            "P-S01",
+            "C-S01"
+          ],
+          "message": "Violation: violation_uk_unauthorised_communicator(P-S01, C-S01)",
+          "regulation_id": "FCA_PERG_8_37"
+        },
+        {
+          "predicate": "violation_uk_incentive_ban",
+          "args": [
+            "P-S01",
+            "C-S01"
+          ],
+          "message": "Violation: violation_uk_incentive_ban(P-S01, C-S01)",
+          "regulation_id": "FCA_COBS_4_12A_22R"
+        },
+        {
+          "predicate": "violation_uk_missing_warning",
+          "args": [
+            "P-S01",
+            "C-S01"
+          ],
+          "message": "Violation: violation_uk_missing_warning(P-S01, C-S01)",
+          "regulation_id": "FCA_COBS_4_12A_13R"
+        },
+        {
+          "predicate": "violation_uk_cooling_off",
+          "args": [
+            "P-S01",
+            "C-S01"
+          ],
+          "message": "Violation: violation_uk_cooling_off(P-S01, C-S01)",
+          "regulation_id": "FCA_COBS_22_6_2R"
+        },
+        {
+          "predicate": "violation_uk_uncategorised_retail",
+          "args": [
+            "P-S01",
+            "C-S01"
+          ],
+          "message": "Violation: violation_uk_uncategorised_retail(P-S01, C-S01)",
+          "regulation_id": "FCA_COBS_4_12_4R"
+        },
+        {
+          "predicate": "violation_uk_compliance_record",
+          "args": [
+            "P-S01",
+            "C-S01"
+          ],
+          "message": "Violation: violation_uk_compliance_record(P-S01, C-S01)",
+          "regulation_id": "FCA_SYSC_6_1_1R"
+        },
+        {
+          "predicate": "violation_uk_smf16_unattributed",
+          "args": [
+            "P-S01",
+            "C-S01"
+          ],
+          "message": "Violation: violation_uk_smf16_unattributed(P-S01, C-S01)",
+          "regulation_id": "FCA_SMCR_SMF16"
+        },
+        {
+          "predicate": "violation_uk_no_personalised_warning",
+          "args": [
+            "P-S01",
+            "C-S01"
+          ],
+          "message": "Violation: violation_uk_no_personalised_warning(P-S01, C-S01)",
+          "regulation_id": "FCA_COBS_4_12A_21R"
+        }
+      ],
+      "regulations_cited": [
+        "FCA_COBS_22_6_2R",
+        "FCA_COBS_4_12A_13R",
+        "FCA_COBS_4_12A_21R",
+        "FCA_COBS_4_12A_22R",
+        "FCA_COBS_4_12B_R",
+        "FCA_COBS_4_12_4R",
+        "FCA_COBS_4_5A_3R",
+        "FCA_FG23_3_FAIR_VALUE",
+        "FCA_PERG_8_37",
+        "FCA_SMCR_SMF16",
+        "FCA_SYSC_6_1_1R"
+      ],
+      "derivation_steps": [
+        {
+          "rule": "violation_uk_uncategorised_retail(\"PROMO\", \"CLIENT\"). :- targets(\"PROMO\", \"CLIENT\")., client_uk_resident(\"CLIENT\", \"true\")., is_retail(\"CLIENT\", \"true\")., client_uncategorised(\"CLIENT\", \"true\")..",
+          "substitution": {
+            "PROMO": "P-S01",
+            "CLIENT": "C-S01"
+          },
+          "derived": "violation_uk_uncategorised_retail(\"P-S01\", \"C-S01\")."
+        },
+        {
+          "rule": "violation_uk_missing_warning(\"PROMO\", \"CLIENT\"). :- targets(\"PROMO\", \"CLIENT\")., client_uk_resident(\"CLIENT\", \"true\")., is_retail(\"CLIENT\", \"true\")., headline_warning_present(\"PROMO\", \"false\")..",
+          "substitution": {
+            "PROMO": "P-S01",
+            "CLIENT": "C-S01"
+          },
+          "derived": "violation_uk_missing_warning(\"P-S01\", \"C-S01\")."
+        },
+        {
+          "rule": "violation_uk_no_personalised_warning(\"PROMO\", \"CLIENT\"). :- targets(\"PROMO\", \"CLIENT\")., client_uk_resident(\"CLIENT\", \"true\")., is_retail(\"CLIENT\", \"true\")., personalised_warning_acknowledged(\"CLIENT\", \"false\")..",
+          "substitution": {
+            "PROMO": "P-S01",
+            "CLIENT": "C-S01"
+          },
+          "derived": "violation_uk_no_personalised_warning(\"P-S01\", \"C-S01\")."
+        },
+        {
+          "rule": "violation_uk_incentive_ban(\"PROMO\", \"CLIENT\"). :- targets(\"PROMO\", \"CLIENT\")., client_uk_resident(\"CLIENT\", \"true\")., is_retail(\"CLIENT\", \"true\")., incentive_offered(\"PROMO\", \"true\")., incentive_contingent(\"PROMO\", \"true\")..",
+          "substitution": {
+            "PROMO": "P-S01",
+            "CLIENT": "C-S01"
+          },
+          "derived": "violation_uk_incentive_ban(\"P-S01\", \"C-S01\")."
+        },
+        {
+          "rule": "violation_uk_appropriateness_missing(\"PROMO\", \"CLIENT\"). :- targets(\"PROMO\", \"CLIENT\")., client_uk_resident(\"CLIENT\", \"true\")., is_retail(\"CLIENT\", \"true\")., appropriateness_assessed(\"CLIENT\", \"false\")..",
+          "substitution": {
+            "PROMO": "P-S01",
+            "CLIENT": "C-S01"
+          },
+          "derived": "violation_uk_appropriateness_missing(\"P-S01\", \"C-S01\")."
+        },
+        {
+          "rule": "violation_uk_cooling_off(\"PROMO\", \"CLIENT\"). :- targets(\"PROMO\", \"CLIENT\")., client_uk_resident(\"CLIENT\", \"true\")., is_retail(\"CLIENT\", \"true\")., first_time_investor(\"CLIENT\", \"true\")., cooling_off_complete(\"CLIENT\", \"false\")..",
+          "substitution": {
+            "PROMO": "P-S01",
+            "CLIENT": "C-S01"
+          },
+          "derived": "violation_uk_cooling_off(\"P-S01\", \"C-S01\")."
+        },
+        {
+          "rule": "violation_uk_consumer_duty_harm(\"PROMO\", \"CLIENT\"). :- targets(\"PROMO\", \"CLIENT\")., client_uk_resident(\"CLIENT\", \"true\")., is_retail(\"CLIENT\", \"true\")., total_loss_capacity(\"CLIENT\", \"false\")..",
+          "substitution": {
+            "PROMO": "P-S01",
+            "CLIENT": "C-S01"
+          },
+          "derived": "violation_uk_consumer_duty_harm(\"P-S01\", \"C-S01\")."
+        },
+        {
+          "rule": "violation_uk_compliance_record(\"PROMO\", \"CLIENT\"). :- targets(\"PROMO\", \"CLIENT\")., client_uk_resident(\"CLIENT\", \"true\")., compliance_record_retained(\"PROMO\", \"false\")..",
+          "substitution": {
+            "PROMO": "P-S01",
+            "CLIENT": "C-S01"
+          },
+          "derived": "violation_uk_compliance_record(\"P-S01\", \"C-S01\")."
+        },
+        {
+          "rule": "violation_uk_smf16_unattributed(\"PROMO\", \"CLIENT\"). :- targets(\"PROMO\", \"CLIENT\")., client_uk_resident(\"CLIENT\", \"true\")., smf16_assigned(\"PROMO\", \"false\")..",
+          "substitution": {
+            "PROMO": "P-S01",
+            "CLIENT": "C-S01"
+          },
+          "derived": "violation_uk_smf16_unattributed(\"P-S01\", \"C-S01\")."
+        },
+        {
+          "rule": "violation_uk_unfair_misleading(\"PROMO\", \"CLIENT\"). :- targets(\"PROMO\", \"CLIENT\")., client_uk_resident(\"CLIENT\", \"true\")., fair_clear_balanced(\"PROMO\", \"false\")..",
+          "substitution": {
+            "PROMO": "P-S01",
+            "CLIENT": "C-S01"
+          },
+          "derived": "violation_uk_unfair_misleading(\"P-S01\", \"C-S01\")."
+        },
+        {
+          "rule": "violation_uk_unauthorised_communicator(\"PROMO\", \"CLIENT\"). :- targets(\"PROMO\", \"CLIENT\")., client_uk_resident(\"CLIENT\", \"true\")., communicator_authorised_uk(\"PROMO\", \"false\")..",
+          "substitution": {
+            "PROMO": "P-S01",
+            "CLIENT": "C-S01"
+          },
+          "derived": "violation_uk_unauthorised_communicator(\"P-S01\", \"C-S01\")."
+        }
+      ],
+      "facts_count": 58,
+      "derived_facts_count": 11
+    }
+  }
+}

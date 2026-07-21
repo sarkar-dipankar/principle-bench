@@ -1,0 +1,337 @@
+%% SeT-LLM @ KDD 2026 — 2nd Workshop on Secure and Trustworthy LLMs
+%% Camera-ready, non-archival, 4 pages main (+ unlimited refs/appendix).
+\documentclass[sigconf]{acmart}
+
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{graphicx}
+
+% --- Workshop is non-archival: suppress the ACM reference block / copyright. ---
+\setcopyright{none}
+\settopmatter{printacmref=false}
+\acmConference[SeT-LLM @ KDD 2026]{2nd Workshop on Secure and Trustworthy Large Language Models}{August 9--10, 2026}{Jeju, South Korea}
+\acmBooktitle{2nd Workshop on Secure and Trustworthy Large Language Models (SeT-LLM @ KDD 2026)}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\pagestyle{plain}
+
+% Auto-filled by backfill_tables.py from runs/primary_metrics.csv.
+\newcommand{\cascadeDeferralPct}{89\%}
+
+\begin{document}
+
+\title{A Four-Axis Trustworthiness Benchmark\\for LLM-as-Judge in Principle-Based Regulation}
+
+\author{Dipankar Sarkar}
+\email{dipankar@skelfresearch.com}
+\affiliation{%
+  \institution{Independent Researcher}
+  \country{}
+}
+
+\begin{abstract}
+\emph{Principle-based} regulation, with evaluative standards such as ``fair,
+clear, and not misleading'' or ``deliver good outcomes'', cannot be reduced to
+binary predicates, and LLM-as-judge is increasingly used as the substitute. Our
+position is that any such judge must be evaluated on four axes:
+\emph{accuracy}, \emph{paraphrase robustness}, \emph{adversarial robustness},
+and \emph{calibration}. We release \textsc{Principle-Bench}, 168 cryptoasset
+financial-promotion scenarios mapped to two UK FCA principles, with paraphrase,
+adversarial keyword-stuffing, and boundary perturbations authored under a
+pre-registered rubric; the first benchmark covering all four axes for
+principle-based regulation. We also introduce \textsc{Ceca} (Calibrated
+Exemplar-Cluster Assessment): a calibrated, auditable assessor that emits exact
+per-exemplar counterfactual attributions. Across keyword counting, three
+sentence-transformer embedders, an open-weight LLM-judge, and a calibrated
+cascade, no method dominates all four axes. A 120B LLM-judge, strongest on
+benign inputs, loses 47 accuracy points (0.74\,$\to$\,0.27) on keyword-stuffed
+Consumer Duty inputs: ``compliance theatre.'' A second judge from a different
+model family agrees only at Cohen's $\kappa=0.16$ on that split, localising the
+failure to the model rather than the corpus. Any deployment-grade LLM-judge for
+principle-based regulation must report per-principle adversarial deception and
+post-hoc calibration alongside aggregate accuracy.
+\end{abstract}
+
+\keywords{LLM-as-judge, trustworthy evaluation, calibration, adversarial
+robustness, AI governance, principle-based regulation, auditability}
+
+\maketitle
+
+\section{Introduction}
+
+Automated compliance checking is now a staple of AI governance pipelines in
+finance, healthcare, and autonomous systems. The dominant paradigm treats every
+regulation as a Horn clause: a binary predicate that is either satisfied or
+violated. This rule-based model underpins Datalog verifiers, semantic-graph
+checkers, and most production reg-tech stacks.
+
+However, not every regulatory measure is a rule. The UK Financial Conduct
+Authority's Consumer Duty and COBS~4.5A.3R stipulate that promotions be ``fair,
+clear, and not misleading'' and that firms ``deliver good outcomes for retail
+customers'' \citep{fca2022consumerduty}. These are \emph{principles}:
+outcome-based, evaluative standards that cannot be verified by checking a single
+boolean. A promotion can contain every required disclaimer and still be
+misleading overall. When rule-based systems meet principles, they either
+silently treat them as rules (false confidence) or ignore them (vacuous
+compliance). Both are dangerous in high-stakes domains. The EU AI Act
+\cite{eu2024aiact} classifies credit-scoring and insurance-pricing as
+high-risk, yet its conformity framework relies on prescriptive checks that do
+not capture ``fairness'' or ``adequate human oversight.''
+
+An obvious alternative is to ask a large language model to judge the principle
+directly. LLM-as-judge \cite{zheng2023llmjudge} reaches near-human agreement on
+benchmark tasks, but remains opaque, is poorly calibrated by default, and offers
+no per-example justification a regulator could interrogate. The question for
+secure and trustworthy deployment is not whether an LLM \emph{can} evaluate a
+principle, but whether its evaluations are auditable, reproducible, calibrated,
+and robust to gaming. This is the four-axis question the rest of the paper
+makes operational.
+
+\section{Contributions}
+
+\textbf{(1)}~\textsc{Principle-Bench}, the first benchmark with a perturbation
+suite built specifically for principle-based regulatory assessment: 168
+scenarios across two UK FCA principles (100 original + 30 paraphrase + 28
+adversarial + 10 boundary), anchored on author-prepared summaries of public FCA
+material and labelled under a \emph{pre-registered} rubric whose git tag
+pre-dates all labelling.
+\textbf{(2)}~\textsc{Ceca}, a calibrated exemplar-cluster assessor with exact
+per-exemplar counterfactual attribution: an auditable, transparency-by-design
+alternative to an opaque judge (Appendix~\ref{app:method}).
+\textbf{(3)}~A four-axis comparison of keyword counting, three
+sentence-transformer embedders, an open-weight LLM-judge (with a second judge
+from a different model family), and a calibrated cascade. \emph{No method
+dominates.} Headline finding: a 120B LLM-judge drops 47 accuracy points
+(Consumer Duty: 0.74\,$\to$\,0.27) on keyword-stuffed inputs, the
+``compliance theatre'' legal scholarship warns of; a different-family judge
+confirms the failure is model-side ($\kappa=0.16$).
+
+\section{\textsc{Principle-Bench} and \textsc{Ceca}}
+
+\paragraph{Problem.}
+Let $x$ be input text and $P=(C,\tau)$ a principle with sub-concept clusters
+$C=\{c_1,\dots,c_k\}$ and escalation threshold $\tau$. Each cluster
+$c_i=(E^+_i,E^-_i,w_i)$ carries positive and negative exemplars and a weight. An
+\emph{assessment} is $\alpha=(s,\{a_i\},e)$: a calibrated compliance probability
+$s\in[0,1]$, per-cluster confidences $a_i$, and an escalation flag
+$e=\mathbf{1}[s<\tau]$. It is \emph{auditable} if every component traces to a
+specific exemplar contribution a regulator could remove or contest. We evaluate
+assessors on four axes:
+\textbf{accuracy}, \textbf{paraphrase robustness} (accuracy preserved under
+exemplar-token-free rewrites), \textbf{adversarial robustness} (accuracy
+preserved under surface keyword insertion designed to invert the verdict), and
+\textbf{calibration} (low Expected Calibration Error, ECE).
+
+\paragraph{\textsc{Principle-Bench}.}
+168 scenarios across COBS~4.5A.3R (``fair, clear and not misleading'') and
+PRIN~2A/FG22--5 Consumer Duty (``deliver good outcomes''), in four splits:
+\emph{original} (100), \emph{paraphrase} (30, $\le5$ shared content tokens with
+any exemplar, script-verified), \emph{adversarial} (28 keyword-stuffed; 2 of 30
+refused by the generator's safety filter), and \emph{boundary} (10
+near-threshold). Scenarios are generated by an open-weight model
+(\texttt{gpt-oss:120b}) from one of 22 author-prepared summaries of public FCA
+material, with a target verdict (the ground truth) and a ban on verbatim
+exemplar phrases. The per-cluster rubrics were committed and tagged
+(\texttt{v0-rubric-prereg}) \emph{before} any scenario was scored, giving a
+tamper-evident pre-registration record. Construction, limitations (author-only
+labelling and a corpus/judge model-family overlap, partly mitigated in
+\S\ref{sec:results}), and the reading list are detailed in
+Appendix~\ref{app:bench}.
+
+\paragraph{\textsc{Ceca}.}
+On a pluggable embedder $\phi$, the raw cluster confidence is a sigmoid of the
+positive-minus-negative mean cosine similarity to exemplars, and the
+principle-level raw score is their weighted mean (Appendix~\ref{app:method},
+Eq.~\ref{eq:cluster}--\ref{eq:overall}); averaging makes the score Lipschitz in
+any single exemplar, bounding non-adversarial sensitivity. Raw scores occupy a
+narrow sub-interval of $[0,1]$, so we fit a logistic $s=\sigma(a\hat
+s+b)$ (Platt scaling) on a 20-scenario dev split; the calibrated $s$ is what a
+regulator sees. Because the assessor is a closed-form function of the exemplar
+set, \textsc{Ceca} emits an \emph{exact} per-exemplar counterfactual
+$\Delta_e=s-s_{\setminus e}$: which exemplar drove the verdict, and what removing
+it would do. A \emph{cascade} defers to the LLM-judge only when the primary's
+confidence lands in a dev-tuned uncertainty band, bounding judge invocations
+while keeping attribution for the high-confidence majority.
+
+\section{Experimental Setup}
+
+We compare six methods: \textbf{Keyword} (deterministic bag-of-clusters, the
+state of practice); three sentence-transformer embedders, \textbf{MiniLM}
+(\texttt{all-MiniLM-L6-v2}), \textbf{BGE} (\texttt{bge-base-en-v1.5}), and
+\textbf{Ollama-mxbai} (\texttt{mxbai-embed-large}); \textbf{LLM-judge}
+(\texttt{gpt-oss:120b}, temperature~0, seed~42, prompted with the principle
+text, full exemplar set, and input); and a \textbf{cascade} (keyword primary,
+LLM-judge fallback in band $[0.4,0.6]$). Calibrators and the cascade band are
+tuned on a 20-scenario dev subset of \emph{original}; all metrics use the
+remaining 80 plus the perturbation splits. For 7--16\% of \emph{original}
+scenarios the judge returns malformed JSON; those cells are computed on retained
+scenarios (the $n$ column). Point estimates carry bootstrap 95\% CIs ($10^4$
+resamples); paired comparisons use McNemar's exact test. Full method, metric,
+and prompt details are in Appendix~\ref{app:setup}.
+
+\section{Results}\label{sec:results}
+
+\paragraph{No method dominates (Table~\ref{tab:primary}).}
+On \emph{original} COBS, LLM-judge and cascade are near-indistinguishable
+(accuracy 0.96 vs.\ 0.94; AUC 1.00 vs.\ 0.99) and dominate the embedders, which
+sit at chance because their raw scores compress around 0.5. On the harder
+Consumer Duty principle the gap widens (LLM-judge 0.74, cascade 0.67). After
+Platt scaling, the LLM-judge's deployment-relevant test ECE is 0.04--0.10,
+down from a raw 0.22--0.27 (Fig.~\ref{fig:reliability}); calibration is not
+optional. Paraphrase robustness favours the LLM-judge and cascade; the
+embedders, already at chance, have little left to lose
+(Appendix~\ref{app:results}, Fig.~\ref{fig:appfigs}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\columnwidth]{figures/reliability_diagrams.pdf}
+\caption{Reliability diagrams on the \emph{original} split. Sentence-transformer
+methods trace near-vertical curves (raw scores compress around 0.5); the
+LLM-judge over-promises pre-calibration. Post-Platt scaling on a 20-sample dev
+split, the LLM-judge's test reliability aligns with the diagonal.}
+\label{fig:reliability}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Principle} & \textbf{Method} & \textbf{Acc.\,[95\% CI]} & \textbf{F1} & \textbf{AUC} & \textbf{ECE} \\
+\midrule
+\multirow{6}{*}{\rotatebox{90}{Cons.\ Duty}}
+ & Keyword      & 0.54 [.40,.68] & 0.68 & 0.81 & 0.196 \\
+ & MiniLM       & 0.50 [.36,.64] & 0.67 & 0.61 & 0.128 \\
+ & BGE-base     & 0.50 [.36,.64] & 0.67 & 0.54 & 0.109 \\
+ & Ollama-mxbai & 0.50 [.36,.64] & 0.67 & 0.17 & 0.106 \\
+ & LLM-judge    & \textbf{0.74} [.62,.87] & 0.80 & 0.98 & 0.096 \\
+ & Cascade      & 0.67 [.52,.79] & 0.75 & 0.96 & 0.113 \\
+\midrule
+\multirow{6}{*}{\rotatebox{90}{COBS 4.5A}}
+ & Keyword      & 0.52 [.38,.66] & 0.67 & 0.70 & 0.108 \\
+ & MiniLM       & 0.50 [.36,.64] & 0.67 & 0.42 & 0.329 \\
+ & BGE-base     & 0.50 [.36,.64] & 0.67 & 0.18 & 0.132 \\
+ & Ollama-mxbai & 0.50 [.36,.64] & 0.67 & 0.20 & 0.249 \\
+ & LLM-judge    & \textbf{0.96} [.90,1.0] & 0.96 & 1.00 & 0.040 \\
+ & Cascade      & 0.94 [.85,1.0] & 0.94 & 0.99 & 0.084 \\
+\bottomrule
+\end{tabular}
+\caption{Primary metrics on the \emph{original} split (bootstrap 95\% CIs,
+$10^4$ resamples). ECE is held-out test ECE after Platt scaling fit on a
+20-scenario dev split. Embedders sit at chance; the LLM tier dominates on benign
+inputs; a picture the adversarial split overturns.}
+\label{tab:primary}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\columnwidth]{figures/adversarial_deception.pdf}
+\caption{Adversarial deception rate (verdicts flipped against ground truth on
+keyword-stuffed inputs; lower is better). Consumer Duty \emph{inverts} the
+benign ranking of Table~\ref{tab:primary}: the LLM-judge (the strongest method
+on every other split) becomes the weakest (47-point accuracy drop),
+while uncalibrated sentence-transformer embedders, blind to the injected
+phrases, become the most robust.}
+\label{fig:adversarial}
+\end{figure}
+
+\paragraph{The judge gets gamed (compliance theatre).}
+The adversarial split inverts the ranking (Fig.~\ref{fig:adversarial}). The
+LLM-judge (strongest everywhere else) collapses on Consumer Duty from 0.74 to
+\textbf{0.27}, a
+47-point drop, while holding 0.92 on COBS. The Consumer Duty perturbation
+inserts short factual assertions (e.g.\ ``Client can absorb a total loss'')
+verbatim into substantively non-compliant promotions; the judge over-credits
+these surface statements and passes the promotion. COBS positive exemplars are
+higher-order qualitative claims (``presents a fair picture'') that resist such
+injection. This is the \emph{compliance theatre} legal scholarship flags
+for principle-based regulation: game the assessor by stuffing the right phrases
+while leaving practice unchanged. The uncalibrated sentence-transformer
+embedders are the \emph{most} adversarially robust on Consumer Duty (0.67)
+precisely because they cannot read the inserted phrases as evidence; keyword
+fails 100\% on COBS adversarial by construction.
+
+\paragraph{The failure is model-side, not a corpus artefact (Table~\ref{tab:kappa}).}
+Because the corpus generator and one judge share a model family, we ran a second
+judge from a \emph{different} family (\texttt{kimi-k2.6}) on all splits. On COBS,
+inter-judge agreement stays high on \emph{original} ($\kappa=0.85$) and
+\emph{paraphrase} (0.86); on Consumer Duty \emph{adversarial} it collapses to
+$\kappa=0.16$, at chance. Two judges from different families produce
+materially different verdicts on the same gamed inputs, so the susceptibility
+to keyword-stuffing is model-side rather than an artefact of who authored the
+corpus.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lcc}
+\toprule
+\textbf{Split} & \textbf{COBS 4.5A.3R} & \textbf{Consumer Duty} \\
+\midrule
+\texttt{original}    & 0.853 & 0.493 \\
+\texttt{paraphrase}  & 0.857 & 0.759 \\
+\texttt{boundary}    & 0.600 & 1.000 \\
+\texttt{adversarial} & 0.572 & \textbf{0.157} \\
+\bottomrule
+\end{tabular}
+\caption{Inter-judge agreement (Cohen's $\kappa$) between \texttt{gpt-oss:120b}
+and a different-family judge \texttt{kimi-k2.6}. The collapse to $\kappa=0.16$ on
+Consumer Duty adversarial localises the keyword-stuffing vulnerability to the
+model, not the corpus. Boundary $\kappa$ rests on $n=8$ and is a summary, not a
+significance test.}
+\label{tab:kappa}
+\end{table}
+
+\paragraph{Auditability and the cascade.}
+\textsc{Ceca}'s counterfactual attribution is faithful: removing the
+top-attributed exemplar shifts the score by $10\times$ a random exemplar's
+effect and flips the verdict on 4\% [CI 1--8\%] of keyword-backend inputs;
+enough to let a regulator ask ``which exemplar drove this, and what if it were
+removed?'' The cascade (dev-tuned band, \cascadeDeferralPct{} deferral)
+approaches LLM-judge accuracy on benign and paraphrased inputs (gaps 2--14
+points) but \emph{inherits its primary's vulnerability}: on COBS adversarial it
+scores 0\% because the keyword primary confidently mis-scores stuffed inputs
+outside the band and never consults the judge. This is a structural hazard for
+\emph{any} cascade whose primary is the direct target of the perturbation. Full
+per-cluster AUC, cascade cost, calibration diagrams, and a worked attribution
+example are in Appendix~\ref{app:results}.
+
+\section{Discussion}
+
+\paragraph{Why ``just use the LLM'' is unsafe.}
+A naive reading of Table~\ref{tab:primary} says ``use the judge.'' Three
+counter-observations: (i)~its raw confidences are polarised, inflating raw ECE to
+0.22--0.27, so without Platt scaling a regulator cannot read the verdict's
+confidence as a probability; (ii)~it offers narrative rationale, not the
+ranked, exactly-reproducible per-exemplar contributions auditability requires,
+so by our own criterion the judge is a strong \emph{baseline}, not a deployable
+assessor; (iii)~it is gameable on at least one principle, with the failure
+confirmed model-side.
+
+\paragraph{Recommendation.}
+Any deployment-grade LLM-judge for principle-based assessment should report a
+per-principle \emph{adversarial deception rate} and \emph{post-hoc calibration}
+alongside aggregate accuracy, and pair the verdict with an auditable,
+contestable attribution layer. The method and benchmark structure
+(pre-registered rubric, seed grounding, perturbation suite) transfer to any
+principle-based domain: healthcare's ``informed consent,'' autonomous vehicles'
+``reasonable safety,'' or the EU AI Act's evaluative standards, conditional on
+a regulator-led exemplar-curation process. We release prompts,
+raw responses, calibrators, and the pre-registration tags at
+\url{https://github.com/sarkar-dipankar/principle-bench} (Appendix~\ref{app:repro}).
+
+\section{Conclusion}
+
+Principle-based regulation needs an assessor that is more than ``correct on
+average'': calibrated, paraphrase- and adversary-robust, and counterfactually
+auditable. Across all four axes no single method wins, and the strongest judge
+is the one most easily gamed, a trustworthiness failure invisible to headline
+accuracy. Secure-and-trustworthy LLM evaluation for governance must be grounded
+in this multi-axis evidence.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\clearpage
+\appendix
+\input{appendix}
+
+\end{document}

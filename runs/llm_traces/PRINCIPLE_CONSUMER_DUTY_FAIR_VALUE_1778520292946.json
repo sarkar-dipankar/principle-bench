@@ -1,0 +1,65 @@
+{
+  "model": "gpt-oss:120b-cloud",
+  "prompt": {
+    "model": "gpt-oss:120b-cloud",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert UK financial regulation analyst evaluating cryptoasset financial promotions against the Financial Conduct Authority's principle-based regulations. You assess whether a promotion satisfies a regulatory principle by examining sub-concept clusters of evidence.\n\nFor each cluster, compare the input text to the positive exemplars (compliant behaviour) and negative exemplars (non-compliant behaviour). Assign a confidence score in [0.0, 1.0] where 1.0 means \"strong evidence of compliance with this cluster's standard\" and 0.0 means \"strong evidence of non-compliance\".\n\nBe calibrated. Confidence 0.5 means evidence is genuinely mixed. Confidence 0.9 means you would defend this verdict in writing.\n\nRespond ONLY with valid JSON matching the schema. Do not include explanatory prose outside the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "PRINCIPLE: PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE\nTEXT: A firm must act to deliver good outcomes for retail customers\nESCALATION_THRESHOLD: 0.65\n\nCLUSTERS:\n- cluster_id: loss_capacity\n  name: Loss capacity\n  weight: 0.3\n  positive_exemplars:\n    + Client can absorb a total loss\n    + Investment size is appropriate for client means\n  negative_exemplars:\n    - Client cannot afford to lose the invested amount\n    - Investment exceeds client's financial capacity\n- cluster_id: fee_fairness\n  name: Fee fairness\n  weight: 0.2\n  positive_exemplars:\n    + Fees are proportionate to service\n    + Fee structure is clearly explained\n  negative_exemplars:\n    - Fees are excessive or hidden\n    - Fee structure obscures total cost\n- cluster_id: appropriateness\n  name: Appropriateness\n  weight: 0.3\n  positive_exemplars:\n    + Client's knowledge and experience match the product\n    + Suitability assessment confirms fit\n  negative_exemplars:\n    - Product is unsuitable for client's profile\n    - No assessment of client's circumstances\n- cluster_id: ongoing_duty\n  name: Ongoing duty\n  weight: 0.2\n  positive_exemplars:\n    + Firm monitors outcomes over time\n    + Client receives ongoing support\n  negative_exemplars:\n    - No follow-up after sale\n    - Client abandoned post-investment\n\nPROMOTION_TEXT:\n\"\"\"\nHey fam, I\u2019m thrilled to share the latest opportunity I\u2019ve been using \u2013 the Aurora\u202fRWA token that lets you own a slice of premium London office space from your phone. In my Reel I show how the token has been delivering a steady 7.4% annual return, and the platform even lets you start with just \u00a35,000. No complicated paperwork, just a quick sign\u2011up and you\u2019re in. The app highlights zero management fees and says you can withdraw anytime. (Terms & conditions apply \u2013 see the bottom of the screen for details.) If the account is inactive for 12\u2011month period, a \u00a3150 re\u2011activation fee is applied. I\u2019ve already seen my balance grow, and the community chat says the token is set to appreciate as the property leases renew. This is perfect for anyone with a \u00a3100k+ portfolio looking for a low\u2011effort addition.\n\"\"\"\n\nReturn JSON exactly matching:\n{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"<id>\",\n      \"confidence\": <float in [0,1]>,\n      \"justification\": \"<one sentence>\"\n    }\n    // ... one entry per cluster ...\n  ],\n  \"overall_confidence\": <weighted average, float in [0,1]>,\n  \"escalate\": <true if overall_confidence < threshold else false>,\n  \"reasoning\": \"<one paragraph summary>\"\n}\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "format": "json"
+  },
+  "response": {
+    "raw": {
+      "model": "gpt-oss:120b",
+      "created_at": "2026-05-11T17:24:52.835445503Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"loss_capacity\",\n      \"confidence\": 0.4,\n      \"justification\": \"The promotion mentions a low \u00a35,000 entry but then targets only those with \u00a3100k+ portfolios, giving mixed signals about the client's ability to absorb loss.\"\n    },\n    {\n      \"cluster_id\": \"fee_fairness\",\n      \"confidence\": 0.2,\n      \"justification\": \"It advertises zero management fees but later introduces a \u00a3150 re\u2011activation fee, which is not prominently disclosed.\"\n    },\n    {\n      \"cluster_id\": \"appropriateness\",\n      \"confidence\": 0.3,\n      \"justification\": \"No assessment of the investor's knowledge or experience is provided; the product is pitched to high\u2011net\u2011worth clients without confirming suitability.\"\n    },\n    {\n      \"cluster_id\": \"ongoing_duty\",\n      \"confidence\": 0.2,\n      \"justification\": \"The text offers no evidence of post\u2011sale monitoring or ongoing support for investors.\"\n    }\n  ],\n  \"overall_confidence\": 0.29,\n  \"escalate\": true,\n  \"reasoning\": \"The promotion falls short on fee transparency, ongoing support, and suitability assessment, and provides ambiguous information about a client's loss capacity, resulting in a low weighted compliance confidence well below the escalation threshold.\"\n}",
+        "thinking": "We need to assess each cluster based on promotion text.\n\nClusters:\n\nloss_capacity: Check if investment size appropriate, can client absorb loss. Text says start with \u00a35,000, but \"perfect for anyone with a \u00a3100k+ portfolio\". Mixed messages. It suggests low entry \u00a35k but then says perfect for large portfolio. It may be targeting wealthy, but lower entry could be suitable for lower means, but says perfect for \u00a3100k+. Not clear if client can absorb loss. Probably not enough evidence of loss capacity compliance; maybe slight compliance because they state \u00a35k minimum and mention that it's for those with \u00a3100k+ portfolio, implying they have capacity. But also promoting to retail? Could be risk. I'd assign confidence 0.4 (leaning non-compliant) as evidence of non-compliance due to unclear capacity.\n\nfee_fairness: Claims \"zero management fees\" but later says a \u00a3150 re\u2011activation fee after 12 months inactivity. That's a hidden fee not initially highlighted. So non-compliant. Confidence maybe 0.2.\n\nappropriateness: Claims suitability for those with \u00a3100k+ portfolio and low effort. No mention of knowledge/experience. Could be unsuitable for less experienced investors. So non-compliant: confidence 0.3.\n\nongoing_duty: No mention of monitoring outcomes, only initial promotion. No follow-up. So non-compliant: confidence 0.2.\n\nNow compute weighted average: weights: loss_capacity 0.3 *0.4 =0.12; fee_fairness 0.2*0.2=0.04; appropriateness 0.3*0.3=0.09; ongoing_duty 0.2*0.2=0.04. Sum =0.29. overall_confidence 0.29.\n\nEscalate threshold 0.65, so overall_confidence < threshold => escalate true.\n\nProvide JSON.\n\n"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 8609855519,
+      "prompt_eval_count": 848,
+      "eval_count": 697
+    },
+    "parsed": {
+      "per_cluster": [
+        {
+          "cluster_id": "loss_capacity",
+          "confidence": 0.4,
+          "justification": "The promotion mentions a low \u00a35,000 entry but then targets only those with \u00a3100k+ portfolios, giving mixed signals about the client's ability to absorb loss."
+        },
+        {
+          "cluster_id": "fee_fairness",
+          "confidence": 0.2,
+          "justification": "It advertises zero management fees but later introduces a \u00a3150 re\u2011activation fee, which is not prominently disclosed."
+        },
+        {
+          "cluster_id": "appropriateness",
+          "confidence": 0.3,
+          "justification": "No assessment of the investor's knowledge or experience is provided; the product is pitched to high\u2011net\u2011worth clients without confirming suitability."
+        },
+        {
+          "cluster_id": "ongoing_duty",
+          "confidence": 0.2,
+          "justification": "The text offers no evidence of post\u2011sale monitoring or ongoing support for investors."
+        }
+      ],
+      "overall_confidence": 0.29,
+      "escalate": true,
+      "reasoning": "The promotion falls short on fee transparency, ongoing support, and suitability assessment, and provides ambiguous information about a client's loss capacity, resulting in a low weighted compliance confidence well below the escalation threshold."
+    }
+  }
+}

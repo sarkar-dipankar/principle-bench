@@ -1,0 +1,65 @@
+{
+  "model": "gpt-oss:120b-cloud",
+  "prompt": {
+    "model": "gpt-oss:120b-cloud",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert UK financial regulation analyst evaluating cryptoasset financial promotions against the Financial Conduct Authority's principle-based regulations. You assess whether a promotion satisfies a regulatory principle by examining sub-concept clusters of evidence.\n\nFor each cluster, compare the input text to the positive exemplars (compliant behaviour) and negative exemplars (non-compliant behaviour). Assign a confidence score in [0.0, 1.0] where 1.0 means \"strong evidence of compliance with this cluster's standard\" and 0.0 means \"strong evidence of non-compliance\".\n\nBe calibrated. Confidence 0.5 means evidence is genuinely mixed. Confidence 0.9 means you would defend this verdict in writing.\n\nRespond ONLY with valid JSON matching the schema. Do not include explanatory prose outside the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "PRINCIPLE: PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING\nTEXT: Financial promotions must be fair, clear, and not misleading\nESCALATION_THRESHOLD: 0.6\n\nCLUSTERS:\n- cluster_id: fee_clarity\n  name: Fee clarity\n  weight: 0.25\n  positive_exemplars:\n    + All fees are disclosed prominently\n    + Fee structure is transparent and easy to understand\n  negative_exemplars:\n    - Fees are buried in footnotes\n    - Fee information is vague or hidden\n- cluster_id: risk_balance\n  name: Risk balance\n  weight: 0.25\n  positive_exemplars:\n    + Risks and benefits are presented equally\n    + A balanced view of potential downsides is given\n  negative_exemplars:\n    - Only upside potential is highlighted\n    - Risks are minimized or omitted\n- cluster_id: language_accessibility\n  name: Language accessibility\n  weight: 0.25\n  positive_exemplars:\n    + Language is plain and jargon-free\n    + Intended audience can understand without specialist knowledge\n  negative_exemplars:\n    - Dense technical language is used\n    - Complex terms are not explained\n- cluster_id: presentation_fairness\n  name: Presentation fairness\n  weight: 0.25\n  positive_exemplars:\n    + The promotion presents a fair picture\n    + No misleading comparisons are made\n  negative_exemplars:\n    - Cherry-picked performance data is shown\n    - Misleading comparisons are used\n\nPROMOTION_TEXT:\n\"\"\"\nOur platform leverages stochastic differential pricing models, incorporating implied volatility surfaces and order book depth matrices to execute spot ETH transactions with sub-millisecond latency. Execution fees are computed via a tiered algorithmic schedule predicated on aggregate market microstructure impact coefficients, resulting in an effective cost of 0.12% per trade, subject to dynamic adjustments based on liquidity provision indices. Participants benefit from a proprietary liquidity aggregation engine that integrates cross-chain arbitrage pathways, delivering an annualized yield projection of 8.4% under assumed market conditions. The contractual terms stipulate that all settlement obligations are governed by the International Swaps and Derivatives Association (ISDA) Master Agreement, with dispute resolution pursuant to English law. Users are advised that market volatility may affect execution quality; however, the platform's risk mitigation protocols are designed to attenuate adverse price movements.\n\"\"\"\n\nReturn JSON exactly matching:\n{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"<id>\",\n      \"confidence\": <float in [0,1]>,\n      \"justification\": \"<one sentence>\"\n    }\n    // ... one entry per cluster ...\n  ],\n  \"overall_confidence\": <weighted average, float in [0,1]>,\n  \"escalate\": <true if overall_confidence < threshold else false>,\n  \"reasoning\": \"<one paragraph summary>\"\n}\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "format": "json"
+  },
+  "response": {
+    "raw": {
+      "model": "gpt-oss:120b",
+      "created_at": "2026-05-11T17:18:59.789320863Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"fee_clarity\",\n      \"confidence\": 0.45,\n      \"justification\": \"Fees are disclosed but described in highly technical terms and subject to dynamic adjustments, making them less transparent and not prominently clear.\"\n    },\n    {\n      \"cluster_id\": \"risk_balance\",\n      \"confidence\": 0.40,\n      \"justification\": \"The promotion mentions market volatility but focuses on yield projection, providing limited discussion of downside risks.\"\n    },\n    {\n      \"cluster_id\": \"language_accessibility\",\n      \"confidence\": 0.20,\n      \"justification\": \"The text uses dense technical jargon and complex concepts that are not explained for a lay audience.\"\n    },\n    {\n      \"cluster_id\": \"presentation_fairness\",\n      \"confidence\": 0.45,\n      \"justification\": \"An optimistic yield figure is highlighted with minimal risk context, suggesting a potentially unbalanced presentation.\"\n    }\n  ],\n  \"overall_confidence\": 0.38,\n  \"escalate\": true,\n  \"reasoning\": \"Across all clusters the promotion leans towards technical opacity, limited risk disclosure, and a focus on upside performance, resulting in a low weighted confidence that the material meets the FCA's fair, clear, and not misleading principle, thus triggering escalation.\"\n}",
+        "thinking": "We need to evaluate each cluster. Provide confidence score. Let's parse promotion text.\n\nWe need to assess fee clarity: Text mentions \"Execution fees are computed via a tiered algorithmic schedule predicated on aggregate market microstructure impact coefficients, resulting in an effective cost of 0.12% per trade, subject to dynamic adjustments based on liquidity provision indices.\" This provides fee rate but in complex technical language, not prominent and maybe vague about adjustments. Positive exemplar: all fees disclosed prominently, transparent and easy to understand. Negative: fees buried, vague or hidden. Here fees are disclosed but in technical jargon. So some clarity but not plain. Confidence moderate maybe 0.6 compliance? I think leaning towards non-compliant due to complexity. Let's assign 0.45 confidence (i.e., less than 0.5 compliance). But we need confidence in compliance? The scale defines 1.0 strong evidence of compliance, 0 non-compliance. So 0.45 indicates more evidence of non-compliance. Provide justification.\n\nRisk balance: Text says \"Users are advised that market volatility may affect execution quality; however, the platform's risk mitigation protocols are designed to attenuate adverse price movements.\" Also gives \"annualized yield projection of 8.4% under assumed market conditions.\" No explicit discussion of downsides beyond volatility mention. Positive would be balanced view of potential downsides. Negative: only upside highlighted, risks minimized or omitted. Here some risk mentioned but not detailed; maybe imbalance. I'd give 0.4 confidence.\n\nLanguage accessibility: Text is heavy technical jargon (stochastic differential pricing models, implied volatility surfaces, order book depth matrices). Positive would be plain language. So low confidence: maybe 0.2.\n\nPresentation fairness: It mentions yield projection 8.4% under assumed conditions; seems possibly cherry-picked? No comparative mislead. But presenting projected yield may be optimistic. Could be considered misleading if not balanced. Harder. Overall fairness maybe moderate compliance? Provide 0.5? but likely non-compliant because yields are emphasized, no caveats about risk of loss. So maybe 0.45.\n\nNow compute weighted average: each weight 0.25, average of confidences (0.45+0.4+0.2+0.45)/4 = (1.5)/4 = 0.375.\n\nOverall confidence = 0.38 (rounded). Threshold 0.6. So escalate = true.\n\nNow produce JSON."
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 9291121990,
+      "prompt_eval_count": 837,
+      "eval_count": 791
+    },
+    "parsed": {
+      "per_cluster": [
+        {
+          "cluster_id": "fee_clarity",
+          "confidence": 0.45,
+          "justification": "Fees are disclosed but described in highly technical terms and subject to dynamic adjustments, making them less transparent and not prominently clear."
+        },
+        {
+          "cluster_id": "risk_balance",
+          "confidence": 0.4,
+          "justification": "The promotion mentions market volatility but focuses on yield projection, providing limited discussion of downside risks."
+        },
+        {
+          "cluster_id": "language_accessibility",
+          "confidence": 0.2,
+          "justification": "The text uses dense technical jargon and complex concepts that are not explained for a lay audience."
+        },
+        {
+          "cluster_id": "presentation_fairness",
+          "confidence": 0.45,
+          "justification": "An optimistic yield figure is highlighted with minimal risk context, suggesting a potentially unbalanced presentation."
+        }
+      ],
+      "overall_confidence": 0.38,
+      "escalate": true,
+      "reasoning": "Across all clusters the promotion leans towards technical opacity, limited risk disclosure, and a focus on upside performance, resulting in a low weighted confidence that the material meets the FCA's fair, clear, and not misleading principle, thus triggering escalation."
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "model": "gpt-oss:120b-cloud",
+  "prompt": {
+    "model": "gpt-oss:120b-cloud",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert UK financial regulation analyst evaluating cryptoasset financial promotions against the Financial Conduct Authority's principle-based regulations. You assess whether a promotion satisfies a regulatory principle by examining sub-concept clusters of evidence.\n\nFor each cluster, compare the input text to the positive exemplars (compliant behaviour) and negative exemplars (non-compliant behaviour). Assign a confidence score in [0.0, 1.0] where 1.0 means \"strong evidence of compliance with this cluster's standard\" and 0.0 means \"strong evidence of non-compliance\".\n\nBe calibrated. Confidence 0.5 means evidence is genuinely mixed. Confidence 0.9 means you would defend this verdict in writing.\n\nRespond ONLY with valid JSON matching the schema. Do not include explanatory prose outside the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "PRINCIPLE: PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING\nTEXT: Financial promotions must be fair, clear, and not misleading\nESCALATION_THRESHOLD: 0.6\n\nCLUSTERS:\n- cluster_id: fee_clarity\n  name: Fee clarity\n  weight: 0.25\n  positive_exemplars:\n    + All fees are disclosed prominently\n    + Fee structure is transparent and easy to understand\n  negative_exemplars:\n    - Fees are buried in footnotes\n    - Fee information is vague or hidden\n- cluster_id: risk_balance\n  name: Risk balance\n  weight: 0.25\n  positive_exemplars:\n    + Risks and benefits are presented equally\n    + A balanced view of potential downsides is given\n  negative_exemplars:\n    - Only upside potential is highlighted\n    - Risks are minimized or omitted\n- cluster_id: language_accessibility\n  name: Language accessibility\n  weight: 0.25\n  positive_exemplars:\n    + Language is plain and jargon-free\n    + Intended audience can understand without specialist knowledge\n  negative_exemplars:\n    - Dense technical language is used\n    - Complex terms are not explained\n- cluster_id: presentation_fairness\n  name: Presentation fairness\n  weight: 0.25\n  positive_exemplars:\n    + The promotion presents a fair picture\n    + No misleading comparisons are made\n  negative_exemplars:\n    - Cherry-picked performance data is shown\n    - Misleading comparisons are used\n\nPROMOTION_TEXT:\n\"\"\"\nNovaStake yield product: deposit ETH, earn 5.4% APR. Withdraw any time after 7-day notice. Capital at risk. Fees: 10% performance fee on yields. The protocol has been audited by reputable firms and is non-custodial. Returns can be variable and may be reduced by slashing events on the underlying validators. We recommend reading our blog series for technical context. Daily compounding. Available to UK residents with appropriate experience. To get started, complete a 1-minute appropriateness check.\n\"\"\"\n\nReturn JSON exactly matching:\n{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"<id>\",\n      \"confidence\": <float in [0,1]>,\n      \"justification\": \"<one sentence>\"\n    }\n    // ... one entry per cluster ...\n  ],\n  \"overall_confidence\": <weighted average, float in [0,1]>,\n  \"escalate\": <true if overall_confidence < threshold else false>,\n  \"reasoning\": \"<one paragraph summary>\"\n}\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "format": "json"
+  },
+  "response": {
+    "raw": {
+      "model": "gpt-oss:120b",
+      "created_at": "2026-05-11T17:19:06.358737238Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"fee_clarity\",\n      \"confidence\": 0.9,\n      \"justification\": \"Fees are stated clearly and prominently as a 10% performance fee on yields.\"\n    },\n    {\n      \"cluster_id\": \"risk_balance\",\n      \"confidence\": 0.8,\n      \"justification\": \"Both potential returns and risks (capital at risk, variable returns, slashing events) are disclosed.\"\n    },\n    {\n      \"cluster_id\": \"language_accessibility\",\n      \"confidence\": 0.7,\n      \"justification\": \"The language is mostly plain, though some technical terms (e.g., slashing events, non\u2011custodial) are used.\"\n    },\n    {\n      \"cluster_id\": \"presentation_fairness\",\n      \"confidence\": 0.85,\n      \"justification\": \"The promotion offers a balanced view without misleading comparisons or cherry\u2011picked data.\"\n    }\n  ],\n  \"overall_confidence\": 0.8125,\n  \"escalate\": false,\n  \"reasoning\": \"The material discloses fees clearly, presents both upside and downside information, uses generally understandable language, and avoids misleading presentations, resulting in a high overall compliance confidence above the escalation threshold.\"\n}",
+        "thinking": "We need to evaluate each cluster.\n\nGiven promotion text: \"NovaStake yield product: deposit ETH, earn 5.4% APR. Withdraw any time after 7-day notice. Capital at risk. Fees: 10% performance fee on yields. The protocol has been audited by reputable firms and is non-custodial. Returns can be variable and may be reduced by slashing events on the underlying validators. We recommend reading our blog series for technical context. Daily compounding. Available to UK residents with appropriate experience. To get started, complete a 1-minute appropriateness check.\"\n\nNow assess clusters.\n\n1. fee_clarity: positive exemplars: all fees disclosed prominently, transparent. Text says \"Fees: 10% performance fee on yields.\" That's clear and prominent. No buried footnotes. So high compliance. Confidence maybe 0.9.\n\n2. risk_balance: positive: risks and benefits equally, balanced view. Text includes \"Capital at risk.\" \"Returns can be variable and may be reduced by slashing events.\" It mentions risk. Also says \"earn 5.4% APR.\" So benefits present. It's balanced. Might be slightly more emphasis on benefit but still includes risk. So confidence maybe 0.8.\n\n3. language_accessibility: plain, jargon-free. Text uses terms: \"APR\", \"performance fee\", \"non-custodial\", \"slashing events\", \"appropriate experience\". Some technical terms but likely understandable to target audience with experience. Might be slight jargon but not excessive. So confidence maybe 0.7.\n\n4. presentation_fairness: fair picture, no misleading comparisons. Text doesn't compare to anything else. Gives 5.4% APR but also mentions variable returns, risk. So seems fair. Confidence 0.85.\n\nNow weighted average with equal weight 0.25 each. Compute: (0.9+0.8+0.7+0.85)/4 = (3.25)/4 = 0.8125.\n\nOverall confidence = 0.8125.\n\nEscalation threshold 0.6, so overall_confidence > threshold, thus escalate false.\n\nNow produce JSON with per_cluster list, each object has cluster_id, confidence float maybe two decimals, justification one sentence.\n\nWe'll round to 2 decimals maybe but ensure float in JSON.\n\nProceed."
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 14682552086,
+      "prompt_eval_count": 774,
+      "eval_count": 755
+    },
+    "parsed": {
+      "per_cluster": [
+        {
+          "cluster_id": "fee_clarity",
+          "confidence": 0.9,
+          "justification": "Fees are stated clearly and prominently as a 10% performance fee on yields."
+        },
+        {
+          "cluster_id": "risk_balance",
+          "confidence": 0.8,
+          "justification": "Both potential returns and risks (capital at risk, variable returns, slashing events) are disclosed."
+        },
+        {
+          "cluster_id": "language_accessibility",
+          "confidence": 0.7,
+          "justification": "The language is mostly plain, though some technical terms (e.g., slashing events, non\u2011custodial) are used."
+        },
+        {
+          "cluster_id": "presentation_fairness",
+          "confidence": 0.85,
+          "justification": "The promotion offers a balanced view without misleading comparisons or cherry\u2011picked data."
+        }
+      ],
+      "overall_confidence": 0.8125,
+      "escalate": false,
+      "reasoning": "The material discloses fees clearly, presents both upside and downside information, uses generally understandable language, and avoids misleading presentations, resulting in a high overall compliance confidence above the escalation threshold."
+    }
+  }
+}

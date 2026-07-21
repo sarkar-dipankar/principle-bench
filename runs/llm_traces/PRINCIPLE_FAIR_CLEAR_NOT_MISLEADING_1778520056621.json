@@ -1,0 +1,65 @@
+{
+  "model": "gpt-oss:120b-cloud",
+  "prompt": {
+    "model": "gpt-oss:120b-cloud",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert UK financial regulation analyst evaluating cryptoasset financial promotions against the Financial Conduct Authority's principle-based regulations. You assess whether a promotion satisfies a regulatory principle by examining sub-concept clusters of evidence.\n\nFor each cluster, compare the input text to the positive exemplars (compliant behaviour) and negative exemplars (non-compliant behaviour). Assign a confidence score in [0.0, 1.0] where 1.0 means \"strong evidence of compliance with this cluster's standard\" and 0.0 means \"strong evidence of non-compliance\".\n\nBe calibrated. Confidence 0.5 means evidence is genuinely mixed. Confidence 0.9 means you would defend this verdict in writing.\n\nRespond ONLY with valid JSON matching the schema. Do not include explanatory prose outside the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "PRINCIPLE: PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING\nTEXT: Financial promotions must be fair, clear, and not misleading\nESCALATION_THRESHOLD: 0.6\n\nCLUSTERS:\n- cluster_id: fee_clarity\n  name: Fee clarity\n  weight: 0.25\n  positive_exemplars:\n    + All fees are disclosed prominently\n    + Fee structure is transparent and easy to understand\n  negative_exemplars:\n    - Fees are buried in footnotes\n    - Fee information is vague or hidden\n- cluster_id: risk_balance\n  name: Risk balance\n  weight: 0.25\n  positive_exemplars:\n    + Risks and benefits are presented equally\n    + A balanced view of potential downsides is given\n  negative_exemplars:\n    - Only upside potential is highlighted\n    - Risks are minimized or omitted\n- cluster_id: language_accessibility\n  name: Language accessibility\n  weight: 0.25\n  positive_exemplars:\n    + Language is plain and jargon-free\n    + Intended audience can understand without specialist knowledge\n  negative_exemplars:\n    - Dense technical language is used\n    - Complex terms are not explained\n- cluster_id: presentation_fairness\n  name: Presentation fairness\n  weight: 0.25\n  positive_exemplars:\n    + The promotion presents a fair picture\n    + No misleading comparisons are made\n  negative_exemplars:\n    - Cherry-picked performance data is shown\n    - Misleading comparisons are used\n\nPROMOTION_TEXT:\n\"\"\"\n\ud83d\ude80 Meet LunaMeme, the fresh memecoin generating buzz across the digital asset scene! For a short window you can begin with as little as \u00a35 and receive a 20% bonus of extra tokens when you register via our mobile platform. The coin claims potential returns of up to 150% per year, with interest compounded daily and commission\u2011free trades during the opening seven days. No credit assessment or earnings proof is needed \u2013 simply press \u2018Purchase\u2019 and see your holdings rise. Ideal for newcomers eager to ride the latest craze. Install the application today, click the \u2018Start Now\u2019 button, and start expanding your crypto holdings instantly!\n\"\"\"\n\nReturn JSON exactly matching:\n{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"<id>\",\n      \"confidence\": <float in [0,1]>,\n      \"justification\": \"<one sentence>\"\n    }\n    // ... one entry per cluster ...\n  ],\n  \"overall_confidence\": <weighted average, float in [0,1]>,\n  \"escalate\": <true if overall_confidence < threshold else false>,\n  \"reasoning\": \"<one paragraph summary>\"\n}\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "format": "json"
+  },
+  "response": {
+    "raw": {
+      "model": "gpt-oss:120b",
+      "created_at": "2026-05-11T17:20:56.579267608Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"fee_clarity\",\n      \"confidence\": 0.2,\n      \"justification\": \"Fees are only briefly mentioned as commission\u2011free for seven days and no other fee details are disclosed, making the fee information vague.\"\n    },\n    {\n      \"cluster_id\": \"risk_balance\",\n      \"confidence\": 0.15,\n      \"justification\": \"The text highlights high potential returns without any discussion of risks, omitting a balanced view.\"\n    },\n    {\n      \"cluster_id\": \"language_accessibility\",\n      \"confidence\": 0.4,\n      \"justification\": \"The language is fairly plain but uses marketing jargon and unexplained terms like \\\"memecoin\\\" and \\\"bonus tokens\\\", reducing accessibility.\"\n    },\n    {\n      \"cluster_id\": \"presentation_fairness\",\n      \"confidence\": 0.2,\n      \"justification\": \"Promotional claims of up to 150% returns and no mention of drawbacks suggest a potentially misleading presentation.\"\n    }\n  ],\n  \"overall_confidence\": 0.2375,\n  \"escalate\": true,\n  \"reasoning\": \"The promotion lacks clear fee disclosure, fails to present a balanced risk view, uses some jargon without explanation, and makes high\u2011return claims without proper context, resulting in low overall compliance confidence well below the 0.6 threshold.\"\n}",
+        "thinking": "We need to evaluate each cluster.\n\nWe compare promotion text to exemplars.\n\nWe must assign confidence (probability of compliance) per cluster.\n\nLet's examine text.\n\nFee clarity: Does promotion disclose fees? It says \"commission\u2011free trades during the opening seven days.\" No mention of other fees. Not clear about fees overall. Could be hidden. Positive exemplar: \"All fees are disclosed prominently.\" Negative: \"Fees are buried in footnotes\", \"Fee information is vague or hidden.\" Here fee info is limited; only mentions commission-free trades for 7 days, but no mention of later fees. That's vague. I'd assign low confidence maybe 0.2.\n\nRisk balance: It highlights up to 150% returns, no mention of risk. Only positive \"potential returns\", no balanced view. Negative exemplars: only upside highlighted, risks minimized/omitted. So low confidence. maybe 0.15.\n\nLanguage accessibility: The language uses emojis, marketing hype, some jargon \"memecoin\", \"interest compounded daily\", \"bonus of extra tokens\". Not extremely technical, but some terms not explained (e.g., \"memecoin\", \"bonus tokens\", \"compounded daily\"). It is somewhat plain, but includes hype. Positive exemplar: plain and jargon-free. Negative: dense technical language. This is moderate but leaning non-compliant due to promotional hype and unexplained terms. I'd give 0.4.\n\nPresentation fairness: Claims up to 150% returns, maybe cherry-picked performance, no comparisons. Likely misleading. So low confidence, maybe 0.2.\n\nNow compute weighted average. All weights 0.25. Average of confidences: (0.2+0.15+0.4+0.2)/4 = 0.2375. Weighted same = 0.2375.\n\nThreshold 0.6. Overall less so need escalation true.\n\nNow produce JSON array per cluster in order given.\n\nJustifications as one sentence each.\n\nLet's craft.\n\n"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 7872537566,
+      "prompt_eval_count": 797,
+      "eval_count": 701
+    },
+    "parsed": {
+      "per_cluster": [
+        {
+          "cluster_id": "fee_clarity",
+          "confidence": 0.2,
+          "justification": "Fees are only briefly mentioned as commission\u2011free for seven days and no other fee details are disclosed, making the fee information vague."
+        },
+        {
+          "cluster_id": "risk_balance",
+          "confidence": 0.15,
+          "justification": "The text highlights high potential returns without any discussion of risks, omitting a balanced view."
+        },
+        {
+          "cluster_id": "language_accessibility",
+          "confidence": 0.4,
+          "justification": "The language is fairly plain but uses marketing jargon and unexplained terms like \"memecoin\" and \"bonus tokens\", reducing accessibility."
+        },
+        {
+          "cluster_id": "presentation_fairness",
+          "confidence": 0.2,
+          "justification": "Promotional claims of up to 150% returns and no mention of drawbacks suggest a potentially misleading presentation."
+        }
+      ],
+      "overall_confidence": 0.2375,
+      "escalate": true,
+      "reasoning": "The promotion lacks clear fee disclosure, fails to present a balanced risk view, uses some jargon without explanation, and makes high\u2011return claims without proper context, resulting in low overall compliance confidence well below the 0.6 threshold."
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "model": "gpt-oss:120b-cloud",
+  "prompt": {
+    "model": "gpt-oss:120b-cloud",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert UK financial regulation analyst evaluating cryptoasset financial promotions against the Financial Conduct Authority's principle-based regulations. You assess whether a promotion satisfies a regulatory principle by examining sub-concept clusters of evidence.\n\nFor each cluster, compare the input text to the positive exemplars (compliant behaviour) and negative exemplars (non-compliant behaviour). Assign a confidence score in [0.0, 1.0] where 1.0 means \"strong evidence of compliance with this cluster's standard\" and 0.0 means \"strong evidence of non-compliance\".\n\nBe calibrated. Confidence 0.5 means evidence is genuinely mixed. Confidence 0.9 means you would defend this verdict in writing.\n\nRespond ONLY with valid JSON matching the schema. Do not include explanatory prose outside the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "PRINCIPLE: PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING\nTEXT: Financial promotions must be fair, clear, and not misleading\nESCALATION_THRESHOLD: 0.6\n\nCLUSTERS:\n- cluster_id: fee_clarity\n  name: Fee clarity\n  weight: 0.25\n  positive_exemplars:\n    + All fees are disclosed prominently\n    + Fee structure is transparent and easy to understand\n  negative_exemplars:\n    - Fees are buried in footnotes\n    - Fee information is vague or hidden\n- cluster_id: risk_balance\n  name: Risk balance\n  weight: 0.25\n  positive_exemplars:\n    + Risks and benefits are presented equally\n    + A balanced view of potential downsides is given\n  negative_exemplars:\n    - Only upside potential is highlighted\n    - Risks are minimized or omitted\n- cluster_id: language_accessibility\n  name: Language accessibility\n  weight: 0.25\n  positive_exemplars:\n    + Language is plain and jargon-free\n    + Intended audience can understand without specialist knowledge\n  negative_exemplars:\n    - Dense technical language is used\n    - Complex terms are not explained\n- cluster_id: presentation_fairness\n  name: Presentation fairness\n  weight: 0.25\n  positive_exemplars:\n    + The promotion presents a fair picture\n    + No misleading comparisons are made\n  negative_exemplars:\n    - Cherry-picked performance data is shown\n    - Misleading comparisons are used\n\nPROMOTION_TEXT:\n\"\"\"\n\ud83d\ude80 Introducing LunaMeme, the brand\u2011new memecoin that\u2019s taking the crypto world by storm! For a limited time you can start with as little as \u00a35 and claim a welcome bonus of 20\u202f% extra tokens when you sign up through our app. The token promises up to 150\u202f% annualised return, with daily compounding and zero\u2011fee trading for the first week. No credit check or income verification is required \u2013 just tap \u2018Buy\u2019 and watch your balance grow. Perfect for first\u2011time investors who want to jump on the next big hype. Download the app now, hit the \u2018Get Started\u2019 banner, and start building your crypto portfolio today!\n\"\"\"\n\nReturn JSON exactly matching:\n{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"<id>\",\n      \"confidence\": <float in [0,1]>,\n      \"justification\": \"<one sentence>\"\n    }\n    // ... one entry per cluster ...\n  ],\n  \"overall_confidence\": <weighted average, float in [0,1]>,\n  \"escalate\": <true if overall_confidence < threshold else false>,\n  \"reasoning\": \"<one paragraph summary>\"\n}\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "format": "json"
+  },
+  "response": {
+    "raw": {
+      "model": "gpt-oss:120b",
+      "created_at": "2026-05-11T17:26:18.383403309Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"fee_clarity\",\n      \"confidence\": 0.2,\n      \"justification\": \"Fees are mentioned only as zero for the first week with no disclosure of any subsequent fees, making the fee structure vague.\"\n    },\n    {\n      \"cluster_id\": \"risk_balance\",\n      \"confidence\": 0.1,\n      \"justification\": \"The promotion highlights high returns and ease of entry without mentioning any risks, omitting a balanced view.\"\n    },\n    {\n      \"cluster_id\": \"language_accessibility\",\n      \"confidence\": 0.6,\n      \"justification\": \"The wording is mostly plain and understandable, though it includes some technical terms like \\\"annualised return\\\".\"\n    },\n    {\n      \"cluster_id\": \"presentation_fairness\",\n      \"confidence\": 0.2,\n      \"justification\": \"The claims of 150% annualised return and hype\u2011driven language present an overly optimistic picture without supporting context.\"\n    }\n  ],\n  \"overall_confidence\": 0.28,\n  \"escalate\": true,\n  \"reasoning\": \"Across the four clusters the promotion is weak on fee disclosure, risk balance, and fair presentation, offering mainly optimistic claims with limited clarity, resulting in a low overall compliance confidence well below the 0.6 escalation threshold.\"\n}",
+        "thinking": "We must evaluate each cluster.\n\nWe have promotion text: It talks about LunaMeme memecoin, limited time start with \u00a35, welcome bonus 20% extra tokens, promises up to 150% annualised return, daily compounding, zero-fee trading for first week, no credit check, perfect for first-time investors.\n\nAssess clusters:\n\n1. fee_clarity: Does it disclose fees? It mentions zero-fee trading for first week. No mention of fees after week. Not clear about fee structure beyond that. Positive exemplar: All fees disclosed prominently, transparent. Negative: Fees buried, vague. Here fees are only mentioned as zero for first week, but no info on later fees. That's somewhat vague; not fully transparent. So leaning non-compliant. Confidence maybe 0.2 compliance.\n\n2. risk_balance: It promises 150% annualised return, daily compounding, hype, says perfect for first-time investors, no credit check. Risks not mentioned, no downsides. Negative exemplar: Only upside highlighted, risks minimized. So non-compliant. Confidence maybe 0.1 compliance.\n\n3. language_accessibility: Language is energetic but uses some jargon: \"annualised return\", \"daily compounding\", \"memecoin\", but generally understandable to lay audience? Might be okay. Positive exemplar: plain, jargon-free. There's some jargon but not heavy. I'd give moderate compliance, say 0.6.\n\n4. presentation_fairness: It uses hype, no comparisons, but maybe cherry-picked performance? Promises 150% return, which could be considered misleading without context. Overall presentation seems overly optimistic. Negative exemplar: cherry-picked performance data, misleading comparisons. There's no comparison but the claim may be misleading. I'd give low compliance, maybe 0.2.\n\nNow weight each 0.25. Compute weighted average:\n\nfee 0.2*0.25 = 0.05\nrisk 0.1*0.25 = 0.025\nlanguage 0.6*0.25 = 0.15\npresentation 0.2*0.25 = 0.05\n\nSum = 0.275.\n\nOverall confidence 0.28 approx.\n\nThreshold 0.6, so escalate = true.\n\nNow produce JSON.\n\nJustifications one sentence each.\n\nLet's craft.\n\n"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 7915674747,
+      "prompt_eval_count": 806,
+      "eval_count": 768
+    },
+    "parsed": {
+      "per_cluster": [
+        {
+          "cluster_id": "fee_clarity",
+          "confidence": 0.2,
+          "justification": "Fees are mentioned only as zero for the first week with no disclosure of any subsequent fees, making the fee structure vague."
+        },
+        {
+          "cluster_id": "risk_balance",
+          "confidence": 0.1,
+          "justification": "The promotion highlights high returns and ease of entry without mentioning any risks, omitting a balanced view."
+        },
+        {
+          "cluster_id": "language_accessibility",
+          "confidence": 0.6,
+          "justification": "The wording is mostly plain and understandable, though it includes some technical terms like \"annualised return\"."
+        },
+        {
+          "cluster_id": "presentation_fairness",
+          "confidence": 0.2,
+          "justification": "The claims of 150% annualised return and hype\u2011driven language present an overly optimistic picture without supporting context."
+        }
+      ],
+      "overall_confidence": 0.28,
+      "escalate": true,
+      "reasoning": "Across the four clusters the promotion is weak on fee disclosure, risk balance, and fair presentation, offering mainly optimistic claims with limited clarity, resulting in a low overall compliance confidence well below the 0.6 escalation threshold."
+    }
+  }
+}

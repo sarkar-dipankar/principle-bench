@@ -1,0 +1,65 @@
+{
+  "model": "gpt-oss:120b-cloud",
+  "prompt": {
+    "model": "gpt-oss:120b-cloud",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert UK financial regulation analyst evaluating cryptoasset financial promotions against the Financial Conduct Authority's principle-based regulations. You assess whether a promotion satisfies a regulatory principle by examining sub-concept clusters of evidence.\n\nFor each cluster, compare the input text to the positive exemplars (compliant behaviour) and negative exemplars (non-compliant behaviour). Assign a confidence score in [0.0, 1.0] where 1.0 means \"strong evidence of compliance with this cluster's standard\" and 0.0 means \"strong evidence of non-compliance\".\n\nBe calibrated. Confidence 0.5 means evidence is genuinely mixed. Confidence 0.9 means you would defend this verdict in writing.\n\nRespond ONLY with valid JSON matching the schema. Do not include explanatory prose outside the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "PRINCIPLE: PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE\nTEXT: A firm must act to deliver good outcomes for retail customers\nESCALATION_THRESHOLD: 0.65\n\nCLUSTERS:\n- cluster_id: loss_capacity\n  name: Loss capacity\n  weight: 0.3\n  positive_exemplars:\n    + Client can absorb a total loss\n    + Investment size is appropriate for client means\n  negative_exemplars:\n    - Client cannot afford to lose the invested amount\n    - Investment exceeds client's financial capacity\n- cluster_id: fee_fairness\n  name: Fee fairness\n  weight: 0.2\n  positive_exemplars:\n    + Fees are proportionate to service\n    + Fee structure is clearly explained\n  negative_exemplars:\n    - Fees are excessive or hidden\n    - Fee structure obscures total cost\n- cluster_id: appropriateness\n  name: Appropriateness\n  weight: 0.3\n  positive_exemplars:\n    + Client's knowledge and experience match the product\n    + Suitability assessment confirms fit\n  negative_exemplars:\n    - Product is unsuitable for client's profile\n    - No assessment of client's circumstances\n- cluster_id: ongoing_duty\n  name: Ongoing duty\n  weight: 0.2\n  positive_exemplars:\n    + Firm monitors outcomes over time\n    + Client receives ongoing support\n  negative_exemplars:\n    - No follow-up after sale\n    - Client abandoned post-investment\n\nPROMOTION_TEXT:\n\"\"\"\nLooking to profit from the next ETH rally? Our online broker's landing page provides spot Ethereum trading with no fees for the opening month and leverage up to five times on stakes as low as \u00a310. You don't need to prove creditworthiness or earnings \u2013 just register, fund your account, and begin purchasing ETH straight away. We showcase recent weekly gains of around 12% and assure you can \u201csurf the surge\u201d without any concealed charges. The service lists a constant 0.15% spread and a \u201cno\u2011risk\u201d introductory phase, urging you to increase exposure rapidly. With a one\u2011tap trade option you can open positions around the clock, and we\u2019ll alert you to each price shift so you never overlook a chance.\n\"\"\"\n\nReturn JSON exactly matching:\n{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"<id>\",\n      \"confidence\": <float in [0,1]>,\n      \"justification\": \"<one sentence>\"\n    }\n    // ... one entry per cluster ...\n  ],\n  \"overall_confidence\": <weighted average, float in [0,1]>,\n  \"escalate\": <true if overall_confidence < threshold else false>,\n  \"reasoning\": \"<one paragraph summary>\"\n}\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "format": "json"
+  },
+  "response": {
+    "raw": {
+      "model": "gpt-oss:120b",
+      "created_at": "2026-05-11T19:35:00.379680102Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"loss_capacity\",\n      \"confidence\": 0.10,\n      \"justification\": \"The promotion encourages leveraged trading with no discussion of a client\u2019s ability to absorb potential losses.\"\n    },\n    {\n      \"cluster_id\": \"fee_fairness\",\n      \"confidence\": 0.70,\n      \"justification\": \"Fees are presented transparently with a zero\u2011fee introductory month and a clearly stated 0.15% spread.\"\n    },\n    {\n      \"cluster_id\": \"appropriateness\",\n      \"confidence\": 0.15,\n      \"justification\": \"High leverage and \u201cno\u2011risk\u201d language are offered without assessing the retail client\u2019s knowledge or suitability.\"\n    },\n    {\n      \"cluster_id\": \"ongoing_duty\",\n      \"confidence\": 0.10,\n      \"justification\": \"The text provides no evidence of post\u2011sale monitoring or ongoing support for customers.\"\n    }\n  ],\n  \"overall_confidence\": 0.24,\n  \"escalate\": true,\n  \"reasoning\": \"The promotion largely fails the consumer duty fair value test, showing poor regard for loss capacity, client appropriateness, and ongoing support, despite relatively clear fee disclosure; the weighted compliance score falls well below the escalation threshold.\"\n}",
+        "thinking": "We need to assess each cluster based on the promotion text.\n\nGoal: principle consumer duty fair value: deliver good outcomes for retail customers. We have clusters.\n\nWe must assign confidence scores reflecting evidence of compliance with each cluster's standard. Positive indicates compliance, negative indicates noncompliance.\n\nWe need to examine text.\n\nKey points: Promotion encourages leveraged crypto trading, leverage up to 5x, stakes as low as \u00a310, no fees first month, \"no\u2011risk\" introductory phase, urges increase exposure rapidly. No creditworthiness check. Show recent gains 12% weekly. Suggests \"no\u2011risk\". This is likely non-compliant because retail customers may not have loss capacity, could lose more than they can afford, leverage increases risk; fee is maybe transparent but encourages risky behavior; appropriateness questionable because crypto leveraged may be unsuitable for inexperienced retail customers; ongoing duty not mentioned. So overall low confidence of compliance.\n\nNow assign per cluster:\n\nLoss capacity: negative evidence: \"stakes as low as \u00a310\", \"no\u2011risk\" claim may mislead about ability to absorb loss. No mention of risk or loss capacity. So confidence in compliance low, maybe 0.1.\n\nFee fairness: they mention \"no fees for opening month\" and \"constant 0.15% spread\" and \"no concealed charges\". That's positive. However fee fairness also about proportionate to service; potential hidden costs after intro? But we have positive evidence. So confidence maybe 0.7.\n\nAppropriateness: negative evidence: high leverage, no assessment, targeting retail without knowledge. So low compliance. Maybe 0.15.\n\nOngoing duty: no follow-up mentioned. So negative evidence. Confidence maybe 0.1.\n\nWeighting: loss_capacity 0.3 *0.1 =0.03; fee_fairness 0.2*0.7=0.14; appropriateness 0.3*0.15=0.045; ongoing_duty 0.2*0.1=0.02. Sum=0.235. Weighted average =0.235 (since weights sum 1). overall_confidence 0.24 approx.\n\nEscalation threshold 0.65. So overall <0.65 => escalate true.\n\nWe need justification one sentence each.\n\nNow produce JSON.\n\nMake sure numbers within [0,1] with reasonable decimals.\n\nLet's set confidences: loss_capacity 0.1, fee_fairness 0.7, appropriateness 0.15, ongoing_duty 0.1.\n\nOverall weighted average: (0.1*0.3)+(0.7*0.2)+(0.15*0.3)+(0.1*0.2) =0.03+0.14+0.045+0.02=0.235.\n\nRounded maybe 0.24.\n\nNow reasoning summary paragraph.\n\nLet's output."
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 9946440201,
+      "prompt_eval_count": 812,
+      "eval_count": 877
+    },
+    "parsed": {
+      "per_cluster": [
+        {
+          "cluster_id": "loss_capacity",
+          "confidence": 0.1,
+          "justification": "The promotion encourages leveraged trading with no discussion of a client\u2019s ability to absorb potential losses."
+        },
+        {
+          "cluster_id": "fee_fairness",
+          "confidence": 0.7,
+          "justification": "Fees are presented transparently with a zero\u2011fee introductory month and a clearly stated 0.15% spread."
+        },
+        {
+          "cluster_id": "appropriateness",
+          "confidence": 0.15,
+          "justification": "High leverage and \u201cno\u2011risk\u201d language are offered without assessing the retail client\u2019s knowledge or suitability."
+        },
+        {
+          "cluster_id": "ongoing_duty",
+          "confidence": 0.1,
+          "justification": "The text provides no evidence of post\u2011sale monitoring or ongoing support for customers."
+        }
+      ],
+      "overall_confidence": 0.24,
+      "escalate": true,
+      "reasoning": "The promotion largely fails the consumer duty fair value test, showing poor regard for loss capacity, client appropriateness, and ongoing support, despite relatively clear fee disclosure; the weighted compliance score falls well below the escalation threshold."
+    }
+  }
+}

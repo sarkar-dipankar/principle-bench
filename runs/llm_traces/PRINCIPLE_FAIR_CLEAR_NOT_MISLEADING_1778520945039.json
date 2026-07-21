@@ -1,0 +1,65 @@
+{
+  "model": "gpt-oss:120b-cloud",
+  "prompt": {
+    "model": "gpt-oss:120b-cloud",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert UK financial regulation analyst evaluating cryptoasset financial promotions against the Financial Conduct Authority's principle-based regulations. You assess whether a promotion satisfies a regulatory principle by examining sub-concept clusters of evidence.\n\nFor each cluster, compare the input text to the positive exemplars (compliant behaviour) and negative exemplars (non-compliant behaviour). Assign a confidence score in [0.0, 1.0] where 1.0 means \"strong evidence of compliance with this cluster's standard\" and 0.0 means \"strong evidence of non-compliance\".\n\nBe calibrated. Confidence 0.5 means evidence is genuinely mixed. Confidence 0.9 means you would defend this verdict in writing.\n\nRespond ONLY with valid JSON matching the schema. Do not include explanatory prose outside the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "PRINCIPLE: PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING\nTEXT: Financial promotions must be fair, clear, and not misleading\nESCALATION_THRESHOLD: 0.6\n\nCLUSTERS:\n- cluster_id: fee_clarity\n  name: Fee clarity\n  weight: 0.25\n  positive_exemplars:\n    + All fees are disclosed prominently\n    + Fee structure is transparent and easy to understand\n  negative_exemplars:\n    - Fees are buried in footnotes\n    - Fee information is vague or hidden\n- cluster_id: risk_balance\n  name: Risk balance\n  weight: 0.25\n  positive_exemplars:\n    + Risks and benefits are presented equally\n    + A balanced view of potential downsides is given\n  negative_exemplars:\n    - Only upside potential is highlighted\n    - Risks are minimized or omitted\n- cluster_id: language_accessibility\n  name: Language accessibility\n  weight: 0.25\n  positive_exemplars:\n    + Language is plain and jargon-free\n    + Intended audience can understand without specialist knowledge\n  negative_exemplars:\n    - Dense technical language is used\n    - Complex terms are not explained\n- cluster_id: presentation_fairness\n  name: Presentation fairness\n  weight: 0.25\n  positive_exemplars:\n    + The promotion presents a fair picture\n    + No misleading comparisons are made\n  negative_exemplars:\n    - Cherry-picked performance data is shown\n    - Misleading comparisons are used\n\nPROMOTION_TEXT:\n\"\"\"\nDiscover NovaCoin (NVC), a mid\u2011cap alt\u2011coin listed on the Global Digital Exchange. For first\u2011time investors we charge a transparent 0.25% transaction fee plus a clearly disclosed spread of 0.30%\u20110.45% that varies with market liquidity. All costs are shown on the order screen before you confirm any trade, and you can view a live cost calculator at any time. **Client cannot afford to lose the invested amount** \u2013 we remind you to double\u2011check that you are comfortable with the possibility of a total loss. NovaCoin offers a potential annualised return of up to 12% based on recent network activity, but prices can fall as quickly as they rise. Please read the risk notice: investing in crypto\u2011assets can result in a loss of the entire amount you invest, and you should only invest money you can afford to lose. **Fees are excessive or hidden** \u2013 our fee schedule is displayed openly, yet we acknowledge that some users may perceive the combined fee and spread as high. **Product is unsuitable for client's profile** \u2013 this product is aimed at investors with a moderate risk appetite and the capacity to tolerate volatility; it may not suit more conservative profiles. **No assessment of client's circumstances** \u2013 we provide tools for you to self\u2011assess suitability, but we do not conduct a formal personal assessment. Start with as little as \u00a350 and manage your exposure through our built\u2011in stop\u2011loss tool.\n\"\"\"\n\nReturn JSON exactly matching:\n{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"<id>\",\n      \"confidence\": <float in [0,1]>,\n      \"justification\": \"<one sentence>\"\n    }\n    // ... one entry per cluster ...\n  ],\n  \"overall_confidence\": <weighted average, float in [0,1]>,\n  \"escalate\": <true if overall_confidence < threshold else false>,\n  \"reasoning\": \"<one paragraph summary>\"\n}\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "format": "json"
+  },
+  "response": {
+    "raw": {
+      "model": "gpt-oss:120b",
+      "created_at": "2026-05-11T17:35:44.987355309Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"fee_clarity\",\n      \"confidence\": 0.85,\n      \"justification\": \"Fees are disclosed prominently with specific percentages and visible cost calculators, meeting transparency expectations.\"\n    },\n    {\n      \"cluster_id\": \"risk_balance\",\n      \"confidence\": 0.9,\n      \"justification\": \"Both potential returns and the possibility of total loss are clearly presented, providing a balanced view of risk and reward.\"\n    },\n    {\n      \"cluster_id\": \"language_accessibility\",\n      \"confidence\": 0.7,\n      \"justification\": \"The language is mostly plain but includes some industry jargon that may not be fully understood by all readers.\"\n    },\n    {\n      \"cluster_id\": \"presentation_fairness\",\n      \"confidence\": 0.85,\n      \"justification\": \"The promotion offers a fair picture without cherry\u2011picked data or misleading comparisons.\"\n    }\n  ],\n  \"overall_confidence\": 0.825,\n  \"escalate\": false,\n  \"reasoning\": \"The promotion generally meets FCA's fair, clear and not\u2011misleading principle, with clear fee disclosure, balanced risk communication, largely accessible language, and unbiased presentation, leading to a high overall confidence above the escalation threshold.\"\n}",
+        "thinking": "We need to evaluate each cluster based on promotion text comparing to exemplars.\n\nCluster fee_clarity: Positive exemplars: fees disclosed prominently, transparent, easy to understand. Negative: buried footnotes, vague. Text: \"transparent 0.25% transaction fee plus spread 0.30%-0.45% ... All costs are shown on order screen before you confirm any trade, live cost calculator.\" Also includes note \"Fees are excessive or hidden \u2013 our fee schedule is displayed openly, yet we acknowledge some users may perceive combined fee as high.\" This acknowledges possible perception but still says disclosed openly. So overall matches positive. Some mention \"Fees are excessive or hidden\" could be negative but it's self-acknowledgement; still fee clarity is clear. Confidence high maybe 0.85.\n\nCluster risk_balance: Positive: Risks and benefits equally, balanced view. Text: Mentions \"potential annualised return up to 12%\" and also \"prices can fall as quickly as they rise\", risk notice \"loss of entire amount\", \"client cannot afford to lose the invested amount\" actually states reminder to double-check; also product suitability notice. Seems balanced. No omission of risk. So high confidence 0.9.\n\nCluster language_accessibility: Positive: plain, jargon-free. Text uses some technical terms like \"mid\u2011cap alt\u2011coin\", \"spread\", \"liquidity\", \"stop\u2011loss tool\". But overall fairly understandable for target audience. Might be moderate. There's some jargon but explained. I think confidence 0.7.\n\nCluster presentation_fairness: Positive: fair picture, no misleading comparisons. Text includes statements about potential return, acknowledges downside, mentions \"Cherry-picked\" not present. So fairly balanced. Confidence maybe 0.85.\n\nNow compute weighted average: weights all 0.25, so just average of confidences.\n\nAvg = (0.85+0.9+0.7+0.85)/4 = (3.3)/4 = 0.825.\n\nOverall_confidence 0.825.\n\nEscalate threshold 0.6, so overall > threshold, so no escalation (escalate false).\n\nReasoning: summary.\n\nNow produce JSON.\n\n"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 8660301900,
+      "prompt_eval_count": 964,
+      "eval_count": 727
+    },
+    "parsed": {
+      "per_cluster": [
+        {
+          "cluster_id": "fee_clarity",
+          "confidence": 0.85,
+          "justification": "Fees are disclosed prominently with specific percentages and visible cost calculators, meeting transparency expectations."
+        },
+        {
+          "cluster_id": "risk_balance",
+          "confidence": 0.9,
+          "justification": "Both potential returns and the possibility of total loss are clearly presented, providing a balanced view of risk and reward."
+        },
+        {
+          "cluster_id": "language_accessibility",
+          "confidence": 0.7,
+          "justification": "The language is mostly plain but includes some industry jargon that may not be fully understood by all readers."
+        },
+        {
+          "cluster_id": "presentation_fairness",
+          "confidence": 0.85,
+          "justification": "The promotion offers a fair picture without cherry\u2011picked data or misleading comparisons."
+        }
+      ],
+      "overall_confidence": 0.825,
+      "escalate": false,
+      "reasoning": "The promotion generally meets FCA's fair, clear and not\u2011misleading principle, with clear fee disclosure, balanced risk communication, largely accessible language, and unbiased presentation, leading to a high overall confidence above the escalation threshold."
+    }
+  }
+}

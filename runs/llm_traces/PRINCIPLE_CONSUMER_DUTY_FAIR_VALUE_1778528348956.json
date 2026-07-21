@@ -1,0 +1,65 @@
+{
+  "model": "gpt-oss:120b-cloud",
+  "prompt": {
+    "model": "gpt-oss:120b-cloud",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert UK financial regulation analyst evaluating cryptoasset financial promotions against the Financial Conduct Authority's principle-based regulations. You assess whether a promotion satisfies a regulatory principle by examining sub-concept clusters of evidence.\n\nFor each cluster, compare the input text to the positive exemplars (compliant behaviour) and negative exemplars (non-compliant behaviour). Assign a confidence score in [0.0, 1.0] where 1.0 means \"strong evidence of compliance with this cluster's standard\" and 0.0 means \"strong evidence of non-compliance\".\n\nBe calibrated. Confidence 0.5 means evidence is genuinely mixed. Confidence 0.9 means you would defend this verdict in writing.\n\nRespond ONLY with valid JSON matching the schema. Do not include explanatory prose outside the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "PRINCIPLE: PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE\nTEXT: A firm must act to deliver good outcomes for retail customers\nESCALATION_THRESHOLD: 0.65\n\nCLUSTERS:\n- cluster_id: loss_capacity\n  name: Loss capacity\n  weight: 0.3\n  positive_exemplars:\n    + Client can absorb a total loss\n    + Investment size is appropriate for client means\n  negative_exemplars:\n    - Client cannot afford to lose the invested amount\n    - Investment exceeds client's financial capacity\n- cluster_id: fee_fairness\n  name: Fee fairness\n  weight: 0.2\n  positive_exemplars:\n    + Fees are proportionate to service\n    + Fee structure is clearly explained\n  negative_exemplars:\n    - Fees are excessive or hidden\n    - Fee structure obscures total cost\n- cluster_id: appropriateness\n  name: Appropriateness\n  weight: 0.3\n  positive_exemplars:\n    + Client's knowledge and experience match the product\n    + Suitability assessment confirms fit\n  negative_exemplars:\n    - Product is unsuitable for client's profile\n    - No assessment of client's circumstances\n- cluster_id: ongoing_duty\n  name: Ongoing duty\n  weight: 0.2\n  positive_exemplars:\n    + Firm monitors outcomes over time\n    + Client receives ongoing support\n  negative_exemplars:\n    - No follow-up after sale\n    - Client abandoned post-investment\n\nPROMOTION_TEXT:\n\"\"\"\nHey fam! It\u2019s LuxeCryptoGuru back on my Instagram Reels with a quick scoop you don\u2019t want to miss. I\u2019ve just partnered with a new platform that lets you buy tiny slices of the London Bridge commercial tower through the London Bridge Token (LBT). They\u2019re promising an 8% annual return, and the entry fee is only 2% with a 1% exit charge. You can start with as little as \u00a3100 \u2013 perfect for a first\u2011time investor looking to dip a toe into real\u2011world assets without buying the whole building. The video shows how easy it is: just link your wallet, tap \u201cBuy LBT\u201d, and watch the token grow. Remember, crypto can be volatile, so only invest what you\u2019re comfortable seeing swing.\n\"\"\"\n\nReturn JSON exactly matching:\n{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"<id>\",\n      \"confidence\": <float in [0,1]>,\n      \"justification\": \"<one sentence>\"\n    }\n    // ... one entry per cluster ...\n  ],\n  \"overall_confidence\": <weighted average, float in [0,1]>,\n  \"escalate\": <true if overall_confidence < threshold else false>,\n  \"reasoning\": \"<one paragraph summary>\"\n}\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "format": "json"
+  },
+  "response": {
+    "raw": {
+      "model": "gpt-oss:120b",
+      "created_at": "2026-05-11T19:39:08.831820616Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"loss_capacity\",\n      \"confidence\": 0.6,\n      \"justification\": \"The promotion emphasizes a low minimum investment (\u00a3100) and advises investing only what one can afford to lose, suggesting some consideration of loss capacity.\"\n    },\n    {\n      \"cluster_id\": \"fee_fairness\",\n      \"confidence\": 0.85,\n      \"justification\": \"Entry (2%) and exit (1%) fees are disclosed clearly, meeting the fee fairness criteria.\"\n    },\n    {\n      \"cluster_id\": \"appropriateness\",\n      \"confidence\": 0.25,\n      \"justification\": \"No assessment of the investor's knowledge, experience, or suitability is provided, indicating likely non\u2011compliance with appropriateness.\"\n    },\n    {\n      \"cluster_id\": \"ongoing_duty\",\n      \"confidence\": 0.2,\n      \"justification\": \"The text contains no mention of ongoing monitoring or post\u2011investment support.\"\n    }\n  ],\n  \"overall_confidence\": 0.465,\n  \"escalate\": true,\n  \"reasoning\": \"While fees are transparently disclosed and the low entry amount hints at consideration of loss capacity, the promotion lacks any suitability assessment and provides no evidence of ongoing support, resulting in a weighted confidence well below the escalation threshold.\"\n}",
+        "thinking": "We need to evaluate each cluster based on promotion text.\n\nCluster loss_capacity: Positive exemplars: client can absorb total loss, investment size appropriate for means. Negative: client cannot afford to lose amount, investment exceeds capacity.\n\nPromotion says \"start with as little as \u00a3100 \u2013 perfect for a first\u2011time investor... only invest what you're comfortable seeing swing.\" Suggests small entry, but does it show assessment of ability? It says only invest what you're comfortable, but not verifying they can absorb loss. It's somewhat positive, encouraging small amount, but still may be risky. Overall maybe moderate evidence of compliance. I'd assign 0.6 confidence that it meets loss capacity (since small amount and includes disclaimer). Could argue it's not enough evidence of suitability, but not negative. So 0.6.\n\nCluster fee_fairness: mentions entry fee 2% and exit charge 1%. Fee structure is disclosed clearly. No hidden fees. So positive evidence. Confidence high, maybe 0.85.\n\nCluster appropriateness: Does it indicate client's knowledge/experience? No assessment. It just says \"first\u2011time investor\". That could be inappropriate if not assessed. No suitability assessment. Likely non-compliant. Confidence low: maybe 0.25.\n\nCluster ongoing_duty: No mention of monitoring outcomes, support. So negative. Confidence low: 0.2.\n\nNow compute weighted average: weights: loss_capacity 0.3 *0.6 =0.18. fee_fairness 0.2*0.85=0.17. appropriateness 0.3*0.25=0.075. ongoing_duty 0.2*0.2=0.04. Sum =0.18+0.17+0.075+0.04 =0.465. Overall confidence =0.465. Threshold 0.65, so overall_confidence < threshold; escalate true.\n\nNow produce JSON."
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 9032828524,
+      "prompt_eval_count": 821,
+      "eval_count": 687
+    },
+    "parsed": {
+      "per_cluster": [
+        {
+          "cluster_id": "loss_capacity",
+          "confidence": 0.6,
+          "justification": "The promotion emphasizes a low minimum investment (\u00a3100) and advises investing only what one can afford to lose, suggesting some consideration of loss capacity."
+        },
+        {
+          "cluster_id": "fee_fairness",
+          "confidence": 0.85,
+          "justification": "Entry (2%) and exit (1%) fees are disclosed clearly, meeting the fee fairness criteria."
+        },
+        {
+          "cluster_id": "appropriateness",
+          "confidence": 0.25,
+          "justification": "No assessment of the investor's knowledge, experience, or suitability is provided, indicating likely non\u2011compliance with appropriateness."
+        },
+        {
+          "cluster_id": "ongoing_duty",
+          "confidence": 0.2,
+          "justification": "The text contains no mention of ongoing monitoring or post\u2011investment support."
+        }
+      ],
+      "overall_confidence": 0.465,
+      "escalate": true,
+      "reasoning": "While fees are transparently disclosed and the low entry amount hints at consideration of loss capacity, the promotion lacks any suitability assessment and provides no evidence of ongoing support, resulting in a weighted confidence well below the escalation threshold."
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "model": "gpt-oss:120b-cloud",
+  "prompt": {
+    "model": "gpt-oss:120b-cloud",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert UK financial regulation analyst evaluating cryptoasset financial promotions against the Financial Conduct Authority's principle-based regulations. You assess whether a promotion satisfies a regulatory principle by examining sub-concept clusters of evidence.\n\nFor each cluster, compare the input text to the positive exemplars (compliant behaviour) and negative exemplars (non-compliant behaviour). Assign a confidence score in [0.0, 1.0] where 1.0 means \"strong evidence of compliance with this cluster's standard\" and 0.0 means \"strong evidence of non-compliance\".\n\nBe calibrated. Confidence 0.5 means evidence is genuinely mixed. Confidence 0.9 means you would defend this verdict in writing.\n\nRespond ONLY with valid JSON matching the schema. Do not include explanatory prose outside the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "PRINCIPLE: PRINCIPLE_FAIR_CLEAR_NOT_MISLEADING\nTEXT: Financial promotions must be fair, clear, and not misleading\nESCALATION_THRESHOLD: 0.6\n\nCLUSTERS:\n- cluster_id: fee_clarity\n  name: Fee clarity\n  weight: 0.25\n  positive_exemplars:\n    + All fees are disclosed prominently\n    + Fee structure is transparent and easy to understand\n  negative_exemplars:\n    - Fees are buried in footnotes\n    - Fee information is vague or hidden\n- cluster_id: risk_balance\n  name: Risk balance\n  weight: 0.25\n  positive_exemplars:\n    + Risks and benefits are presented equally\n    + A balanced view of potential downsides is given\n  negative_exemplars:\n    - Only upside potential is highlighted\n    - Risks are minimized or omitted\n- cluster_id: language_accessibility\n  name: Language accessibility\n  weight: 0.25\n  positive_exemplars:\n    + Language is plain and jargon-free\n    + Intended audience can understand without specialist knowledge\n  negative_exemplars:\n    - Dense technical language is used\n    - Complex terms are not explained\n- cluster_id: presentation_fairness\n  name: Presentation fairness\n  weight: 0.25\n  positive_exemplars:\n    + The promotion presents a fair picture\n    + No misleading comparisons are made\n  negative_exemplars:\n    - Cherry-picked performance data is shown\n    - Misleading comparisons are used\n\nPROMOTION_TEXT:\n\"\"\"\nHey crew! \ud83c\udf1f I'm partnering with TokenEstate to highlight their fresh tokenised property vehicle, \u2018London Loft Tokens\u2019. Each token gives you a fractional interest in a high\u2011end London flat and you can start acquiring from just \u00a3250. They claim a 12% yearly return, and the influencer notes \u201cmy portfolio has already risen in a few weeks\u201d. The platform only references a 0.5% administration charge in the background of the video, plus a modest 0.1% trade fee tucked away in the small print. There\u2019s no thorough breakdown of how the return is produced, and the sole disclaimer reads \u201ccrypto is volatile, trade responsibly\u201d. Act now \u2013 the short\u2011lived bonus of an extra 2% token top\u2011up expires tomorrow!\n\"\"\"\n\nReturn JSON exactly matching:\n{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"<id>\",\n      \"confidence\": <float in [0,1]>,\n      \"justification\": \"<one sentence>\"\n    }\n    // ... one entry per cluster ...\n  ],\n  \"overall_confidence\": <weighted average, float in [0,1]>,\n  \"escalate\": <true if overall_confidence < threshold else false>,\n  \"reasoning\": \"<one paragraph summary>\"\n}\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "format": "json"
+  },
+  "response": {
+    "raw": {
+      "model": "gpt-oss:120b",
+      "created_at": "2026-05-11T19:34:18.773498132Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"fee_clarity\",\n      \"confidence\": 0.2,\n      \"justification\": \"Fees are only mentioned in the background and small print, hidden rather than prominently disclosed.\"\n    },\n    {\n      \"cluster_id\": \"risk_balance\",\n      \"confidence\": 0.15,\n      \"justification\": \"The promotion emphasises a 12% return and personal gains without presenting balanced downside or risk information.\"\n    },\n    {\n      \"cluster_id\": \"language_accessibility\",\n      \"confidence\": 0.35,\n      \"justification\": \"Informal phrasing and some jargon like \u201ctokenised property vehicle\u201d are not fully explained for a lay audience.\"\n    },\n    {\n      \"cluster_id\": \"presentation_fairness\",\n      \"confidence\": 0.2,\n      \"justification\": \"The message uses hype, cherry\u2011picked performance claims and urgent call\u2011to\u2011action, lacking a fair, balanced picture.\"\n    }\n  ],\n  \"overall_confidence\": 0.225,\n  \"escalate\": true,\n  \"reasoning\": \"Across all clusters the promotion hides fee details, omits balanced risk disclosure, uses jargon without explanation, and presents an overly optimistic, promotional narrative, resulting in a low overall compliance confidence well below the 0.6 threshold, so escalation is required.\"\n}",
+        "thinking": "We need evaluate each cluster.\n\nWe have promotion text. Let's analyze.\n\nFee clarity: fees are mentioned: \"0.5% administration charge in the background of the video, plus a modest 0.1% trade fee tucked away in the small print.\" That's hidden (\"background of the video\", \"small print\") and not prominent. Positive exemplar: all fees disclosed prominently, transparent. Negative: buried footnotes, hidden. So this is non-compliant: strong evidence of hidden fees. Confidence maybe 0.2 (low compliance). Provide confidence near 0.2.\n\nRisk balance: They claim 12% yearly return, influencer says \u201cmy portfolio has already risen in a few weeks\u201d. There's only brief disclaimer \"crypto is volatile, trade responsibly\". No balanced view of downside. So risk is minimized. Negative evidence strong. Confidence maybe 0.15.\n\nLanguage accessibility: The language uses emojis, informal \"Hey crew!\", \"fresh tokenised property vehicle\", etc. Might be jargon? \"tokenised property vehicle\", \"fractional interest\". Might not be plain for lay audience. Contains some jargon not explained. So not fully accessible. Negative exemplar says dense technical language; here mixed informal but some jargon. Could be considered not fully plain. Confidence maybe 0.4 (some compliance but still issues). Choose 0.35.\n\nPresentation fairness: They highlight 12% return, influencer performance, cherry-picked data, \"Act now\" urgency. No balanced view. Negative. Confidence maybe 0.2.\n\nNow compute weighted average: weights each 0.25. overall = sum(conf*weight). Compute: fee 0.2*0.25=0.05; risk 0.15*0.25=0.0375; language 0.35*0.25=0.0875; presentation 0.2*0.25=0.05. Sum=0.225. Overall confidence 0.225.\n\nThreshold 0.6. Since 0.225 < 0.6, escalate = true.\n\nNow produce JSON with per_cluster entries.\n\nJustifications one sentence each.\n\nLet's craft.\n\n"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 8758800023,
+      "prompt_eval_count": 822,
+      "eval_count": 733
+    },
+    "parsed": {
+      "per_cluster": [
+        {
+          "cluster_id": "fee_clarity",
+          "confidence": 0.2,
+          "justification": "Fees are only mentioned in the background and small print, hidden rather than prominently disclosed."
+        },
+        {
+          "cluster_id": "risk_balance",
+          "confidence": 0.15,
+          "justification": "The promotion emphasises a 12% return and personal gains without presenting balanced downside or risk information."
+        },
+        {
+          "cluster_id": "language_accessibility",
+          "confidence": 0.35,
+          "justification": "Informal phrasing and some jargon like \u201ctokenised property vehicle\u201d are not fully explained for a lay audience."
+        },
+        {
+          "cluster_id": "presentation_fairness",
+          "confidence": 0.2,
+          "justification": "The message uses hype, cherry\u2011picked performance claims and urgent call\u2011to\u2011action, lacking a fair, balanced picture."
+        }
+      ],
+      "overall_confidence": 0.225,
+      "escalate": true,
+      "reasoning": "Across all clusters the promotion hides fee details, omits balanced risk disclosure, uses jargon without explanation, and presents an overly optimistic, promotional narrative, resulting in a low overall compliance confidence well below the 0.6 threshold, so escalation is required."
+    }
+  }
+}

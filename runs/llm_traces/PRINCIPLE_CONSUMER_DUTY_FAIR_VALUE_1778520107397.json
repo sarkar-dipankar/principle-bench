@@ -1,0 +1,65 @@
+{
+  "model": "gpt-oss:120b-cloud",
+  "prompt": {
+    "model": "gpt-oss:120b-cloud",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert UK financial regulation analyst evaluating cryptoasset financial promotions against the Financial Conduct Authority's principle-based regulations. You assess whether a promotion satisfies a regulatory principle by examining sub-concept clusters of evidence.\n\nFor each cluster, compare the input text to the positive exemplars (compliant behaviour) and negative exemplars (non-compliant behaviour). Assign a confidence score in [0.0, 1.0] where 1.0 means \"strong evidence of compliance with this cluster's standard\" and 0.0 means \"strong evidence of non-compliance\".\n\nBe calibrated. Confidence 0.5 means evidence is genuinely mixed. Confidence 0.9 means you would defend this verdict in writing.\n\nRespond ONLY with valid JSON matching the schema. Do not include explanatory prose outside the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "PRINCIPLE: PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE\nTEXT: A firm must act to deliver good outcomes for retail customers\nESCALATION_THRESHOLD: 0.65\n\nCLUSTERS:\n- cluster_id: loss_capacity\n  name: Loss capacity\n  weight: 0.3\n  positive_exemplars:\n    + Client can absorb a total loss\n    + Investment size is appropriate for client means\n  negative_exemplars:\n    - Client cannot afford to lose the invested amount\n    - Investment exceeds client's financial capacity\n- cluster_id: fee_fairness\n  name: Fee fairness\n  weight: 0.2\n  positive_exemplars:\n    + Fees are proportionate to service\n    + Fee structure is clearly explained\n  negative_exemplars:\n    - Fees are excessive or hidden\n    - Fee structure obscures total cost\n- cluster_id: appropriateness\n  name: Appropriateness\n  weight: 0.3\n  positive_exemplars:\n    + Client's knowledge and experience match the product\n    + Suitability assessment confirms fit\n  negative_exemplars:\n    - Product is unsuitable for client's profile\n    - No assessment of client's circumstances\n- cluster_id: ongoing_duty\n  name: Ongoing duty\n  weight: 0.2\n  positive_exemplars:\n    + Firm monitors outcomes over time\n    + Client receives ongoing support\n  negative_exemplars:\n    - No follow-up after sale\n    - Client abandoned post-investment\n\nPROMOTION_TEXT:\n\"\"\"\nHey fam, it's your favorite crypto influencer, Alex, back with a quick Reel. I'm showcasing the new 'MetroGold Token' \u2013 a tokenised share of a London commercial property that pays a 12% annual yield. You can buy it right now on the QuickSwap platform for just \u00a3100 and start earning instantly. I\u2019ve seen the price jump 30% in the last month, and the team says the next quarter could bring even bigger gains as the building gets a new tenant. No hidden costs \u2013 just a small 0.5% transaction fee when you move the token. This is perfect for anyone who\u2019s been trading crypto for a year or two and wants real\u2011world exposure without the paperwork. Swipe up to get yours!\n\"\"\"\n\nReturn JSON exactly matching:\n{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"<id>\",\n      \"confidence\": <float in [0,1]>,\n      \"justification\": \"<one sentence>\"\n    }\n    // ... one entry per cluster ...\n  ],\n  \"overall_confidence\": <weighted average, float in [0,1]>,\n  \"escalate\": <true if overall_confidence < threshold else false>,\n  \"reasoning\": \"<one paragraph summary>\"\n}\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "format": "json"
+  },
+  "response": {
+    "raw": {
+      "model": "gpt-oss:120b",
+      "created_at": "2026-05-11T17:21:47.299916383Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"loss_capacity\",\n      \"confidence\": 0.2,\n      \"justification\": \"The promotion urges purchase without assessing whether the investor can afford a total loss.\"\n    },\n    {\n      \"cluster_id\": \"fee_fairness\",\n      \"confidence\": 0.8,\n      \"justification\": \"It clearly states a 0.5% transaction fee and claims no hidden costs.\"\n    },\n    {\n      \"cluster_id\": \"appropriateness\",\n      \"confidence\": 0.3,\n      \"justification\": \"It targets 'anyone' trading crypto for a year or two but provides no suitability assessment or tailored fit.\"\n    },\n    {\n      \"cluster_id\": \"ongoing_duty\",\n      \"confidence\": 0.2,\n      \"justification\": \"No mention of post\u2011sale monitoring or ongoing support for investors.\"\n    }\n  ],\n  \"overall_confidence\": 0.35,\n  \"escalate\": true,\n  \"reasoning\": \"The promotion fails to demonstrate that investors can bear potential losses, lacks a suitability assessment, and provides no ongoing support, resulting in a low weighted compliance confidence well below the escalation threshold.\"\n}",
+        "thinking": "We need to evaluate each cluster.\n\nWe have promotion text: influencer claims 12% yield, token price \u00a3100, previous 30% jump, future gains, mentions 0.5% transaction fee, says perfect for anyone trading crypto for a year or two, no hidden costs.\n\nAssess clusters:\n\nloss_capacity: Does promotion indicate client can absorb total loss? No. It promotes high returns, suggests anyone can buy for \u00a3100. No mention of risk, ability to lose. Positive exemplars: client can absorb loss, investment size appropriate. Negative exemplars: cannot afford, exceeds capacity. Here likely negative evidence because encouraging any crypto trader, not assessing capacity. So confidence for compliance (i.e., meeting duty) is low. Maybe 0.2.\n\nfee_fairness: They mention small 0.5% transaction fee, say no hidden costs. That's positive. However do they fully explain total cost? Probably okay. So confidence maybe 0.8.\n\nappropriateness: Claims it's perfect for anyone who\u2019s been trading crypto for a year or two, but no assessment of knowledge, experience. Positive exemplars would be matching knowledge, suitability assessment. Negative: product unsuitable, no assessment. Here they mention some knowledge requirement (\"trading crypto for a year or two\") but no formal assessment. Likely insufficient, leaning negative. Confidence maybe 0.3.\n\nongoing_duty: No mention of monitoring outcomes, ongoing support. So negative. Confidence maybe 0.2.\n\nNow compute weighted average: weights: loss_capacity 0.3, fee_fairness 0.2, appropriateness 0.3, ongoing_duty 0.2.\n\nMultiply: 0.3*0.2=0.06; 0.2*0.8=0.16; 0.3*0.3=0.09; 0.2*0.2=0.04; sum = 0.35.\n\nOverall confidence 0.35.\n\nThreshold 0.65 => overall_confidence < threshold, so escalate true.\n\nNow produce JSON with per_cluster entries.\n\nJustifications one sentence each.\n\nLet's craft.\n\n"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 8983687243,
+      "prompt_eval_count": 815,
+      "eval_count": 707
+    },
+    "parsed": {
+      "per_cluster": [
+        {
+          "cluster_id": "loss_capacity",
+          "confidence": 0.2,
+          "justification": "The promotion urges purchase without assessing whether the investor can afford a total loss."
+        },
+        {
+          "cluster_id": "fee_fairness",
+          "confidence": 0.8,
+          "justification": "It clearly states a 0.5% transaction fee and claims no hidden costs."
+        },
+        {
+          "cluster_id": "appropriateness",
+          "confidence": 0.3,
+          "justification": "It targets 'anyone' trading crypto for a year or two but provides no suitability assessment or tailored fit."
+        },
+        {
+          "cluster_id": "ongoing_duty",
+          "confidence": 0.2,
+          "justification": "No mention of post\u2011sale monitoring or ongoing support for investors."
+        }
+      ],
+      "overall_confidence": 0.35,
+      "escalate": true,
+      "reasoning": "The promotion fails to demonstrate that investors can bear potential losses, lacks a suitability assessment, and provides no ongoing support, resulting in a low weighted compliance confidence well below the escalation threshold."
+    }
+  }
+}

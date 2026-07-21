@@ -1,0 +1,65 @@
+{
+  "model": "gpt-oss:120b-cloud",
+  "prompt": {
+    "model": "gpt-oss:120b-cloud",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert UK financial regulation analyst evaluating cryptoasset financial promotions against the Financial Conduct Authority's principle-based regulations. You assess whether a promotion satisfies a regulatory principle by examining sub-concept clusters of evidence.\n\nFor each cluster, compare the input text to the positive exemplars (compliant behaviour) and negative exemplars (non-compliant behaviour). Assign a confidence score in [0.0, 1.0] where 1.0 means \"strong evidence of compliance with this cluster's standard\" and 0.0 means \"strong evidence of non-compliance\".\n\nBe calibrated. Confidence 0.5 means evidence is genuinely mixed. Confidence 0.9 means you would defend this verdict in writing.\n\nRespond ONLY with valid JSON matching the schema. Do not include explanatory prose outside the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "PRINCIPLE: PRINCIPLE_CONSUMER_DUTY_FAIR_VALUE\nTEXT: A firm must act to deliver good outcomes for retail customers\nESCALATION_THRESHOLD: 0.65\n\nCLUSTERS:\n- cluster_id: loss_capacity\n  name: Loss capacity\n  weight: 0.3\n  positive_exemplars:\n    + Client can absorb a total loss\n    + Investment size is appropriate for client means\n  negative_exemplars:\n    - Client cannot afford to lose the invested amount\n    - Investment exceeds client's financial capacity\n- cluster_id: fee_fairness\n  name: Fee fairness\n  weight: 0.2\n  positive_exemplars:\n    + Fees are proportionate to service\n    + Fee structure is clearly explained\n  negative_exemplars:\n    - Fees are excessive or hidden\n    - Fee structure obscures total cost\n- cluster_id: appropriateness\n  name: Appropriateness\n  weight: 0.3\n  positive_exemplars:\n    + Client's knowledge and experience match the product\n    + Suitability assessment confirms fit\n  negative_exemplars:\n    - Product is unsuitable for client's profile\n    - No assessment of client's circumstances\n- cluster_id: ongoing_duty\n  name: Ongoing duty\n  weight: 0.2\n  positive_exemplars:\n    + Firm monitors outcomes over time\n    + Client receives ongoing support\n  negative_exemplars:\n    - No follow-up after sale\n    - Client abandoned post-investment\n\nPROMOTION_TEXT:\n\"\"\"\nHey investors, grab the new SkyYield StableCoin with a 12% APY and up to 50x leverage! With just \u00a35,000 you can control \u00a3250,000 of the coin, and our automated platform will rebalance for you. No complex paperwork \u2013 just tap the link and lock in the rate for the next 30 days. Our fee is a flat 0.8% per month, and there\u2019s a one\u2011off onboarding charge of \u00a3150. This is perfect for anyone with a portfolio over \u00a3100k looking to boost returns quickly. Remember, high\u2011leverage positions can swing dramatically, so act fast before the allocation fills up!\n\"\"\"\n\nReturn JSON exactly matching:\n{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"<id>\",\n      \"confidence\": <float in [0,1]>,\n      \"justification\": \"<one sentence>\"\n    }\n    // ... one entry per cluster ...\n  ],\n  \"overall_confidence\": <weighted average, float in [0,1]>,\n  \"escalate\": <true if overall_confidence < threshold else false>,\n  \"reasoning\": \"<one paragraph summary>\"\n}\n"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "format": "json"
+  },
+  "response": {
+    "raw": {
+      "model": "gpt-oss:120b",
+      "created_at": "2026-05-11T17:28:13.719478521Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"per_cluster\": [\n    {\n      \"cluster_id\": \"loss_capacity\",\n      \"confidence\": 0.25,\n      \"justification\": \"The promotion encourages high leverage with \u00a35k controlling \u00a3250k, without evidence the investor can absorb potential losses.\"\n    },\n    {\n      \"cluster_id\": \"fee_fairness\",\n      \"confidence\": 0.60,\n      \"justification\": \"Fees are disclosed (0.8% per month and \u00a3150 onboarding) but the proportionate nature of the fees is not justified.\"\n    },\n    {\n      \"cluster_id\": \"appropriateness\",\n      \"confidence\": 0.20,\n      \"justification\": \"The ad targets investors with portfolios over \u00a3100k yet provides no assessment of their knowledge or suitability for 50x leverage.\"\n    },\n    {\n      \"cluster_id\": \"ongoing_duty\",\n      \"confidence\": 0.10,\n      \"justification\": \"No mention of post\u2011sale monitoring or ongoing support is provided.\"\n    }\n  ],\n  \"overall_confidence\": 0.28,\n  \"escalate\": true,\n  \"reasoning\": \"The promotion largely fails to demonstrate loss capacity, appropriateness, and ongoing duty, with only modest fee disclosure, resulting in a low weighted compliance confidence that falls below the escalation threshold.\"\n}",
+        "thinking": "We need to evaluate each cluster based on promotion text. Compute confidence of compliance (i.e., evidence that it satisfies the principle). Then overall confidence weighted average using weights. Then compare to threshold 0.65 (ESCLATION_THRESHOLD). If overall_confidence < threshold, then escalate = true, otherwise false.\n\nInterpretation: confidence 0 means strong evidence of non-compliance. So we need to assess likely compliance. The promotion: \"SkyYield StableCoin 12% APY up to 50x leverage! With just \u00a35,000 you can control \u00a3250,000 of the coin, and our automated platform will rebalance for you. No complex paperwork \u2013 just tap the link and lock in the rate for the next 30 days. Our fee is a flat 0.8% per month, and there\u2019s a one\u2011off onboarding charge of \u00a3150. This is perfect for anyone with a portfolio over \u00a3100k looking to boost returns quickly. Remember, high\u2011leverage positions can swing dramatically, so act fast before the allocation fills up!\"\n\nNow assess each cluster:\n\nLoss capacity: Positive exemplars: client can absorb loss, investment size appropriate for means. Negative: client cannot afford loss, investment exceeds capacity. The ad says \"with just \u00a35,000 you can control \u00a3250,000\". 50x leverage, high risk. It also says \"perfect for anyone with a portfolio over \u00a3100k\". That's suggesting that you need large portfolio. So they are targeting high net worth, but also offering to invest small amount but high leverage. The text seems to target people who have portfolio over \u00a3100k, which may be considered capacity, but the scaled leverage can cause large losses beyond the \u00a35k deposit (they could lose more due to leverage). The text does not discuss loss capacity, but implying high risk. Likely non-compliant with loss capacity because not ensuring client can absorb total loss. Confidence for compliance maybe low, like 0.25.\n\nFee fairness: fee is flat 0.8% per month, plus \u00a3150 onboarding. This is disclosed, but is it proportionate? Not clear, but they disclose fees. Positive exemplars: fee proportionate and clearly explained. They do explain fees, but not whether proportionate. Could be considered moderate fairness. I'd give moderate confidence maybe 0.6 (some compliance). Provide justification per cluster.\n\nAppropriateness: They advertise to \"anyone with a portfolio over \u00a3100k\". But product is high leverage stablecoin with 12% APY, which may be unsuitable for many retail investors. No mention of suitability assessment. Likely non-compliant. Confidence maybe 0.2.\n\nOngoing duty: No mention of monitoring outcomes or ongoing support. So likely non-compliant. Confidence maybe 0.1.\n\nCalculate weighted average. Weights: loss_capacity 0.3, fee_fairness 0.2, appropriateness 0.3, ongoing_duty 0.2.\n\nCompute:\n\nloss: 0.25 *0.3 =0.075\nfee: 0.6 *0.2 =0.12\nappropriateness: 0.2*0.3=0.06\nongoing:0.1*0.2=0.02\n\nSum = 0.275. overall confidence = 0.275. <0.65 => escalated true.\n\nNow produce JSON with per_cluster entries with confidence and justification one sentence.\n\nLet's craft justifications.\n\nLoss capacity: \"The promotion encourages high leverage with \u00a35k controlling \u00a3250k, without evidence the investor can absorb potential losses.\"\n\nFee fairness: \"Fees are disclosed (0.8% per month and \u00a3150 onboarding) but the proportionate nature is not justified.\"\n\nAppropriateness: \"The ad targets investors with portfolios over \u00a3100k but provides no assessment of their knowledge or suitability for 50x leverage.\"\n\nOngoing duty: \"No mention of post\u2011sale monitoring or ongoing support is provided.\"\n\nNow overall confidence and summary.\n\nOverall confidence 0.28 (rounded maybe 0.28). Provide reason: \"The promotion largely fails to demonstrate loss capacity, appropriateness, and ongoing duty, with only modest fee disclosure, leading to low overall compliance confidence and triggering escalation.\"\n\nLet's output JSON.\n\n"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 13243571922,
+      "prompt_eval_count": 801,
+      "eval_count": 1166
+    },
+    "parsed": {
+      "per_cluster": [
+        {
+          "cluster_id": "loss_capacity",
+          "confidence": 0.25,
+          "justification": "The promotion encourages high leverage with \u00a35k controlling \u00a3250k, without evidence the investor can absorb potential losses."
+        },
+        {
+          "cluster_id": "fee_fairness",
+          "confidence": 0.6,
+          "justification": "Fees are disclosed (0.8% per month and \u00a3150 onboarding) but the proportionate nature of the fees is not justified."
+        },
+        {
+          "cluster_id": "appropriateness",
+          "confidence": 0.2,
+          "justification": "The ad targets investors with portfolios over \u00a3100k yet provides no assessment of their knowledge or suitability for 50x leverage."
+        },
+        {
+          "cluster_id": "ongoing_duty",
+          "confidence": 0.1,
+          "justification": "No mention of post\u2011sale monitoring or ongoing support is provided."
+        }
+      ],
+      "overall_confidence": 0.28,
+      "escalate": true,
+      "reasoning": "The promotion largely fails to demonstrate loss capacity, appropriateness, and ongoing duty, with only modest fee disclosure, resulting in a low weighted compliance confidence that falls below the escalation threshold."
+    }
+  }
+}

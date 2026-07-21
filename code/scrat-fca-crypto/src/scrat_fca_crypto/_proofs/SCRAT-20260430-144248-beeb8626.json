@@ -1,0 +1,123 @@
+{
+  "proof_id": "SCRAT-20260430-144248-beeb8626",
+  "scrat_version": "0.3.0",
+  "evaluated_at": "2026-04-29T12:00:00+00:00",
+  "promotion": {
+    "id": "P-S11",
+    "channel": "web",
+    "product_types": [
+      "crypto_non_art"
+    ],
+    "headline_warning_present": false,
+    "warning_text_compliant": false,
+    "incentive_offered": false,
+    "incentive_contingent_on_investment": false,
+    "fee_disclosure_present": false,
+    "fair_clear_balanced": true,
+    "targets_uk": false,
+    "targets_eu": true,
+    "origin_us": false,
+    "white_paper_published": true,
+    "white_paper_referenced": true,
+    "nca_notification_made": true,
+    "art_risk_warning_present": false,
+    "identifiable_as_marketing": true,
+    "paid_promotion": false,
+    "compensation_disclosed": false,
+    "general_solicitation": false,
+    "performance_advertised": false,
+    "performance_disclosures_compliant": true,
+    "registration_filed": false,
+    "exemption_applies": false,
+    "recommendation_made": true,
+    "communicator_authorised_uk": false,
+    "communicator_authorised_eu": true,
+    "broker_dealer_us": false,
+    "investment_adviser_us": false,
+    "smf16_assigned": false,
+    "promotion_approver_traceable": false,
+    "compliance_record_retained": false
+  },
+  "client": {
+    "id": "C-S11",
+    "is_retail": true,
+    "knowledge_score": 3,
+    "uk_resident": false,
+    "eu_resident": true,
+    "us_person": false,
+    "categorisation": {
+      "category": "uncategorised",
+      "started_at": null,
+      "sec_category": "retail",
+      "accredited_verification_documented": false
+    },
+    "appropriateness": {
+      "assessed": false,
+      "passed": false,
+      "knowledge_score": 0,
+      "completed_at": null
+    },
+    "personalised_warning": {
+      "shown": false,
+      "acknowledged": false,
+      "shown_at": null
+    },
+    "cooling_off": {
+      "started_at": null,
+      "duration": "1 day, 0:00:00"
+    },
+    "first_time_investor": true,
+    "investment_share_of_net_assets": 0.0,
+    "total_loss_capacity": true,
+    "suitability_assessed": false,
+    "suitability_passed": false,
+    "pre_contractual_information_provided": true,
+    "form_crs_delivered": false
+  },
+  "investment": {
+    "promotion_id": "P-S11",
+    "client_id": "C-S11",
+    "attempted_at": "2026-04-29T12:00:00+00:00"
+  },
+  "applicable_jurisdictions": [
+    "eu_mica"
+  ],
+  "compliant": false,
+  "total_violations": 1,
+  "all_regulations_cited": [
+    "MICA_ART_72"
+  ],
+  "per_jurisdiction": {
+    "eu_mica": {
+      "compliant": false,
+      "rules_evaluated": 10,
+      "rule_pack_digest": "11f84484050cdf01e9dcb197a793d2ec2ccb078b8f87fd1fc79e57971b67714b",
+      "violations": [
+        {
+          "predicate": "violation_mica_suitability_missing",
+          "args": [
+            "P-S11",
+            "C-S11"
+          ],
+          "message": "Violation: violation_mica_suitability_missing(P-S11, C-S11)",
+          "regulation_id": "MICA_ART_72"
+        }
+      ],
+      "regulations_cited": [
+        "MICA_ART_72"
+      ],
+      "derivation_steps": [
+        {
+          "rule": "violation_mica_suitability_missing(\"PROMO\", \"CLIENT\"). :- targets(\"PROMO\", \"CLIENT\")., client_eu_resident(\"CLIENT\", \"true\")., is_retail(\"CLIENT\", \"true\")., recommendation_made(\"PROMO\", \"true\")., suitability_assessed(\"CLIENT\", \"false\")..",
+          "substitution": {
+            "PROMO": "P-S11",
+            "CLIENT": "C-S11"
+          },
+          "derived": "violation_mica_suitability_missing(\"P-S11\", \"C-S11\")."
+        }
+      ],
+      "facts_count": 58,
+      "derived_facts_count": 1
+    }
+  }
+}
