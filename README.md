@@ -82,6 +82,18 @@ and `v1-corpus-frozen` (corpus frozen) — live in the `Skelf-Research/scrat`
 repository, whose commit ordering establishes that the rubric pre-dates all
 labelling. The rubrics themselves are reproduced in `benchmark/rubric/`.
 
+## Known gaps in the run outputs
+
+- **21 scenario-runs failed and are excluded from the metrics.** They are LLM-judge
+  JSON parse errors and Ollama timeouts, recorded in each run's `per_scenario`
+  entry. By file: llm-judge original 3, adversarial 4, boundary 2; judge2
+  original 2, paraphrase 2, adversarial 2; cascade original 4, paraphrase 1,
+  boundary 1. This is why some `n` values in `primary_metrics.csv` sit below the
+  split size (e.g. Consumer Duty llm-judge original n=47, not 50).
+- **`primary_metrics.csv` has no `original_judge2` row**, although the run
+  `runs/1778529957_llm-judge_original_judge2.json` is included. Compute it from
+  that file if you need it.
+
 ## Citation
 
 ```bibtex
@@ -99,5 +111,7 @@ labelling. The rubrics themselves are reproduced in `benchmark/rubric/`.
 
 Code (`code/`, `scripts/`) is dual-licensed **MIT OR Apache-2.0** — see
 [`LICENSE-MIT`](LICENSE-MIT) and [`LICENSE-APACHE`](LICENSE-APACHE). The paper
-text (`paper/`) and benchmark data (`benchmark/`, `runs/`) are released for
-research use; please cite the paper if you use them.
+text (`paper/`) and benchmark data (`benchmark/`, `runs/`) are licensed
+**CC BY 4.0**, see [`LICENSE-DATA`](LICENSE-DATA). Please cite the paper if you
+use them. Scenarios and judge traces were generated with open-weight models
+(gpt-oss, Kimi-K2.6); their model terms apply to those outputs.
