@@ -8,6 +8,9 @@ Research artefacts for the paper:
 
 The camera-ready PDF is in [`paper/setllm_main.pdf`](paper/setllm_main.pdf).
 
+- arXiv: https://arxiv.org/abs/2608.14329
+- Dataset on Hugging Face: https://huggingface.co/datasets/skelfresearch/principle-bench
+
 ## What this is
 
 *Principle-based* regulation ("fair, clear, and not misleading"; "deliver good
@@ -103,7 +106,10 @@ labelling. The rubrics themselves are reproduced in `benchmark/rubric/`.
   author    = {Sarkar, Dipankar},
   booktitle = {2nd Workshop on Secure and Trustworthy Large Language Models
                (SeT-LLM @ KDD 2026)},
-  year      = {2026}
+  year      = {2026},
+  eprint    = {2608.14329},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2608.14329}
 }
 ```
 
