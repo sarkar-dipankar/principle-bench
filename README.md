@@ -1,5 +1,7 @@
 # Principle-Bench + CECA
 
+[![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)](#license) [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-blue)](LICENSE-DATA)
+
 Research artefacts for the paper:
 
 > **A Four-Axis Trustworthiness Benchmark for LLM-as-Judge in Principle-Based Regulation**
@@ -96,6 +98,15 @@ labelling. The rubrics themselves are reproduced in `benchmark/rubric/`.
 - **`primary_metrics.csv` has no `original_judge2` row**, although the run
   `runs/1778529957_llm-judge_original_judge2.json` is included. Compute it from
   that file if you need it.
+
+## Releasing
+
+To cut a release:
+
+1. Move the entries under `## [Unreleased]` in [CHANGELOG.md](CHANGELOG.md) into a new `## [X.Y.Z] - YYYY-MM-DD` section and add its compare link.
+2. Tag that commit `vX.Y.Z` and push the tag: `git tag vX.Y.Z && git push origin vX.Y.Z`.
+
+The release workflow then creates the GitHub Release with that CHANGELOG section as its notes. It fails if the section is missing.
 
 ## Citation
 
