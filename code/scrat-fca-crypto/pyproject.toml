@@ -6,7 +6,7 @@ build-backend = "hatchling.build"
 name = "scrat-fca-crypto"
 version = "0.3.0"
 description = "FCA cryptoasset financial-promotion compliance pack for SCRAT (UK FCA + EU MiCA + US SEC)"
-authors = [{ name = "Skelf Research", email = "contact@skelfresearch.com" }]
+authors = [{ name = "Skelf Research", email = "25072+dipankar@users.noreply.github.com" }]
 readme = "README.md"
 license = { text = "MIT OR Apache-2.0" }
 requires-python = ">=3.9"

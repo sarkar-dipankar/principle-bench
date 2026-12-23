@@ -5,7 +5,6 @@ authors:
   - family-names: Sarkar
     given-names: Dipankar
     affiliation: "Independent Researcher"
-    email: dipankar@skelfresearch.com
 license: "MIT OR Apache-2.0"
 repository-code: "https://github.com/sarkar-dipankar/principle-bench"
 preferred-citation:
