@@ -8,41 +8,30 @@ SCRAT CLI / server via the ``scrat.rule_packs`` and
 
 from __future__ import annotations
 
+from importlib import import_module
+
 __version__ = "0.3.0"
 
-from scrat_fca_crypto.model import (
-    Channel,
-    ProductType,
-    FCAClientCategory,
-    SECClientCategory,
-    Promotion,
-    Client,
-    Investment,
-    Categorisation,
-    CoolingOff,
-    Appropriateness,
-    PersonalisedWarning,
-    applicable_jurisdictions,
-    utc,
-)
-from scrat_fca_crypto.verifier import (
-    MultiJurisdictionVerifier,
-    AggregatedVerdict,
-    JurisdictionVerdict,
-)
-from scrat_fca_crypto.conflicts import (
-    detect,
-    summarise_resolution,
-    Conflict,
-    ConflictKind,
-)
-from scrat_fca_crypto.provenance import (
-    rule_pack_digests,
-    make_proof_record,
-    replay,
-)
-from scrat_fca_crypto.scenarios import all_scenarios, Scenario
-from scrat_fca_crypto.pack import rule_pack
+# Public names are imported on first access: most of these modules need scrat-core,
+# while the stdlib-only parts of ``eval`` do not.
+_EXPORTS = {
+    "model": ("Channel", "ProductType", "FCAClientCategory", "SECClientCategory", "Promotion", "Client", "Investment", "Categorisation", "CoolingOff", "Appropriateness", "PersonalisedWarning", "applicable_jurisdictions", "utc"),
+    "verifier": ("MultiJurisdictionVerifier", "AggregatedVerdict", "JurisdictionVerdict"),
+    "conflicts": ("detect", "summarise_resolution", "Conflict", "ConflictKind"),
+    "provenance": ("rule_pack_digests", "make_proof_record", "replay"),
+    "scenarios": ("all_scenarios", "Scenario"),
+    "pack": ("rule_pack",),
+}
+
+
+def __getattr__(name):
+    for module, names in _EXPORTS.items():
+        if name in names:
+            value = getattr(import_module(f"{__name__}.{module}"), name)
+            globals()[name] = value
+            return value
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+
 
 __all__ = [
     "__version__",

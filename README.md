@@ -78,6 +78,17 @@ full end-to-end re-run additionally requires the engine and a configured Ollama
 contact the author. The benchmark data and all run outputs in this repository
 are complete and self-contained for re-analysis.
 
+## Recomputing the metrics
+
+From the repository root, with or without `scrat-core`:
+
+```
+PYTHONPATH=code/scrat-fca-crypto/src python -m scrat_fca_crypto.eval.metrics \
+  --runs runs --labels benchmark/eval/labels.jsonl --output /tmp/primary_metrics.csv
+```
+
+Without `scrat-core`, `ece_raw` and `ece_calibrated` are `nan`.
+
 ## Provenance / pre-registration
 
 The two per-principle rubrics were committed and tagged **before** any scenario
@@ -95,9 +106,9 @@ labelling. The rubrics themselves are reproduced in `benchmark/rubric/`.
   original 2, paraphrase 2, adversarial 2; cascade original 4, paraphrase 1,
   boundary 1. This is why some `n` values in `primary_metrics.csv` sit below the
   split size (e.g. Consumer Duty llm-judge original n=47, not 50).
-- **`primary_metrics.csv` has no `original_judge2` row**, although the run
-  `runs/1778529957_llm-judge_original_judge2.json` is included. Compute it from
-  that file if you need it.
+- **The committed `primary_metrics.csv` has no `original_judge2` row**, although
+  the run `runs/1778529957_llm-judge_original_judge2.json` is included. The
+  command in [Recomputing the metrics](#recomputing-the-metrics) produces it.
 
 ## Releasing
 

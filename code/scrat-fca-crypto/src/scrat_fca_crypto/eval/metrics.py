@@ -17,11 +17,11 @@ import csv
 import glob
 import json
 import os
+import sys
 from collections import defaultdict
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-from scrat_core.calibration import expected_calibration_error, load_calibrator
 from scrat_fca_crypto.eval.stats import (
     auc,
     bootstrap_ci,
@@ -29,11 +29,19 @@ from scrat_fca_crypto.eval.stats import (
     classification_summary,
 )
 
+try:
+    from scrat_core.calibration import expected_calibration_error, load_calibrator
+except ImportError:  # without scrat-core only the two ECE columns are nan
+    load_calibrator = None
+
+    def expected_calibration_error(probs: Sequence[float], labels: Sequence[int]) -> float:
+        return float("nan")
+
 
 def _load_calibrators(calibrators_dir: Optional[Path]) -> Dict[Tuple[str, str], Any]:
     """Return {(method, principle_id): PlattCalibrator} from calibrators_dir."""
     out: Dict[Tuple[str, str], Any] = {}
-    if calibrators_dir is None or not calibrators_dir.exists():
+    if load_calibrator is None or calibrators_dir is None or not calibrators_dir.exists():
         return out
     for path in calibrators_dir.glob("platt_*.json"):
         stem = path.stem  # platt_<method>_<principle_id>
@@ -145,6 +153,8 @@ def aggregate(
     calibrators_dir: Optional[Path] = None,
 ) -> None:
     """Walk runs_dir for *_method_split.json, score against labels, write CSV."""
+    if load_calibrator is None:
+        print("warning: scrat-core is not installed, so ece_raw and ece_calibrated are nan", file=sys.stderr)
     calibrators = _load_calibrators(calibrators_dir)
     cells: Dict[Tuple[str, str, str], Dict[str, Any]] = {}
     for path in _gather_runs(runs_dir):

@@ -11,6 +11,7 @@ The `scrat-fca-crypto` package keeps its own changelog in
 ## [Unreleased]
 
 ### Added
+- `eval.metrics` runs without scrat-core (ECE columns become nan), so `primary_metrics.csv` can be regenerated from `runs/` (#2).
 - Principle-Bench, a four-axis (accuracy, paraphrase, adversarial, calibration)
   trustworthiness benchmark for LLM-as-judge in principle-based regulation.
 - CECA engine code, run outputs and reproduction scripts for the SeT-LLM @ KDD 2026
