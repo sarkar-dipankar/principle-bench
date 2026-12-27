@@ -19,6 +19,7 @@ The `scrat-fca-crypto` package keeps its own changelog in
   entries in the citations.
 
 ### Changed
+- README lists the fields of each benchmark file and the correct number of run files (#7).
 - Benchmark data, run outputs and paper text are licensed CC BY 4.0
   (`LICENSE-DATA`); code stays MIT OR Apache-2.0.
 - README documents the known gaps and failed runs in the run outputs.
