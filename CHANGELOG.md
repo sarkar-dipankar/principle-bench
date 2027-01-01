@@ -11,6 +11,7 @@ The `scrat-fca-crypto` package keeps its own changelog in
 ## [Unreleased]
 
 ### Added
+- Consistency tests for the benchmark splits and labels (#3).
 - Principle-Bench, a four-axis (accuracy, paraphrase, adversarial, calibration)
   trustworthiness benchmark for LLM-as-judge in principle-based regulation.
 - CECA engine code, run outputs and reproduction scripts for the SeT-LLM @ KDD 2026
