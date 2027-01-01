@@ -2,6 +2,11 @@
 
 All notable changes to `scrat-fca-crypto` are recorded here.
 
+## [Unreleased]
+
+### Fixed
+- `eval.metrics` warns when a calibrator file is skipped instead of silently reporting nan (#8).
+
 ## [0.3.0] - 2026-04-29
 
 Initial extraction of the FCA cryptoasset compliance demo from the legacy

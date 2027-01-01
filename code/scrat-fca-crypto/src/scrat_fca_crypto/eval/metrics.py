@@ -17,6 +17,7 @@ import csv
 import glob
 import json
 import os
+import warnings
 from collections import defaultdict
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
@@ -31,25 +32,36 @@ from scrat_fca_crypto.eval.stats import (
 
 
 def _load_calibrators(calibrators_dir: Optional[Path]) -> Dict[Tuple[str, str], Any]:
-    """Return {(method, principle_id): PlattCalibrator} from calibrators_dir."""
+    """Return {(method, principle_id): PlattCalibrator} from calibrators_dir.
+
+    Warn once per skipped file and print the loaded count once.
+    """
     out: Dict[Tuple[str, str], Any] = {}
     if calibrators_dir is None or not calibrators_dir.exists():
         return out
     for path in calibrators_dir.glob("platt_*.json"):
         stem = path.stem  # platt_<method>_<principle_id>
         if not stem.startswith("platt_"):
+            warnings.warn(
+                f"[metrics] skipping {path}: could not parse method/principle from name"
+            )
             continue
         rest = stem[len("platt_"):]
         # Split at the first occurrence of "PRINCIPLE_" to separate method from principle.
         idx = rest.find("PRINCIPLE_")
         if idx <= 0:
+            warnings.warn(
+                f"[metrics] skipping {path}: could not parse method/principle from name"
+            )
             continue
         method = rest[: idx - 1] if rest[idx - 1] == "_" else rest[:idx]
         principle = rest[idx:]
         try:
             out[(method, principle)] = load_calibrator(path)
-        except Exception:
+        except Exception as exc:
+            warnings.warn(f"[metrics] skipping {path}: {exc}")
             continue
+    print(f"loaded {len(out)} calibrators")
     return out
 
 
