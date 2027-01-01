@@ -52,6 +52,8 @@ This repository releases:
 
 ## Benchmark format
 
+Run `python -m pytest tests/test_benchmark_data.py` from the repository root to check the four splits and their labels offline.
+
 Each line in `benchmark/eval/*.jsonl` is one scenario, e.g.:
 
 ```json
